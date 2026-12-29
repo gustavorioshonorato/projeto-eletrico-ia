@@ -20,7 +20,7 @@ Este foi o pedido, inteiro:
 
 E isto é parte do que saiu:
 
-[![Capa do projeto, com a planta em 3D](docs/capa.png)](exemplo/cervejaria/projeto-completo.pdf)
+[![Capa do projeto, com a planta em 3D](docs/capa.gif)](exemplo/cervejaria/projeto-completo.pdf)
 
 *Capa do projeto, com a planta desenhada a partir do modelo 3D.*
 
@@ -48,7 +48,7 @@ São 60 folhas. Dá para ver tudo no [PDF](exemplo/cervejaria/projeto-completo.p
 
 A planta também sai em 3D, no FreeCAD:
 
-![Planta em 3D](docs/freecad-3d.jpg)
+![Planta em 3D girando: painel, brassagem, bombas, fermentadores e chiller](docs/planta-3d.gif)
 
 ## Faça o seu
 
