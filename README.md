@@ -84,8 +84,16 @@ No Claude Code também dá para instalar como plugin e rodar `/electrical-projec
 
 Para usar as skills em outra pasta: `python instalar.py PASTA_DO_SEU_PROJETO`.
 
-O projeto inteiro foi feito com o Claude Code. Com o Gemini, testei uma folha.
+A cervejaria foi feita com o Claude Code. Um projeto menor, de seis folhas, foi feito por seis modelos diferentes: veja o [teste](docs/benchmark.md).
 </details>
+
+## Funciona com outros modelos?
+
+Dei o mesmo pedido e o mesmo croqui para três modelos do Claude e três do Gemini. Os seis entregaram as seis folhas aprovadas na conferência, em 12 a 28 minutos. O que muda é a qualidade do desenho: de 4,1 a 8,7, na avaliação às cegas.
+
+[![Placa de montagem feita por cada modelo](docs/benchmark-placa.png)](docs/benchmark.md)
+
+[Veja o teste completo e os PDFs](docs/benchmark.md).
 
 ## Seu equipamento, seus critérios
 

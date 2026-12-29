@@ -1,0 +1,4 @@
+Leia o AGENTS.md e faça o projeto do pedido.md, usando também o croqui.png. Grave tudo na pasta projeto/.
+Trabalhe sozinho, sem subagentes, sem internet e sem me fazer perguntas: o que faltar, adote e anote em projeto/PENDENCIAS.md.
+Entregue só as seis folhas pedidas. Não altere motor/, exemplo/, catalogo/, skills/ nem testes/.
+Termine quando "python motor/gerar.py projeto" mostrar APROVADO e você tiver olhado a imagem de cada folha.

@@ -342,7 +342,7 @@ class Folha:
                     b.add_lwpolyline([(a, -8.6), (a + 1.6, -8.6), (a + 1.6, -10.6), (a, -10.6)], dxfattribs=at)
             if n > 1:
                 b.add_line((-1.3, -6), ((n - 1) * passo - 1.3, -6), {"layer": "TRACEJADO"})
-        s._por(f"{tipo.upper()}_{n}P", x, y, d, tag, [(str(2 * i + 1 + j), x + i * passo + 2, y - (2.4 if j == 0 else 14)) for i in range(n) for j in (0, 1)], -5)
+        s._por(f"{tipo.upper()}_{n}P" + (f"_{passo:g}MM".replace(".", "_") if n > 1 and passo != 10 else ""), x, y, d, tag, [(str(2 * i + 1 + j), x + i * passo + 2, y - (2.4 if j == 0 else 14)) for i in range(n) for j in (0, 1)], -5)
         for k, t in enumerate(texto):
             s.texto(x - 5, y - 10.6 - 3.2 * k, t, 2.1, "D")
         for i in range(n):

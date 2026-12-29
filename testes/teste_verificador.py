@@ -1,5 +1,5 @@
 """Estraga o projeto de exemplo de propósito: o verificador tem de reprovar cada um."""
-import pathlib, shutil, subprocess, sys, tempfile, unittest
+import json, pathlib, shutil, subprocess, sys, tempfile, unittest
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 
@@ -43,6 +43,20 @@ class Personalizar(unittest.TestCase):
 
     def test_regra_da_casa_reprova(self):
         self.assertIn("REPROVADO: 1", gerar([("projeto.json", '"tipo": "soft_starter"', '"tipo": "direta"')], "personalizar"))
+
+
+class Desenho(unittest.TestCase):
+    def test_disjuntores_com_espacamento_diferente_na_mesma_folha(self):
+        sys.path.insert(0, str(RAIZ / "motor"))
+        from desenho import Folha
+        p = json.loads((RAIZ / "exemplo/personalizar/projeto.json").read_text(encoding="utf-8"))
+        p["logo"] = json.loads((RAIZ / "exemplo/personalizar/logo.json").read_text(encoding="utf-8"))
+        f = Folha(p, 1, 1, "Teste")
+        for x, passo in ((100, 10), (200, 8)):
+            fins = f.polos(x, 200, f"QF{passo}", 3, "disjuntor", passo=passo)
+            bloco = [e for e in f.m.query("INSERT") if e.dxf.insert.x == x][-1]
+            desenhados = {round(x + e.dxf.start.x, 2) for e in f.doc.blocks[bloco.dxf.name].query("LINE") if e.dxf.start.y == 0}
+            self.assertEqual(desenhados, {round(a, 2) for a, _ in fins})
 
 
 if __name__ == "__main__":
