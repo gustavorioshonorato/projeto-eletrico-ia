@@ -16,6 +16,7 @@ CAMADAS = {  # nome: (cor na tela, cor na impressão, espessura em 1/100 mm)
     "CINZA_CLARO": (254, 0xF0F0F0, 0), "CINZA": (254, 0xD6D6D6, 0), "CINZA_ESCURO": (8, 0x5A5A5A, 0), "VERDE_CLARO": (92, 0x9CCB5A, 0), "AMARELO": (51, 0xF4D13B, 0), "VERMELHO": (1, 0xC62828, 0),
     "CURVA_A": (254, 0xE2E2E2, 0), "CURVA_B": (9, 0xA8A8A8, 0), "CURVA_C": (9, 0xC6C6C6, 0),
     "FINO": (8, 0x555555, 13), "MEDIO": (7, 0x000000, 30), "GROSSO": (7, 0x000000, 60),
+    "CONTORNO_3D": (7, 0x000000, 18),
     "COTA": (8, 0x444444, 13), "HACHURA": (9, 0xA0A0A0, 9), "TRACEJADO": (8, 0x555555, 18), "BRANCO": (255, 0xFFFFFF, 0), "CABECALHO": (254, 0xE8E8E8, 0)}
 _F = {n: fonts.make_font(a, 1) for n, a in ((False, "arial.ttf"), (True, "arialbd.ttf"))}
 

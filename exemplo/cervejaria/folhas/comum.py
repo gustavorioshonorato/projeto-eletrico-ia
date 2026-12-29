@@ -1,4 +1,5 @@
 """Contrato do coordenador: especificação de cada tag, separação das listas, capa e listas de materiais."""
+import json, pathlib
 import math
 from calculo import br
 from desenho import largura
@@ -81,42 +82,35 @@ def grupo(t):
 
 
 def capa(s, p, r):
-    "vista da planta em elevação, resumo e conteúdo por assunto"
-    s.texto(20, 268, p["obra"].upper(), 9.5, neg=True)
-    s.texto(20, 256, "PROJETO ELÉTRICO, DE AUTOMAÇÃO E INSTRUMENTAÇÃO", 4.6)
-    s.texto(20, 247, f"Projeto e critérios: {p['autor']}", 3)
-    s.linha([(14, 241), (406, 241)], "GROSSO")
-    k, x0, y0 = .0318, 35.5, 139                                  # escala da vista e piso
-    X = lambda v: x0 + v * k; Y = lambda v: y0 + v * k
-    cx = lambda x, z, w, h, f="CINZA_CLARO", c="FINO": (s.cheio([(X(x), Y(z)), (X(x + w), Y(z)), (X(x + w), Y(z + h)), (X(x), Y(z + h))], f), s.ret(X(x), Y(z), w * k, h * k, c))
-    def corpo(x, z, d, h, t, cone=0, f="CINZA_CLARO"):
-        P = [(x - d / 2, z), (x - d / 2, z + h)] + [(x - d / 2 * math.cos(q * math.pi / 14), z + h + t * math.sin(q * math.pi / 14)) for q in range(1, 14)] + [(x + d / 2, z + h), (x + d / 2, z)]
-        if cone: P += [(x + 40, z - cone), (x - 40, z - cone)]
-        P = [(X(a), Y(b)) for a, b in P]; s.cheio(P, f); s.linha(P, "MEDIO", True); s.linha([(X(x - d / 2), Y(z + h)), (X(x + d / 2), Y(z + h))], "FINO")
-        if cone: s.linha([(X(x - d / 2), Y(z)), (X(x + d / 2), Y(z))], "FINO")
-    for i in range(4):
-        x = 6200 + 1330 * i
-        for q in (-540, 480): cx(x + q, 0, 60, 950, "CINZA")
-        corpo(x, 900, 1180, 1480, 230, 570); s.texto(X(x), Y(1650), f"FV-0{i + 1}", 2.8, "C", True); s.linha([(X(x), Y(330)), (X(x), Y(150))], "MEDIO")
-    s.linha([(X(6200), Y(150)), (X(10190), Y(150))], "MEDIO")
-    for x in (240, 1700, 3200, 4770): cx(x, 0, 90, 900, "CINZA")
-    cx(200, 900, 4700, 45, "CINZA_ESCURO")
-    for i, (n, d) in enumerate((("TQ-101", 1150), ("TQ-102", 1250), ("TQ-103", 1300))):
-        x = 980 + 1500 * i
-        for q in (-420, 360): cx(x + q, 945, 60, 210, "CINZA")
-        if i == 2: cx(x - 100, 2450, 200, 600, "COBRE")
-        if i: cx(x + 140, 2400, 170, 460, "CINZA_ESCURO")
-        corpo(x, 1140, d, 1150, 190, f="COBRE" if i == 2 else "CINZA_CLARO"); s.texto(X(x), Y(1680), n, 2.8, "C", True)
-    for i in range(3):
-        x = 700 + 1500 * i; cx(x, 0, 700, 110, "CINZA"); s.cheio([(X(x + 130 + 150 * math.cos(q * .5236)), Y(290 + 150 * math.sin(q * .5236))) for q in range(12)], "CINZA_CLARO"); s.circ(X(x + 130), Y(290), 150 * k, "FINO"); cx(x + 280, 175, 340, 230, "CINZA_ESCURO")
-    s.linha([(14, y0), (406, y0)], "GROSSO")
-    C = r["C"]; motores = [c for c in C.values() if "cv" in c]
-    s.tabela(14, 126, [46, 74], [["RESUMO", "VALOR"], ["Rede", f"{r['v']}/{p['rede']['tensao_fn_v']} V, {p['rede']['frequencia_hz']} Hz, {p['rede']['esquema']}"], ["Potência instalada", f"{br(r['P'])} kW"], ["Proteção geral", f"{r['geral']} A"],
-        ["Motores", f"{len(motores)}, sendo {sum(c['tipo'] == 'inversor' for c in motores)} com inversor"], ["Instrumentos 4-20 mA", len(p["instrumentos"])], ["Entradas e saídas", f"{len(p['io']['entradas'])} e {len(p['io']['saidas'])} digitais"], ["Válvulas", len(p["valvulas"])]], 9.4, 2.7, "EE")
+    "planta em 3D (vista3d.py), números do projeto e conteúdo por assunto"
+    s.cheio([(10, 248), (410, 248), (410, 289), (10, 289)], "SIMBOLO"); s.cheio([(10, 246.4), (410, 246.4), (410, 248), (10, 248)], "AMARELO")
+    s.texto(18, 267, p["obra"].upper(), 12.4, neg=True, camada="BRANCO")
+    s.texto(18.4, 254.6, "PROJETO ELÉTRICO, DE AUTOMAÇÃO E INSTRUMENTAÇÃO", 4.7, camada="BRANCO")
+    s.texto(402, 254.6, p["autor"], 3.2, "D", camada="BRANCO")
+    v = json.loads((pathlib.Path(__file__).parent / "vista3d.json").read_text(encoding="utf-8"))
+    x0, y0, k = 88, 64, 322 / v["largura"]; Q = lambda P: [(x0 + x * k, y0 + y * k) for x, y in P]
+    for c, *R in v["cheios"]:
+        h = s.m.add_hatch(color=256, dxfattribs={"layer": c})
+        for i, a in enumerate(R): h.paths.add_polyline_path(Q(a), is_closed=True, flags=1 if i == 0 else 16)
+    for a in v["finas"]: s.linha(Q(a), "FINO")
+    for a in v["contorno"]: s.linha(Q(a), "CONTORNO_3D")
+    for t, a in v["pontos"].items():
+        (x, y), w = Q([a])[0], largura(t, 2.4, True) + 3
+        s.cheio([(x - w / 2, y - 2.3), (x + w / 2, y - 2.3), (x + w / 2, y + 2.3), (x - w / 2, y + 2.3)], "BRANCO"); s.ret(x - w / 2, y - 2.3, w, 4.6, "MEDIO"); s.texto(x, y - 1.2, t, 2.4, "C", True)
+    motores = [c for c in r["C"].values() if "cv" in c]; R, io = p["rede"], p["io"]
+    N = [(f"{r['v']}/{R['tensao_fn_v']} V", f"{R['frequencia_hz']} Hz, {R['esquema']}"), (f"{br(r['P'])} kW", "potência instalada"), (f"{r['geral']} A", "proteção geral"), (len(motores), f"motores, {sum(c['tipo'] == 'inversor' for c in motores)} com inversor"),
+         (len(p["instrumentos"]), "instrumentos 4-20 mA"), (len(io["entradas"]) + len(io["saidas"]), "entradas e saídas digitais"), (len(p["valvulas"]), "válvulas de processo")]
+    a = (246.4 - 64) / len(N)
+    for i, (n, t) in enumerate(N):
+        y = 246.4 - a * (i + 1); s.texto(18, y + 12.4, n, 7.6, neg=True); s.texto(18.3, y + 6.4, t, 3)
+        if i: s.linha([(18, y + a), (80, y + a)], "FINO")
+    s.linha([(88, 64), (88, 246.4)], "MEDIO"); s.linha([(10, 64), (410, 64)], "GROSSO")
     G = {}
     for i, x in enumerate(p["folhas"], 1): G.setdefault(x["assunto"], []).append(i)
-    s.tabela(146, 126, [90, 40, 130], [["CONTEÚDO", "FOLHAS", "O QUE TRAZ"]] + [[a, f"{min(v):02d} a {max(v):02d}" if len(v) > 1 else f"{v[0]:02d}", {"Documentos gerais": "Índice, símbolos e numeração dos fios", "Processo e instrumentação": "P&ID, arquitetura, causa e efeito, telas", "Cálculos": "Cargas, curto-circuito e seletividade", "Diagramas elétricos": "Unifilar, força, comando, CLP e bornes",
-        "Painel": "Placa, portas, furação, cortes e plaquetas", "Campo e montagem": "Plantas, eletrocalhas, montagem e terra", "Listas": "Cabos e materiais", "Comissionamento": "Roteiro de testes antes de ligar"}[a]] for a, v in G.items()], 9.4, 2.7, "ECE")
+    w = 400 / len(G)
+    for i, (t, f) in enumerate(G.items()):
+        s.texto(10 + w * (i + .5), 52, f"{f[0]:02d} a {f[-1]:02d}" if len(f) > 1 else f"{f[0]:02d}", 4.6, "C", True); s.texto(10 + w * (i + .5), 44.4, t, 2.6, "C")
+        if i: s.linha([(10 + w * i, 38), (10 + w * i, 64)], "FINO")
 
 
 def indice(parte):  # 30 folhas por página

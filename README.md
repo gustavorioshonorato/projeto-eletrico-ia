@@ -2,7 +2,7 @@
 
 # projeto-eletrico-ia
 
-Escrevo o que o cliente pediu em um arquivo de texto e sai o projeto elétrico desenhado, em DWG. Do fluxograma ao aterramento, sem licença de AutoCAD.
+Escrevo o que o cliente pediu em um arquivo de texto e sai o projeto elétrico desenhado, em DWG. Do fluxograma até a planta em 3D, sem licença de AutoCAD.
 
 Montei com agentes de IA que projetam e revisam, cada um na sua área. Quem define os critérios e aprova é a pessoa.
 
@@ -19,6 +19,10 @@ Este foi o pedido, inteiro:
 > - Rede de 380/220 V, 60 Hz. O painel fica a 30 m da entrada.
 
 E isto é parte do que saiu:
+
+[![Capa do projeto, com a planta em 3D](docs/capa.png)](exemplo/cervejaria/projeto-completo.pdf)
+
+*Capa do projeto, com a planta desenhada a partir do modelo 3D.*
 
 [![Placa de montagem do painel](docs/placa.png)](exemplo/cervejaria/projeto-completo.pdf)
 
