@@ -1,20 +1,44 @@
-# Projeto elétrico com IA
+![Projeto elétrico completo em DWG](docs/faixa.png)
 
-Repositório para gerar projeto elétrico, de automação e instrumentação por código: 50 skills, 9 agentes, catálogo com 237 modelos de fabricante, o motor em Python e um projeto de exemplo com 60 folhas.
+# Projeto elétrico completo em DWG
 
-Funciona com agente de IA que leia arquivos e rode Python. As folhas saem em DWG, DXF e PDF.
+Você descreve o projeto, os agentes de IA desenham e revisam, e você aprova. O resultado sai em DWG, DXF e PDF, sem licença de AutoCAD.
 
-![As 60 folhas do exemplo](docs/folhas.png)
+**[Ver o projeto de exemplo em PDF](exemplo/cervejaria/projeto-completo.pdf)** · **[Baixar os DWG](exemplo/cervejaria/dwg)** · **[Como usar](#como-usar)** · **[Usar o seu equipamento](#pôr-as-suas-peças-e-regras)**
 
-**[Projeto de exemplo em PDF](exemplo/cervejaria/projeto-completo.pdf)** | **[As 60 folhas em DWG](exemplo/cervejaria/dwg)**
+## O que ele entrega
 
-> É um projeto de exemplo. Obra real precisa de profissional habilitado.
+| Parte do projeto | O que sai desenhado |
+|---|---|
+| **Automação** | Fluxograma pela ISA-5.1, telas de operação, malhas 4-20 mA e entradas e saídas do CLP |
+| **Força e proteção** | Unifilar, quadro de cargas, curto-circuito, seletividade, comando e circuito de emergência |
+| **Painel** | Placa de montagem em escala, porta, furação, régua de bornes e ligação fio a fio |
+| **Campo** | Eletrocalhas, suportes, ligação dos motores, instrumentos e aterramento |
+| **Listas** | Cabos, materiais e roteiro de testes |
+
+## Como usar
+
+**1. Baixe o repositório**
+
+```
+git clone https://github.com/gustavorioshonorato/projeto-eletrico-ia
+cd projeto-eletrico-ia
+pip install -r requirements.txt
+```
+
+Para gravar em DWG, instale também o [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter), que é gratuito.
+
+**2. Escreva o seu pedido** em um arquivo `pedido.md`: o que a instalação faz, os motores, a tensão e os seus critérios. O [pedido do exemplo](exemplo/cervejaria/pedido.md) tem 6 linhas e serve de modelo.
+
+**3. Abra a pasta no seu agente de IA** e peça: **"Leia o AGENTS.md e faça o projeto do meu pedido.md"**. Depois, revise os desenhos e aprove.
+
+> O exemplo é uma microcervejaria. Projeto real precisa de profissional habilitado.
 
 ## O que tem em cada pasta
 
 | Pasta | O que você encontra |
 |---|---|
-| [`skills/`](skills) | 50 arquivos de regra. A maioria é de norma: NBR 5410, NBR 5419, NR-10, NR-12, IEC e ISA. Cada um traz passo a passo, conta feita, armadilha de obra e o que reprova. [Lista completa](#as-50-skills) |
+| [`skills/`](skills) | O passo a passo de cada parte do projeto. A maioria é de norma: NBR 5410, NBR 5419, NR-10, NR-12, IEC e ISA. Cada um traz passo a passo, conta feita, erro comum e o que reprova. [Lista completa](#as-50-skills) |
 | [`agents/`](agents) | 4 projetistas, 3 revisores, 1 controle de qualidade e 1 revisor de escopo, que compara o projeto com o pedido do cliente |
 | [`catalogo/`](catalogo) | 56 motores, 54 minidisjuntores, 34 disjuntores-motores, 26 relés de sobrecarga, 16 contatores, 14 sensores, 13 soft-starters, CLP, fontes, relés, bornes e inversores. Cada arquivo diz de que documento saiu o dado e o que falta confirmar |
 | [`motor/`](motor) | O programa que calcula, desenha e confere |
@@ -23,6 +47,8 @@ Funciona com agente de IA que leia arquivos e rode Python. As folhas saem em DWG
 | [`testes/`](testes) | 8 testes. Cinco estragam o projeto e exigem que o motor reprove |
 
 ## O projeto de exemplo
+
+![As 60 folhas do exemplo](docs/folhas.png)
 
 7 motores, 60 kW de aquecimento, chiller, CLP e IHM. O [pedido](exemplo/cervejaria/pedido.md) tem 6 linhas; o que ele não dizia foi adotado e está no [`projeto.json`](exemplo/cervejaria/projeto.json).
 
@@ -51,15 +77,9 @@ Funciona com agente de IA que leia arquivos e rode Python. As folhas saem em DWG
 | **Sensor de temperatura em corte** | **Aterramento** |
 | ![](docs/temperatura.png) | ![](docs/aterramento.png) |
 
-## Usar com o seu agente de IA
+## Em cada agente de IA
 
-```
-git clone https://github.com/gustavorioshonorato/projeto-eletrico-ia
-cd projeto-eletrico-ia
-pip install -r requirements.txt
-```
-
-Abra a pasta no seu agente e peça: **"Leia o AGENTS.md e faça o projeto do meu pedido.md"**. O [pedido do exemplo](exemplo/cervejaria/pedido.md) mostra o que escrever.
+Funciona com agente que leia arquivos e rode Python.
 
 | Agente | Como ele acha as regras |
 |---|---|
@@ -108,9 +128,9 @@ São três classes. Você copia a mais parecida e muda só o que é diferente. O
 
 | Classe | O que é | Onde fica |
 |---|---|---|
-| `Peca` | Ficha de catálogo: motor, contator, a bomba que só a sua empresa usa | `sua-obra/catalogo/*.json` |
-| `Carga` | Como um circuito é calculado: corrente, proteção, manobra, cabo | `sua-obra/minhas/*.py` |
-| `Regra` | O que reprova o projeto | `sua-obra/minhas/*.py` |
+| `Peca` | Ficha de catálogo: motor, contator, a bomba que só a sua empresa usa | `seu-projeto/catalogo/*.json` |
+| `Carga` | Como um circuito é calculado: corrente, proteção, manobra, cabo | `seu-projeto/minhas/*.py` |
+| `Regra` | O que reprova o projeto | `seu-projeto/minhas/*.py` |
 
 Uma partida com soft-starter é a partida direta com a corrente de partida trocada:
 
