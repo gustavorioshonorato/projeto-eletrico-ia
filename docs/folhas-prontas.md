@@ -2,7 +2,7 @@
 
 São 18 folhas que saem direto dos dados do `projeto.json`, já cotadas, numeradas e conferidas. Serve para gastar o tempo no que é só do seu projeto.
 
-O exemplo é uma casa de bombas com 18 folhas e nenhuma linha de código: [`exemplo/pronto/projeto.json`](../exemplo/pronto/projeto.json).
+O exemplo é uma casa de bombas com 19 folhas. Dezoito saem só dos dados em [`projeto.json`](../exemplo/pronto/projeto.json); a da boia de nível foi desenhada à mão, em [`det_extra.py`](../exemplo/pronto/folhas/det_extra.py), para servir de modelo.
 
 ```
 python motor/gerar.py exemplo/pronto
@@ -72,5 +72,5 @@ O cabo sobe do painel até a eletrocalha, anda por ela, sai no ponto mais perto 
 
 - **Mudar a descrição de uma peça:** `"especificacoes": {"K1": "Contator ..."}` no projeto.
 - **Refazer uma folha:** escreva a sua em `folhas/det_extra.py` com o mesmo título. A sua entra no lugar.
-- **Folha que não existe:** a mesma coisa, com título novo e uma entrada em `"folhas"`. O passo a passo está em [`sheet-detailing`](../skills/sheet-detailing/SKILL.md).
+- **Folha que não existe:** copie a estrutura de [`det_extra.py`](../exemplo/pronto/folhas/det_extra.py), com título novo e uma entrada em `"folhas"`. O passo a passo está em [`sheet-detailing`](../skills/sheet-detailing/SKILL.md).
 - **Motor de outra marca:** ficha no `catalogo/` do projeto, como em [usar o seu equipamento](personalizar.md).

@@ -55,6 +55,12 @@ class Prontas(unittest.TestCase):
     def test_partida_direta_acima_do_limite_do_cliente(self):
         self.assertIn("REPROVADO: 1", gerar([("projeto.json", '"limite_partida_direta_cv": 7.5', '"limite_partida_direta_cv": 4')], "pronto"))
 
+    def test_projeto_sem_carga_nenhuma(self):
+        p = (RAIZ / "exemplo/pronto/projeto.json").read_text(encoding="utf-8")
+        i, j = p.index('  {"n": 1'), p.index('  {"n": 5')
+        folhas = p[p.index('"folhas"'):]
+        self.assertIn("REPROVADO", gerar([("projeto.json", p[i:j], ""), ("projeto.json", folhas, '"folhas": [{"titulo": "Quadro de cargas"}]\n}\n'), ("folhas/det_extra.py", 'FOLHAS = [("Campo - montagem da boia LSL-01", boia, "INDICADA")]', 'FOLHAS = [("Quadro de cargas", lambda s, p, r: s.texto(20, 200, "EST-01, 2 cv"), "")]')], "pronto"))
+
     def test_nota_de_detalhe_minima(self):
         self.assertEqual(gerar([("projeto.json", '"alimentador_m"', '"detalhe_minimo": 75, "alimentador_m"')], "pronto"), "APROVADO")
         self.assertIn("REPROVADO", gerar([("projeto.json", '"obra"', '"detalhe_minimo": 90, "obra"')], "personalizar"))

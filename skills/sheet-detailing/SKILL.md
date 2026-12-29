@@ -39,6 +39,7 @@ FOLHAS = [("Título igual ao do plano", minha, "1:5")]            # escala "" = 
 ## Padrão visual
 - Preto e cinza; cor só com função. Contorno `GROSSO`, vista `MEDIO`, detalhe `FINO`, eixo `TRACEJADO`. `CINZA_CLARO`, `CINZA` e `CINZA_ESCURO` dão volume. Peças vizinhas em corte têm hachuras diferentes.
 - Texto mínimo 2 mm, sem encostar em linha. Listas com letra de 2,5 mm. Balão numerado com o nome da peça. Escala ao lado do título da vista.
+- Em folha de detalhe, a figura ocupa metade da folha ou mais. Escolha a escala para isso: peça de 40 mm se desenha em 2:1, não em 1:2.
 - Sem nota de dúvida. Fabricante e código só com dado do `catalogo/`, que tem documento e página.
 
 ## Antes de entregar

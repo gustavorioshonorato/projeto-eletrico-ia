@@ -20,7 +20,7 @@ FOLHAS = {
     "seguranca": ("Comando - emergência", "Diagramas elétricos", forca.seguranca, "", '"emergencias" no projeto; sem isso, uma na porta'),
     "comando": ("Comando - liga e desliga", "Diagramas elétricos", forca.comando, "", '"circuitos": [1, 2, 3], até 6 por folha. Peça também a folha seguranca. No circuito: "permissivos" e "depois_de"'),
     "bornes": ("Bornes do painel", "Diagramas elétricos", painel.bornes, "", 'mais de 6 circuitos: duas folhas, com "regua": "X1" e "regua": "X2"'),
-    "placa": ("Painel - placa de montagem", "Painel", painel.placa, "INDICADA", '"painel": {"armario_mm": [700, 1000, 300]} se quiser fixar o tamanho'),
+    "placa": ("Painel - placa de montagem", "Painel", painel.placa, "INDICADA", '"painel": {"armario_mm": [700, 1000, 300]} só se o cliente deu a medida; sem isso o programa escolhe o armário'),
     "porta": ("Painel - porta e furação", "Painel", painel.porta, "INDICADA", "peça junto com comando"),
     "fio_a_fio": ("Painel - partidas fio a fio", "Painel", painel.fio_a_fio, "INDICADA", '"circuitos": [1, 2, 3], até 4 por folha'),
     "planta": ("Planta - eletrocalhas", "Campo e montagem", campo.planta, "INDICADA", '"planta" no projeto: formato em motor/percurso.py'),

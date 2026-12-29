@@ -142,7 +142,11 @@ class Folha:
         for x in (84, 200, 288, 334, 374):
             s.linha([(x, 8), (x, 38)], "MEDIO")
 
+        cabe = lambda v, h, w, neg=True: h if largura(str(v), h, neg) <= w else h * w / largura(str(v), h, neg)      # nome comprido diminui, não invade a célula do lado
+        fim = {84: 200, 200: 288, 288: 334, 334: 374, 374: 410}
+
         def cel(x, y, r, v, h=2.4, neg=True):
+            h = cabe(v, h, fim.get(x, 999) - x - 3 if y != 8 or x > 200 else 60, neg)
             s.texto(x + 1.6, y + 6.8, r, 1.7, conf=False)
             s.texto(x + 1.6, y + 1.8, v, h, neg=neg, conf=False)
         P = s.p
@@ -154,7 +158,7 @@ class Folha:
                 for i, r in enumerate(q): h.paths.add_polyline_path([(x0 + u * k, y0 + v * k) for u, v in r], is_closed=True, flags=1 if i == 0 else 16)
             s.texto(47, 10.4, c, 1.7, "C", conf=False)
         else:
-            s.texto(14, 27, a, 5, neg=True, conf=False); s.texto(14, 20, b, 5, neg=True, conf=False); s.texto(14, 12, c, 1.9, conf=False)
+            q = min(cabe(a, 5, 67), cabe(b, 5, 67)); s.texto(14, 27, a, q, neg=True, conf=False); s.texto(14, 20, b, q, neg=True, conf=False); s.texto(14, 12, c, cabe(c, 1.9, 67, False), conf=False)
         s.linha([(84, 28), (410, 28)], "FINO")
         s.linha([(200, 18), (410, 18)], "FINO")
         cel(84, 28, "PROJETO", P["obra"].upper(), 2.8)

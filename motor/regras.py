@@ -19,6 +19,14 @@ class CorrenteProtecaoCabo(Regra):
         return E
 
 
+class CargasNoCalculo(Regra):
+    nome = "Cargas do projeto passam pelo cálculo"
+
+    def conferir(s, obra):
+        T = [f["titulo"] for f in obra.projeto["folhas"] if re.search(r"(?i)carga|unifilar|for[çc]a", f.get("titulo", ""))]
+        return [f"a folha {T[0]} existe, mas \"circuitos\" do projeto.json não tem nenhuma carga: nada foi calculado nem conferido"] if T and not any(c.get("i") and c["tipo"] != "fonte" for c in obra.circuitos) else []
+
+
 class CapacidadeDeInterrupcao(Regra):
     nome = "Disjuntor aguenta o curto-circuito do quadro"
     fonte = "icu_ka em catalogo/disjuntores_motor.json; usa o curto na entrada, que é o pior caso"

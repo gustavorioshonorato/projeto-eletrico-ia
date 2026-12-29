@@ -1,6 +1,6 @@
 # O que é conferido antes de entregar
 
-O projeto só sai `APROVADO` se passar por estas onze:
+O projeto só sai `APROVADO` se passar por estas doze:
 
 1. Os quatro projetistas não se contradizem.
 2. Cada fio tem número e chega a um pino nas duas pontas.
@@ -13,6 +13,7 @@ O projeto só sai `APROVADO` se passar por estas onze:
 9. O comando do inversor chega na tensão que o módulo pede.
 10. Nenhum motor parte direto acima do limite do cliente, quando ele deu um.
 11. O comprimento de cada cabo é o do caminho na planta.
+12. As cargas passaram pelo cálculo, e não estão só escritas em uma tabela.
 
 ## O que falta em cada folha
 
@@ -25,7 +26,7 @@ Passar na conferência quer dizer que está certo, não que está completo. Por 
         - falta lista de peças com trilho
 ```
 
-A régua foi tirada da cervejaria, que fica em 96. Com `"detalhe_minimo": 80` no `projeto.json`, folha abaixo disso reprova o projeto. A nota conta o que está escrito e desenhado; não substitui olhar a folha.
+A régua foi tirada da cervejaria, que fica em 97. Com `"detalhe_minimo": 80` no `projeto.json`, folha abaixo disso reprova o projeto. A nota conta o que está escrito e desenhado; não substitui olhar a folha.
 
 Trocando RF-01 por RF-99 na lista de materiais, sai isto:
 

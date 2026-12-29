@@ -36,7 +36,7 @@ def componentes(mods, p, r):
 
 def materiais(mods, p, r, comp):
     "lista final: {grupo: [(tags, descrição, quantidade, unidade)]}. comum.grupo(tag) diz a lista de cada tag"
-    G = {}; grupo = next((m.grupo for m in mods if hasattr(m, "grupo")), lambda t: prontas.base.grupo(t, p))
+    G = {}; grupo = next((m.grupo for m in mods if getattr(m, "grupo", prontas.base.grupo) is not prontas.base.grupo), lambda t: prontas.base.grupo(t, p))
     for t, (q, d) in comp.items(): g = grupo(t); g and G.setdefault(g, {}).setdefault(d, []).append((t, q))
     out = {g: [(", ".join(t for t, _ in L), d, sum(q for _, q in L), "un") for d, L in v.items()] for g, v in G.items()}
     for m in mods:
@@ -82,7 +82,7 @@ def desenhar(pasta, so=None):
     for x in p["folhas"]:
         if x["titulo"] not in func: continue
         _, f, escala = func[x["titulo"]]
-        s = Folha(p, indice[x["titulo"]], len(plano), x["titulo"], escala or "SEM ESCALA", x["assunto"], indice)
+        s = Folha(p, indice[x["titulo"]], len(plano), x["titulo"], escala or "SEM ESCALA", x.get("assunto", ""), indice)
         s.opcoes = x; f(s, p, r); folhas.append(s)
     if usa: nas = {t for s in folhas for t in s.tags}; proprias = componentes(mods, p, r)[0]; comp = {t: d for t, d in comp.items() if t in nas or t in proprias}
     for s in folhas: s.preencher_cruzadas(folhas); s.finalizar()
