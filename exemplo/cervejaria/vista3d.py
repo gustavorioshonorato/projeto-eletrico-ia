@@ -47,8 +47,8 @@ def vista():
     d = np.load(TMP); P, T, O, N = d["P"], d["T"], d["O"], d["N"]
     a, e = math.radians(AZ), math.radians(EL); D = np.array([math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)]); R = np.array([-math.sin(a), math.cos(a), 0]); U = np.cross(D, R)
     Q = P - (np.array(ALVO) + D * DIST); z = -(Q @ D); xy = np.c_[Q @ R, Q @ U] / z[:, None]
-    usa = np.unique(T[O != list(N).index("Piso")]); mn, mx = xy[usa].min(0), xy[usa].max(0); W = 5200; esc = (W - 40) / (mx[0] - mn[0]); H = int((mx[1] - mn[1]) * esc) + 66
-    s = (xy - mn) * esc + (20, 50); w = 1 / z                    # 1/z é linear na tela
+    usa = np.unique(T[O != list(N).index("Piso")]); mn, mx = xy[usa].min(0), xy[usa].max(0); W = 5200; esc = (W - 450) / (mx[0] - mn[0]); H = int((mx[1] - mn[1]) * esc) + 75
+    s = (xy - mn) * esc + (225, 50); w = 1 / z                    # 1/z é linear na tela
     n = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
     L = np.array([-.35, -.62, .70]); L /= np.linalg.norm(L); luz = .5 + .5 * (n @ L)
     olho = np.array(ALVO) + D * DIST; frente = np.einsum("ij,ij->i", n, olho - P[T[:, 0]]) > 0
@@ -100,7 +100,7 @@ def vista():
     pol = shapely.coverage_simplify(np.array(pol), 1.6)
     ch = [[t, *[[(round(x * mm, 2), round(y * mm, 2)) for x, y in r.coords[:-1]] for r in (q.exterior, *q.interiors) if abs(shapely.Polygon(r).area) > 6]] for t, G in zip(de, pol) for q in getattr(G, "geoms", [G]) if not q.is_empty and q.area > 6]
     def ponto(*c):
-        q = np.array(c) - olho; return [round(float(v), 1) for v in ((np.array([q @ R, q @ U]) / -(q @ D) - mn) * esc + (20, 50)) * mm]
+        q = np.array(c) - olho; return [round(float(v), 1) for v in ((np.array([q @ R, q @ U]) / -(q @ D) - mn) * esc + (225, 50)) * mm]
     alvo = {"TQ-101": (760, 3790, 2090), "TQ-102": (2480, 3705, 2090), "TQ-103": (3980, 3680, 2090), "FV-01": (5560, 3790, 2350), "FV-02": (7500, 3740, 2130), "FV-03": (5475, 1960, 2060), "FV-04": (7640, 1860, 1900), "QCP-01": (4990, 620, 620), "MO-01": (560, 1500, 230)}
     alvo = {k: ponto(*v) for k, v in alvo.items()}
     (A / "folhas/vista3d.json").write_text(json.dumps(dict(largura=392, altura=round(H * mm, 1), cheios=ch, contorno=linhas["c"], finas=linhas["f"], pontos=alvo), separators=(",", ":")), encoding="utf-8")

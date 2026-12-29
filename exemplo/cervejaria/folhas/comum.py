@@ -82,13 +82,13 @@ def grupo(t):
 
 
 def capa(s, p, r):
-    "planta em 3D (vista3d.py), números do projeto e conteúdo por assunto"
+    "título e planta em 3D (vista3d.py)"
     s.cheio([(10, 248), (410, 248), (410, 289), (10, 289)], "SIMBOLO"); s.cheio([(10, 246.4), (410, 246.4), (410, 248), (10, 248)], "AMARELO")
     s.texto(18, 267, p["obra"].upper(), 12.4, neg=True, camada="BRANCO")
     s.texto(18.4, 254.6, "PROJETO ELÉTRICO, DE AUTOMAÇÃO E INSTRUMENTAÇÃO", 4.7, camada="BRANCO")
     s.texto(402, 254.6, p["autor"], 3.2, "D", camada="BRANCO")
     v = json.loads((pathlib.Path(__file__).parent / "vista3d.json").read_text(encoding="utf-8"))
-    x0, y0, k = 88, 64, 322 / v["largura"]; Q = lambda P: [(x0 + x * k, y0 + y * k) for x, y in P]
+    x0, y0, k = 10, 38, 400 / v["largura"]; Q = lambda P: [(x0 + x * k, y0 + y * k) for x, y in P]
     for c, *R in v["cheios"]:
         h = s.m.add_hatch(color=256, dxfattribs={"layer": c})
         for i, a in enumerate(R): h.paths.add_polyline_path(Q(a), is_closed=True, flags=1 if i == 0 else 16)
@@ -97,20 +97,7 @@ def capa(s, p, r):
     for t, a in v["pontos"].items():
         (x, y), w = Q([a])[0], largura(t, 2.4, True) + 3
         s.cheio([(x - w / 2, y - 2.3), (x + w / 2, y - 2.3), (x + w / 2, y + 2.3), (x - w / 2, y + 2.3)], "BRANCO"); s.ret(x - w / 2, y - 2.3, w, 4.6, "MEDIO"); s.texto(x, y - 1.2, t, 2.4, "C", True)
-    motores = [c for c in r["C"].values() if "cv" in c]; R, io = p["rede"], p["io"]
-    N = [(f"{r['v']}/{R['tensao_fn_v']} V", f"{R['frequencia_hz']} Hz, {R['esquema']}"), (f"{br(r['P'])} kW", "potência instalada"), (f"{r['geral']} A", "proteção geral"), (len(motores), f"motores, {sum(c['tipo'] == 'inversor' for c in motores)} com inversor"),
-         (len(p["instrumentos"]), "instrumentos 4-20 mA"), (len(io["entradas"]) + len(io["saidas"]), "entradas e saídas digitais"), (len(p["valvulas"]), "válvulas de processo")]
-    a = (246.4 - 64) / len(N)
-    for i, (n, t) in enumerate(N):
-        y = 246.4 - a * (i + 1); s.texto(18, y + 12.4, n, 7.6, neg=True); s.texto(18.3, y + 6.4, t, 3)
-        if i: s.linha([(18, y + a), (80, y + a)], "FINO")
-    s.linha([(88, 64), (88, 246.4)], "MEDIO"); s.linha([(10, 64), (410, 64)], "GROSSO")
-    G = {}
-    for i, x in enumerate(p["folhas"], 1): G.setdefault(x["assunto"], []).append(i)
-    w = 400 / len(G)
-    for i, (t, f) in enumerate(G.items()):
-        s.texto(10 + w * (i + .5), 52, f"{f[0]:02d} a {f[-1]:02d}" if len(f) > 1 else f"{f[0]:02d}", 4.6, "C", True); s.texto(10 + w * (i + .5), 44.4, t, 2.6, "C")
-        if i: s.linha([(10 + w * i, 38), (10 + w * i, 64)], "FINO")
+    s.ret(10, 8, 400, 281, "MOLDURA"); s.linha([(10, 38), (410, 38)], "MOLDURA")
 
 
 def indice(parte):  # 30 folhas por página
