@@ -1,53 +1,53 @@
 ---
 name: nbr5410-earthing-bonding
-description: Projeta barra de terra, equipotencialização principal, PE e ligação de massas pela NBR 5410. Use na folha de aterramento, na barra PE do painel e quando houver SPDA, eletrocalha ou tanque metálico.
+description: Designs the earth bar, main equipotential bonding, PE and connection of exposed parts following NBR 5410. Use for the earthing sheet, the panel PE bar and when there is lightning protection, a cable tray or a metal tank.
 ---
-# Aterramento e equipotencialização
+# Earthing and equipotential bonding
 
-Haste cravada não desliga disjuntor em esquema TN. Quem desliga é o PE contínuo e grosso o bastante. A equipotencialização cuida da diferença de tensão entre massas próximas.
+A rod in the ground doesn't trip a breaker in a TN system. What trips it is a continuous PE that is thick enough. Bonding deals with the voltage difference between nearby exposed parts.
 
-## Norma
-ABNT NBR 5410:2004 (confirme a edição vigente), item 6.4. Equipotencialização principal em 6.4.2.1, PE em 6.4.3, seções do condutor principal em 6.4.4.1.1. SPDA na ABNT NBR 5419-3:2026.
+## Standard
+ABNT NBR 5410:2004 (confirm the current edition), clause 6.4. Main equipotential bonding in 6.4.2.1, PE in 6.4.3, sizes of the main conductor in 6.4.4.1.1. Lightning protection in ABNT NBR 5419-3:2026.
 
-## Entradas
-- Esquema de aterramento e ponto onde neutro e PE se separam.
-- Seções de fase, Icc e tempo de atuação da proteção.
-- Eletrodo existente: anel, armadura da fundação, hastes. Peça o laudo.
-- Massas e elementos condutivos: tanques, tubulação, estrutura, eletrocalha, passarela.
+## Inputs
+- Earthing system and the point where neutral and PE separate.
+- Phase sizes, fault level and tripping time of the protection.
+- Existing electrode: ring, foundation reinforcement, rods. Ask for the report.
+- Exposed and extraneous parts: tanks, piping, structure, cable tray, walkway.
 
-## Passo a passo
-1. Defina o barramento de equipotencialização principal (BEP) perto da entrada de energia.
-2. Ligue nele: eletrodo, PE de entrada, neutro conforme o esquema, estrutura, tubulações metálicas e SPDA.
-3. PE pela seção da fase: até 16 mm², igual; de 16 a 35, 16 mm²; acima, metade.
-4. PE por conta, quando o critério acima ficar caro ou apertado: S = √(I²·t)/k.
-5. Condutor de equipotencialização principal: metade do maior PE, com mínimo de 6 mm² em cobre e limite usual de 25 mm².
-6. Um borne por condutor na barra. Reserve 20 % de furos.
-7. Eletrocalha: continuidade em cada emenda e ligação nas duas pontas.
-8. Terra de instrumento: a blindagem vai à barra num lado só, com ligação curta. Ela não substitui o PE da carcaça.
-9. Numere os furos da barra e repita o número na lista de cabos.
+## Step by step
+1. Place the main earthing terminal (BEP) near the incoming supply.
+2. Connect to it: electrode, incoming PE, neutral according to the system, structure, metal pipes and lightning protection.
+3. PE from the phase size: up to 16 mm², equal; from 16 to 35, 16 mm²; above that, half.
+4. PE by calculation, when the criterion above gets expensive or tight: S = √(I²·t)/k.
+5. Main bonding conductor: half of the largest PE, with a minimum of 6 mm² in copper and a usual limit of 25 mm².
+6. One terminal per conductor on the bar. Keep 20 % of the holes spare.
+7. Cable tray: continuity at every joint and connection at both ends.
+8. Instrument earth: the screen goes to the bar at one end only, with a short connection. It doesn't replace the PE of the housing.
+9. Number the holes of the bar and repeat the number in the cable list.
 
-## Conta: PE do alimentador da cervejaria
-- Fase de 95 mm². Metade dá 47,5, então 50 mm².
-- Pela conta: 10 kA durante 0,1 s com k = 115. S = √(10000² × 0,1)/115 = 27,5 mm². Os 50 mm² atendem.
-- Resistência esperada no ensaio, cobre a 20 °C: PE de 16 mm² com 9 m, 10 mΩ. PE de 2,5 mm² com 14 m, 100 mΩ.
-- Leia o ensaio contra esse valor. Um limite único para todos os cabos aprova cabo curto com mau contato.
+## Calculation: PE of the brewery feeder
+- Phase of 95 mm². Half gives 47.5, so 50 mm².
+- By calculation: 10 kA for 0.1 s with k = 115. S = √(10000² × 0.1)/115 = 27.5 mm². The 50 mm² is enough.
+- Resistance expected in the test, copper at 20 °C: 16 mm² PE with 9 m, 10 mΩ. 2.5 mm² PE with 14 m, 100 mΩ.
+- Read the test against that value. A single limit for every cable approves a short cable with a bad contact.
 
-## Armadilhas de obra
-- "Terra eletrônico" separado, com haste própria. Numa descarga os dois terras ficam com tensões diferentes e queimam a placa de comunicação.
-- Tubulação, eletroduto flexível e braçadeira usados como PE. O 6.4.3.2.3 lista o que não serve.
-- Pintura entre a placa de montagem e a barra. Exija arruela de contato ou raspagem.
-- Porta do painel com botão e IHM sem cordoalha.
-- Neutro ligado ao PE em segundo ponto. A corrente de retorno passa pela estrutura.
+## Site traps
+- A separate "electronic earth" with its own rod. In a lightning strike the two earths are at different voltages and burn the communication card.
+- Piping, flexible conduit and clamps used as PE. Clause 6.4.3.2.3 lists what isn't allowed.
+- Paint between the mounting plate and the bar. Require a contact washer or scraping.
+- A panel door with buttons and HMI and no earth braid.
+- Neutral connected to PE at a second point. The return current flows through the structure.
 
-## Reprova se
-- A folha traz só hastes e "R ≤ 10 Ω", sem BEP e sem PE.
-- Duas ligações dividem o mesmo parafuso da barra.
-- Há SPDA e ele não chega ao BEP.
-- A barra desenhada tem menos furos que a lista de cabos.
+## Reject if
+- The sheet shows only rods and "R ≤ 10 Ω", with no BEP and no PE.
+- Two connections share the same screw on the bar.
+- There is lightning protection and it doesn't reach the BEP.
+- The bar drawn has fewer holes than the cable list needs.
 
-## No motor
-- Confere: cada carga com cabo de campo chega à rede PE no desenho. Calcula o PE pela seção da fase.
-- Não confere: BEP, eletrodo, conta adiabática, eletrocalha, porta, furo repetido na barra e malha de blindagem.
+## In the program
+- Checks: each load with a field cable reaches the PE net on the drawing. Calculates the PE from the phase size.
+- Doesn't check: BEP, electrode, adiabatic calculation, cable tray, door, repeated hole on the bar and screen braid.
 
-## Precisa de gente
-Medição de resistência do eletrodo, continuidade dos PE e laudo do SPDA por profissional habilitado. Resistividade do solo só vem de medição no terreno.
+## Needs a person
+Measurement of electrode resistance, PE continuity and the lightning protection report by a qualified professional. Soil resistivity only comes from measuring on site.

@@ -3,12 +3,12 @@
   "owner": {
     "name": "Gustavo Rios Honorato"
   },
-  "description": "Projeto elétrico, de automação e instrumentação com IA: do pedido às folhas em DXF e PDF, com critério de projetista, peça real com fonte e um motor que reprova o que não fecha. Sem licença de AutoCAD.",
+  "description": "Electrical, automation and instrumentation projects with AI: from the client's request to DXF and PDF sheets, with a designer's criteria, real parts with their source and a program that rejects what doesn't add up. No AutoCAD licence.",
   "plugins": [
     {
       "name": "projeto-eletrico-ia",
       "source": "./",
-      "description": "Projeto elétrico, de automação e instrumentação com IA: do pedido às folhas em DXF e PDF, com critério de projetista, peça real com fonte e um motor que reprova o que não fecha. Sem licença de AutoCAD."
+      "description": "Electrical, automation and instrumentation projects with AI: from the client's request to DXF and PDF sheets, with a designer's criteria, real parts with their source and a program that rejects what doesn't add up. No AutoCAD licence."
     }
   ]
 }

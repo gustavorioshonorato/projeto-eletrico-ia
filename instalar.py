@@ -1,9 +1,9 @@
-"""Leva as skills para o projeto em que você vai trabalhar, no lugar em que o seu agente procura.
+"""Copies the skills into the project you are going to work on, where your agent looks for them.
 
-python instalar.py PASTA_DO_SEU_PROJETO
+python instalar.py YOUR_PROJECT_FOLDER
 
-Grava em .agents/skills (Codex, Gemini CLI e outros) e em .claude/skills e .claude/agents (Claude Code).
-Não apaga nem troca arquivo que já existe com conteúdo diferente: avisa e segue.
+Writes to .agents/skills (Codex, Gemini CLI and others) and to .claude/skills and .claude/agents (Claude Code).
+Never deletes or replaces a file that already exists with different content: it tells you and moves on.
 """
 import pathlib, sys
 
@@ -25,5 +25,5 @@ def instalar(destino):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) != 2: sys.exit(__doc__)
-    n, m = instalar(sys.argv[1]); print(f"{n} arquivos prontos em {pathlib.Path(sys.argv[1]).resolve()}")
-    for a in m: print("mantido como estava:", a)
+    n, m = instalar(sys.argv[1]); print(f"{n} files ready in {pathlib.Path(sys.argv[1]).resolve()}")
+    for a in m: print("kept as it was:", a)

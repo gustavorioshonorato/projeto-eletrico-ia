@@ -1,23 +1,23 @@
 ---
 name: drafting-standard
-description: Padrão de apresentação e de trabalho para documentos técnicos, desenhos, listas e pastas de entrega. Use ao criar ou revisar qualquer material técnico que um cliente vai receber.
+description: Presentation and working standard for technical documents, drawings, lists and delivery folders. Use when creating or reviewing any technical material a client will receive.
 ---
-# Padrão de escritório
+# Office standard
 
-**Desenho**
-- Um assunto por folha. Lista longa e diagrama ficam em folhas separadas. Quadro curto pode acompanhar o desenho que ele explica.
-- O desenho não explica o que já mostra. Fica o rótulo, a tag, o valor e a cota.
-- Texto nunca encosta em linha. Letra legível em A3 impresso.
-- Espessura de linha tem função: corte grosso, vista média, eixo e projeção tracejados.
-- Cor só quando ajuda a ler. Carimbo igual em todas as folhas.
+**Drawing**
+- One subject per sheet. A long list and a diagram go on separate sheets. A short table can go with the drawing it explains.
+- The drawing doesn't explain what it already shows. Labels, tags, values and dimensions stay.
+- Text never touches a line. Letters are legible on a printed A3.
+- Line thickness has a function: section thick, view medium, centre line and projection dashed.
+- Colour only when it helps reading. Same title block on every sheet.
 
-**Dado**
-- Cada dado mora em um lugar só. O resto é gerado.
-- O que falta vira pendência, com quem responde e o que muda. Nunca vira chute.
-- Medida suposta é informada como suposta, fora do desenho.
+**Data**
+- Each value lives in one place. The rest is generated.
+- What is missing becomes a pending item, with who answers and what changes. It never becomes a guess.
+- An assumed dimension is reported as assumed, outside the drawing.
 
-**Entrega**
-- Pasta numerada, nome de arquivo que se explica, um documento de abertura curto.
-- Original recebido não se altera. Trabalhe em cópia.
-- Nada de rascunho, nota interna ou nome de outro cliente no material final.
-- "Pronto" exige evidência: o arquivo abriu, a folha foi vista, o teste passou.
+**Delivery**
+- Numbered folder, file names that explain themselves, one short opening document.
+- Originals received are not changed. Work on a copy.
+- No drafts, internal notes or another client's name in the final material.
+- "Done" needs evidence: the file opened, the sheet was looked at, the test passed.

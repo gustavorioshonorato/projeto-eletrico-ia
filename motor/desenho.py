@@ -8,6 +8,7 @@ import ezdxf
 from ezdxf import units
 from ezdxf.enums import TextEntityAlignment as Al
 from ezdxf.fonts import fonts
+import idioma
 
 CAMADAS = {  # nome: (cor na tela, cor na impressão, espessura em 1/100 mm)
     "MOLDURA": (7, 0x000000, 50), "TEXTO": (7, 0x000000, 18), "SIMBOLO": (7, 0x000000, 30),
@@ -22,6 +23,7 @@ _F = {n: fonts.make_font(a, 1) for n, a in ((False, "arial.ttf"), (True, "arialb
 
 
 def largura(t, h, neg=False):
+    t = idioma.T(t)
     return _F[neg].text_width(t) * h / (_F[neg].measurements.cap_height or .716)
 
 
@@ -29,6 +31,7 @@ class Folha:
     X0, X1, Y0, Y1 = 14, 406, 44, 284
 
     def __init__(s, projeto, num, total, titulo, escala="SEM ESCALA", assunto="", indice=None):
+        idioma.usar(projeto)
         s.p, s.num, s.total, s.titulo, s.escala = projeto, num, total, titulo, escala
         s.assunto, s.indice, s.cruzadas = assunto, indice or {}, []
         s.doc = ezdxf.new("R2018")
@@ -42,12 +45,12 @@ class Folha:
         s.doc.styles.add("NORMAL", font="arial.ttf")
         s.doc.styles.add("NEGRITO", font="arialbd.ttf")
         s.fios, s.pinos, s.elementos, s.nomes, s.numeros, s.textos, s.erros, s.livres = [], [], [], [], [], [], [], []
-        s.tags = set()
+        s.tags, s.originais = set(), []
         s._moldura()
 
     # ---------- básico
     def texto(s, x, y, t, h=2.5, a="E", neg=False, rot=0, conf=True, camada="TEXTO"):
-        e = s.m.add_text(str(t), height=h, rotation=rot, dxfattribs={"layer": camada, "style": "NEGRITO" if neg else "NORMAL"})
+        e = s.m.add_text(idioma.T(t), height=h, rotation=rot, dxfattribs={"layer": camada, "style": "NEGRITO" if neg else "NORMAL"})
         e.set_placement((x, y), align={"E": Al.LEFT, "C": Al.CENTER, "D": Al.RIGHT}[a])
         w = largura(str(t), h, neg)
         d = {"E": 0, "C": -w / 2, "D": -w}[a]
@@ -163,8 +166,8 @@ class Folha:
         s.linha([(200, 18), (410, 18)], "FINO")
         cel(84, 28, "PROJETO", P["obra"].upper(), 2.8)
         s.texto(85.6, 24.8, "TÍTULO", 1.7, conf=False)
-        tit = s.titulo.upper()
-        for k, v in (("VCC", "Vcc"), ("4-20 MA", "4-20 mA")):
+        tit = idioma.T(s.titulo).upper()
+        for k, v in (("VCC", "Vcc"), ("VDC", "Vdc"), ("4-20 MA", "4-20 mA")):
             tit = tit.replace(k, v)
         l = [""]
         for w in tit.split():
@@ -174,8 +177,9 @@ class Folha:
         for i, v in enumerate(l):
             s.texto(142, 15.6 + 3 * (len(l) - 1) - 6 * i, v, 3.6, "C", True, conf=False)
         cel(200, 28, "CLIENTE E LOCAL", P["cliente"] + " - " + P["local"])
-        cel(200, 18, "ASSUNTO", s.assunto.upper())
-        for x, r, v in ((200, "REV.", P["revisao"]), (212, "DESCRIÇÃO", "EMISSÃO INICIAL"), (260, "DATA", P["data"])):
+        cel(200, 18, "ASSUNTO", idioma.T(s.assunto).upper())
+        dia = "DATE" if idioma.LINGUA == "en" else "DATA"
+        for x, r, v in ((200, "REV.", P["revisao"]), (212, "DESCRIÇÃO", "EMISSÃO INICIAL"), (260, dia, P["data"])):
             cel(x, 8, r, v, 2.2, False)
         for x in (211, 259):
             s.linha([(x, 8), (x, 18)], "FINO")
@@ -187,7 +191,7 @@ class Folha:
         cel(334, 8, "UNIDADE", "mm")
         cel(374, 28, "REVISÃO", P["revisao"])
         s.texto(375.6, 14.6, "FOLHA", 1.7, conf=False)
-        cel(374, 18, "DATA", P["data"])
+        cel(374, 18, dia, P["data"])
         s.texto(392, 9.6, f"{s.num:02d}/{s.total:02d}", 4.6, "C", True, conf=False)
 
     # ---------- referências entre folhas
@@ -284,7 +288,7 @@ class Folha:
         "insere o bloco com TAG e pinos como atributos (editáveis no CAD)"
         b = s.m.add_blockref(s._bloco(nome, desenha), (x, y), dxfattribs={"layer": "SIMBOLO"})
         def atr(t, v, px, py, h, al, neg):
-            e = b.add_attrib(t, v, dxfattribs={"height": h, "style": "NEGRITO" if neg else "NORMAL", "layer": "TEXTO"})
+            v = idioma.T(v) if v == "S-REARME" else v; e = b.add_attrib(t, v, dxfattribs={"height": h, "style": "NEGRITO" if neg else "NORMAL", "layer": "TEXTO"})
             e.set_placement((px, py), align=al)
             w = largura(v, h, neg)
             s.textos.append(((px - (w if al == Al.RIGHT else 0), py, px + (0 if al == Al.RIGHT else w), py + h), v))

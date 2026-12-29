@@ -1,32 +1,32 @@
 ---
 name: custom-component
-description: Põe no projeto uma peça ou um tipo de carga que o motor não conhece, herdando das classes Peca e Carga. Use quando faltar motor, contator, sensor ou marca no catálogo, ou quando a carga não for partida direta, inversor, resistência ou alimentador.
+description: Adds to the project a part or type of load the program doesn't know, by inheriting from the Peca and Carga classes. Use when a motor, contactor, sensor or brand is missing from the catalogue, or when the load is not direct-on-line, drive, heater or feeder.
 ---
-# A sua peça e a sua carga
+# Your part and your load
 
-Nada disso mexe na pasta `motor/`. Tudo fica dentro da pasta do seu projeto, e a atualização do repositório não apaga.
+None of this touches the `motor/` folder. Everything stays inside your project folder, and updating the repository doesn't erase it.
 
-## Peça nova: só um arquivo de texto
-1. Crie `catalogo/qualquer-nome.json` na pasta do projeto, com `tipo`, `fabricante` e `modelos`.
-2. Copie os campos de um modelo parecido em `catalogo/` do repositório. Se faltar campo obrigatório, o motor para e diz qual.
-3. Em `fontes`, escreva o documento e a página. Sem documento, escreva "placa do motor, foto de tal dia".
-4. Mesmo código de uma peça do repositório: vale a sua.
-5. Motor escolhido pelo código, no `projeto.json`: `"motor": "DOSADORA-075"`. Sem código, ele procura por cv, com 4 polos; para outro, use `polos_motor`.
+## New part: just a text file
+1. Create `catalogo/any-name.json` in the project folder, with `tipo` (type), `fabricante` (manufacturer) and `modelos` (models).
+2. Copy the fields of a similar model from the repository's `catalogo/`. If a required field is missing, the program stops and says which.
+3. In `fontes` (sources), write the document and the page. With no document, write "motor nameplate, photo of such a day".
+4. Same code as a part in the repository: yours wins.
+5. Motor chosen by code, in `projeto.json`: `"motor": "DOSADORA-075"`. Without a code, it searches by cv, with 4 poles; for another number, use `polos_motor`.
 
-A corrente do motor no arquivo é sempre a de 380 V. Se a placa traz 220 V, divida por 1,732 antes de gravar.
+The motor current in the file is always at 380 V. If the nameplate gives 220 V, divide by 1.732 before saving.
 
-## Tipo de peça novo
-Herde de `Peca` em `minhas/pecas.py`. `exige` lista os campos sem os quais a peça não serve.
+## New type of part
+Inherit from `Peca` in `minhas/pecas.py`. `exige` lists the fields without which the part is useless.
 
 ```python
 from objetos import Peca
 
-class Redutor(Peca):
+class Redutor(Peca):                                  # gearbox
     tipo, exige = "redutor", ("relacao", "torque_nm")
 ```
 
-## Carga nova
-Uma `Carga` tem quatro passos, nesta ordem: `corrente`, `proteger`, `manobrar`, `cabo`. Herde da mais parecida e troque só o passo que muda.
+## New load
+A `Carga` has four steps, in this order: `corrente` (current), `proteger` (protect), `manobrar` (switch), `cabo` (cable). Inherit from the closest one and replace only the step that changes.
 
 ```python
 from objetos import PartidaDireta
@@ -40,17 +40,17 @@ class SoftStarter(PartidaDireta):
         s.d["ip"] = s.d["limite_partida"]
 ```
 
-- `tipo` é a palavra que se escreve no `projeto.json`.
-- `passa` é a tag do aparelho em série com a carga. O verificador atravessa esse aparelho ao seguir o fio.
-- `s.d` guarda o circuito. O que você gravar ali aparece para as folhas.
-- `s.estante.menor("soft_starter", "i", 21.7)` devolve a menor peça do catálogo que atende.
+- `tipo` is the word written in `projeto.json`.
+- `passa` is the tag of the device in series with the load. The checker goes through this device when following the wire.
+- `s.d` holds the circuit. What you save there is available to the sheets.
+- `s.estante.menor("soft_starter", "i", 21.7)` returns the smallest part in the catalogue that will do.
 
-## Desenho da peça
-Símbolo e vista de frente ficam nas folhas. Para uma vista em medida real, use `@frente_de("minha_peca")`, de `motor/frentes.py`.
+## Drawing the part
+Symbol and front view belong in the sheets. For a view with real dimensions, use `@frente_de("my_part")`, from `motor/frentes.py`.
 
-## Reprova se
-- O dado veio de outro modelo "quase igual".
-- A carga nova pulou o passo `proteger` ou `cabo`.
-- A classe repete a conta da classe de cima em vez de chamar `super()`.
+## Reject if
+- The data came from another model that is "almost the same".
+- The new load skipped the `proteger` or `cabo` step.
+- The class repeats the calculation of its parent instead of calling `super()`.
 
-Exemplo completo: `exemplo/personalizar`.
+Complete example: `exemplo/personalizar`.

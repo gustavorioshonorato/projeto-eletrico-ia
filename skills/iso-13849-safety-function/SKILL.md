@@ -1,52 +1,52 @@
 ---
 name: iso-13849-safety-function
-description: Calcula o nível de desempenho (PL) de uma função de segurança pela ISO 13849-1, com PLr, categoria, MTTFd, DC e CCF. Use em emergência, porta intertravada, cortina de luz e parada segura de inversor.
+description: Calculates the performance level (PL) of a safety function following ISO 13849-1, with PLr, category, MTTFd, DC and CCF. Use for emergency stops, interlocked doors, light curtains and safe stop of drives.
 ---
-# Função de segurança e PL
+# Safety function and PL
 
-O PL é da função inteira: sensor, lógica e contator. Relé "PL e" com um contator só não entrega PL e.
+The PL belongs to the whole function: sensor, logic and contactor. A "PL e" relay with a single contactor doesn't deliver PL e.
 
-## Norma
-ABNT NBR ISO 13849-1:2019 e 13849-2:2019 (validação). A ISO publicou a quarta edição da parte 1 em 2023. Registre qual usou: a edição nova mexeu em especificação e validação.
+## Standard
+ABNT NBR ISO 13849-1:2019 and 13849-2:2019 (validation). ISO published the fourth edition of part 1 in 2023. Record which one you used: the new edition changed specification and validation.
 
-## Entradas
-- Apreciação de risco com severidade S, frequência F e possibilidade de evitar P.
-- Diagrama do circuito com os dois canais.
-- B10d de cada peça que se desgasta, pelo fabricante. MTTFd ou PFHd das eletrônicas.
-- Ciclos: operações por hora, horas por dia, dias por ano.
+## Inputs
+- Risk assessment with severity S, frequency F and possibility of avoidance P.
+- Circuit diagram with both channels.
+- B10d of each part that wears, from the manufacturer. MTTFd or PFHd of the electronic ones.
+- Cycles: operations per hour, hours per day, days per year.
 
-## Passo a passo
-1. Escreva a função numa frase: "abrir a tampa SM-01 desliga o moinho e impede partida até o rearme".
-2. PLr pelo grafo: S1 ou S2, F1 ou F2, P1 ou P2, de "a" até "e".
-3. Escolha a categoria: B, 1, 2, 3 ou 4. A 3 aceita uma falha sem perder a função. A 4 também detecta o acúmulo.
-4. nop = operações/h × h/dia × dias/ano. MTTFd = B10d/(0,1·nop), em anos.
-5. Some em série no canal: 1/MTTFd = Σ 1/MTTFd de cada peça. Faixas: 3 a 10 baixo, 10 a 30 médio, 30 a 100 alto. O canal é limitado a 100 na maioria dos casos.
-6. DC: abaixo de 60 % nenhuma, 60 a 90 baixa, 90 a 99 média, 99 ou mais alta.
-7. Falha de causa comum (CCF): 65 pontos ou mais nas categorias 2, 3 e 4.
-8. Leia o PL na figura ou tabela da norma com categoria, MTTFd e DC. Compare com o PLr.
-9. Valide pela parte 2: provoque cada falha e anote o que aconteceu.
+## Step by step
+1. Write the function in one sentence: "opening cover SM-01 switches off the mill and prevents starting until reset".
+2. PLr from the graph: S1 or S2, F1 or F2, P1 or P2, from "a" to "e".
+3. Choose the category: B, 1, 2, 3 or 4. Category 3 accepts one fault without losing the function. Category 4 also detects the accumulation of faults.
+4. nop = operations/h × h/day × days/year. MTTFd = B10d/(0.1·nop), in years.
+5. Add in series within the channel: 1/MTTFd = Σ 1/MTTFd of each part. Ranges: 3 to 10 low, 10 to 30 medium, 30 to 100 high. The channel is capped at 100 in most cases.
+6. DC: below 60 % none, 60 to 90 low, 90 to 99 medium, 99 or more high.
+7. Common cause failure (CCF): 65 points or more in categories 2, 3 and 4.
+8. Read the PL from the standard's figure or table with category, MTTFd and DC. Compare it with PLr.
+9. Validate following part 2: cause each fault and write down what happened.
 
-## Conta: tampa do moinho (B10d de exemplo, troque pelo do catálogo)
-- 6 aberturas/h × 16 h × 250 dias = 24.000 por ano.
-- Chave com B10d de 2 milhões: 833 anos. Contator com 1,3 milhão: 542 anos.
-- Série: 328 anos, entra como 100. MTTFd alto.
-- O ponto fraco está no DC: chaves em série num canal reduzem a chance de achar defeito. Esse DC decide o PL.
+## Calculation: mill cover (example B10d, replace with the catalogue's)
+- 6 openings/h × 16 h × 250 days = 24,000 per year.
+- Switch with a B10d of 2 million: 833 years. Contactor with 1.3 million: 542 years.
+- In series: 328 years, entered as 100. High MTTFd.
+- The weak point is DC: switches in series in one channel reduce the chance of finding a fault. That DC decides the PL.
 
-## Armadilhas de obra
-- Dois canais no mesmo cabo amassado pela mesma porta. Conta como causa comum.
-- Um contator só depois do relé: o canal duplo acabou ali.
-- Contato de realimentação feito com auxiliar comum, sem ligação mecânica declarada.
-- STO do inversor usado sem ler a exigência de cabo e pulso de teste.
+## Site traps
+- Two channels in the same cable, crushed by the same door. It counts as common cause.
+- A single contactor after the relay: the dual channel ended there.
+- A feedback contact made with an ordinary auxiliary, with no declared mechanical link.
+- The drive's STO used without reading the cable and test pulse requirements.
 
-## Reprova se
-- O PL aparece sem PLr, ou o PLr sem apreciação de risco.
-- B10d "típico" sem fabricante.
-- Função com categoria 3 e só um elemento de corte.
-- Não existe plano de validação com simulação de falha.
+## Reject if
+- The PL appears without PLr, or PLr without a risk assessment.
+- A "typical" B10d with no manufacturer.
+- A category 3 function with a single switching element.
+- There is no validation plan with fault simulation.
 
-## No motor
-- Confere: pinos ligados e contatos do relé e dos contatores dentro da quantidade da peça.
-- Não confere: PLr, categoria, MTTFd, DC, CCF e curto entre canais. O exemplo traz circuito de dois canais e nenhum cálculo de PL.
+## In the program
+- Checks: pins connected and relay and contactor contacts within the quantity the part has.
+- Doesn't check: PLr, category, MTTFd, DC, CCF and short circuit between channels. The example has a two-channel circuit and no PL calculation.
 
-## Precisa de gente
-Profissional com experiência em segurança de máquinas assina PLr e validação. O teste de falha é feito na máquina.
+## Needs a person
+A professional with experience in machine safety signs PLr and validation. The fault test is done on the machine.

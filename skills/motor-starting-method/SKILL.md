@@ -1,53 +1,53 @@
 ---
 name: motor-starting-method
-description: Escolhe entre partida direta, estrela-triângulo, soft-starter e inversor, com conta de corrente, queda de tensão e conjugado. Use em motor novo, em rede fraca ou quando a partida derruba a tensão da planta.
+description: Chooses between direct-on-line, star-delta, soft starter and drive, calculating current, voltage drop and torque. Use for a new motor, on a weak supply or when starting pulls down the plant voltage.
 ---
-# Método de partida
+# Starting method
 
-Comece pela carga: ela parte vazia ou cheia? A corrente vem depois. Reduzir tensão corta conjugado na mesma hora, e motor que não acelera queima.
+Begin with the load: does it start empty or full? Current comes later. Reducing voltage cuts torque at once, and a motor that can't accelerate burns out.
 
-## Norma
-Não existe norma única. NBR 5410:2004, 6.2.7, para queda; NBR IEC 60947-4-1:2018 para contator e estrela-triângulo; 60947-4-2:2011 para soft-starter; limite da distribuidora para partida direta. Confirme as edições vigentes.
+## Standard
+There is no single standard. NBR 5410:2004, 6.2.7, for voltage drop; NBR IEC 60947-4-1:2018 for contactors and star-delta; 60947-4-2:2011 for soft starters; the utility's limit for direct-on-line starting. Confirm the current editions.
 
-## Entradas
-- Motor: In, Ip/In, conjugado de partida e máximo, tempo de rotor bloqueado.
-- Carga: conjugado resistente, inércia, partidas por hora.
-- Rede: Icc no ponto, comprimento e seção do cabo.
-- Processo: precisa variar rotação ou só partir suave?
+## Inputs
+- Motor: In, Ip/In, starting and maximum torque, locked-rotor time.
+- Load: resisting torque, inertia, starts per hour.
+- Supply: fault level at the point, cable length and size.
+- Process: does the speed have to vary, or just start smoothly?
 
-## Passo a passo
+## Step by step
 1. Ip = In × (Ip/In).
-2. Queda na partida: ΔV% = 100·√3·Ip·L·(r·cosφp + x·senφp)/V. Use cosφp perto de 0,3.
-3. Limite: 10 % nos bornes do motor é referência usual. Veja também o contator, que abre com tensão baixa.
-4. Conjugado que sobra: T = Tn × (U/Un)².
-5. Direta: primeira opção quando rede e mecânica aguentam. Menos peças para falhar.
-6. Estrela-triângulo: corrente e conjugado caem a um terço. Exige motor de seis pontas com triângulo na tensão da rede. Só para carga leve.
-7. Soft-starter: corrente limitada, sem controle de rotação. Boa para bomba e golpe de aríete.
-8. Inversor: rotação variável e conjugado alto com corrente baixa. Traz harmônica, EMC e calor.
-9. Confira a proteção: o disparo não pode acontecer durante a aceleração.
+2. Voltage drop at start: ΔV% = 100·√3·Ip·L·(r·cosφp + x·sinφp)/V. Use cosφp close to 0.3.
+3. Limit: 10 % at the motor terminals is a common reference. Look at the contactor too, which drops out at low voltage.
+4. Remaining torque: T = Tn × (U/Un)².
+5. Direct-on-line: first choice when the supply and the mechanics can take it. Fewer parts to fail.
+6. Star-delta: current and torque fall to a third. Requires a six-lead motor whose delta voltage is the supply voltage. Only for light loads.
+7. Soft starter: limited current, no speed control. Good for pumps and water hammer.
+8. Drive: variable speed and high torque with low current. Brings harmonics, EMC and heat.
+9. Check the protection: it must not trip during acceleration.
 
-## Conta
-- Moinho, 3 cv, 14 m em 2,5 mm²: Ip = 35,2 A. Queda de 0,61 % no ramal. Direta.
-- Motor didático de 15 cv: In = 21,8 A, Ip/In = 8, Ip = 174 A. Com 40 m em 4 mm², a queda resistiva é 5,4 %. Sobra 0,9 do conjugado.
-- Estrela-triângulo no mesmo motor: 58 A de linha e um terço do conjugado.
-- Soft-starter em 3 × In: 65 A, e o conjugado cai para (3/8)² = 0,14 do valor de partida direta. Transportador carregado não sai do lugar.
+## Calculation
+- Mill, 3 cv, 14 m of 2.5 mm²: Ip = 35.2 A. Drop of 0.61 % on the branch. Direct-on-line.
+- Example 15 cv motor: In = 21.8 A, Ip/In = 8, Ip = 174 A. With 40 m of 4 mm², the resistive drop is 5.4 %. 0.9 of the torque remains.
+- Star-delta on the same motor: 58 A line current and a third of the torque.
+- Soft starter at 3 × In: 65 A, and torque falls to (3/8)² = 0.14 of the direct-on-line value. A loaded conveyor doesn't move.
 
-## Armadilhas de obra
-- Estrela-triângulo com troca cedo demais. O pico na troca chega perto da partida direta.
-- Motor 220/380 V em rede de 380 V não aceita estrela-triângulo: precisa ser 380/660 V.
-- Soft-starter sem contator de bypass esquenta o painel em regime.
-- Moinho que parou cheio precisa de conjugado que a partida vazia não mostrou.
+## Site traps
+- Star-delta changing over too early. The changeover peak gets close to direct-on-line starting.
+- A 220/380 V motor on a 380 V supply can't use star-delta: it has to be 380/660 V.
+- A soft starter with no bypass contactor heats the panel while running.
+- A mill that stopped full needs torque that the empty start didn't reveal.
 
-## Reprova se
-- Escolha por faixa de cv, sem olhar carga e rede.
-- Estrela-triângulo sem conferir a ligação do motor.
-- Falta o tempo de aceleração contra a proteção.
-- A partida suave foi escolhida para economizar energia em carga de rotação fixa.
+## Reject if
+- Chosen by power range, without looking at the load and the supply.
+- Star-delta without checking the motor connection.
+- Acceleration time was not compared with the protection.
+- Soft starting was chosen to save energy on a fixed-speed load.
 
-## No motor
-- Confere: corrente nominal, faixa do disjuntor-motor e contator. Guarda Ip/In para a folha de cargas.
-- Tem classe pronta para partida direta e com inversor. `soft_starter` existe como peça; o circuito você cria herdando `Carga`.
-- Não confere: queda na partida, conjugado, tempo de aceleração e limite da distribuidora.
+## In the program
+- Checks: rated current, motor breaker range and contactor. Keeps Ip/In for the load schedule.
+- Has ready classes for direct-on-line, soft starter and drive starting. Another type of start inherits from `Carga`.
+- Doesn't check: voltage drop at start, torque, acceleration time and the utility's limit.
 
-## Precisa de gente
-O fornecedor da máquina dá conjugado e inércia. Na obra, registre corrente e tempo da primeira partida com carga.
+## Needs a person
+The machine supplier gives torque and inertia. On site, record the current and time of the first loaded start.

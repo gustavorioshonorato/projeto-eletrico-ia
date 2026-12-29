@@ -7,7 +7,8 @@ python motor/gerar.py PASTA --dwg                            também DWG (precis
 import argparse, math, csv, glob, importlib, os, pathlib, re, shutil, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from concurrent.futures import ProcessPoolExecutor
-import prontas
+from concurrent.futures.process import BrokenProcessPool
+import idioma, prontas
 from detalhe import relatorio
 from calculo import calcular, ler
 from desenho import Folha
@@ -65,8 +66,12 @@ def pdf(folhas, saida, nome, png=True):
     import pymupdf as fitz
     livro = fitz.open()
     L = [(str(saida / "dxf" / f"{f.p['codigo']}-{f.num:02d}.dxf"), str(saida / "png" / f"{f.num:02d}.png") if png else "") for f in folhas]
-    with ProcessPoolExecutor(max(1, min(8, len(L), (os.cpu_count() or 2) - 1))) as t:
-        for q in t.map(pagina, *zip(*L)): livro.insert_pdf(fitz.open("pdf", q))
+    Q = []
+    try:
+        with ProcessPoolExecutor(max(1, min(8, len(L), (os.cpu_count() or 2) - 1))) as t:
+            for q in t.map(pagina, *zip(*L)): Q.append(q)
+    except (OSError, BrokenProcessPool): Q += [pagina(*x) for x in L[len(Q):]]          # computador ocupado derruba um processo: termina uma por uma
+    for q in Q: livro.insert_pdf(fitz.open("pdf", q))
     livro.save(saida / f"{nome}.pdf", garbage=4, deflate=True)
 
 
@@ -112,7 +117,7 @@ def main():
     for f in folhas: f.doc.saveas(saida / "dxf" / f"{p['codigo']}-{f.num:02d}.dxf")
     with open(saida / "lista-de-materiais.csv", "w", newline="", encoding="utf-8-sig") as c:
         w = csv.writer(c, delimiter=";"); w.writerow(["tag", "descrição", "quantidade", "unidade", "lista"])
-        w.writerows([*l, g] for g, L in r["materiais"].items() for l in L)
+        w.writerows([l[0], idioma.T(l[1]), *l[2:], g] for g, L in r["materiais"].items() for l in L)
     if not o.sem_imagem: pdf(folhas, saida, f"{p['codigo']} - {o.so or 'projeto completo'}")
     if o.dwg:
         if oda():

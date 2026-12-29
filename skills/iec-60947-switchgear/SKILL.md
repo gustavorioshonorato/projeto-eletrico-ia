@@ -1,57 +1,57 @@
 ---
 name: iec-60947-switchgear
-description: Seleciona disjuntor, seccionadora, contator, disjuntor-motor e botão pela série IEC 60947, por categoria de emprego e coordenação. Use ao montar lista de materiais ou trocar peça por equivalente.
+description: Selects breakers, disconnectors, contactors, motor breakers and buttons following the IEC 60947 series, by utilisation category and coordination. Use when building a bill of materials or replacing a part with an equivalent.
 ---
-# Manobra e proteção pela série 60947
+# Switching and protection following the 60947 series
 
-"Contator de 25 A" não é especificação. O mesmo aparelho leva 25 A em AC-1 e só 9 A em AC-3.
+"25 A contactor" is not a specification. The same device carries 25 A in AC-1 and only 9 A in AC-3.
 
-## Norma
-- NBR IEC 60947-1:2013, regras gerais, e -2:2013, disjuntores. As duas estavam em consulta nacional até novembro de 2026.
-- NBR IEC 60947-3:2014, seccionadoras. NBR IEC 60947-4-1:2018, contatores e partidas de motor.
-- NBR IEC 60947-4-2:2011, soft-starter e semicondutor. NBR IEC 60947-5-1:2020, contatos auxiliares e botões.
-- A IEC já tem -2:2024 e -4-1:2023. Confira por qual edição o catálogo declara.
+## Standard
+- NBR IEC 60947-1:2013, general rules, and -2:2013, circuit breakers. Both were under national consultation until November 2026.
+- NBR IEC 60947-3:2014, disconnectors. NBR IEC 60947-4-1:2018, contactors and motor starters.
+- NBR IEC 60947-4-2:2011, soft starters and semiconductors. NBR IEC 60947-5-1:2020, auxiliary contacts and buttons.
+- IEC already has -2:2024 and -4-1:2023. Check which edition the catalogue declares.
 
-## Entradas
-- Carga: motor, resistência, transformador, capacitor. Corrente, tensão e manobras por hora.
-- Icc no ponto e proteção a montante.
-- Tensão da bobina e contatos auxiliares necessários.
-- Temperatura dentro do painel e altitude acima de 2000 m.
+## Inputs
+- Load: motor, resistor, transformer, capacitor. Current, voltage and operations per hour.
+- Fault level at the point and upstream protection.
+- Coil voltage and auxiliary contacts needed.
+- Temperature inside the panel and altitude above 2000 m.
 
-## Passo a passo
-1. Ache a categoria. AC-1 resistência; AC-3 motor de gaiola, desliga em regime; AC-4 pulsos e reversão; AC-15 bobina CA; DC-13 bobina CC.
-2. Leia a corrente de emprego Ie nessa categoria e na tensão da obra. AC-3 em 440 V difere de 220 V.
-3. Contator na entrada de inversor trabalha em AC-1, porque liga sem carga quando o comando é bem feito.
-4. Disjuntor-motor: a faixa contém a corrente da placa, longe do fim da escala.
-5. Icu ≥ Icc. Ics diz quanto ele aguenta e continua servindo.
-6. Coordenação da partida: tipo 1 aceita dano no contator; tipo 2 aceita só solda leve de contato, fácil de separar. Use a tabela do fabricante com os códigos exatos.
-7. Seccionadora geral: AC-23 para motor, AC-21 para resistência. Manopla bloqueável com cadeado.
-8. Conte NA e NF. Contato de rearme de segurança pede contato espelho (contator) ou guiado (relé).
+## Step by step
+1. Find the category. AC-1 resistor; AC-3 squirrel-cage motor, switched off while running; AC-4 inching and reversing; AC-15 AC coil; DC-13 DC coil.
+2. Read the operational current Ie in that category and at the site voltage. AC-3 at 440 V differs from 220 V.
+3. A contactor at the input of a drive works in AC-1, because it closes with no load when the control is well designed.
+4. Motor breaker: the range contains the nameplate current, away from the end of the scale.
+5. Icu ≥ fault level. Ics says how much it withstands and stays in service.
+6. Starter coordination: type 1 accepts damage to the contactor; type 2 accepts only light contact welding, easy to separate. Use the manufacturer's table with the exact codes.
+7. Main disconnector: AC-23 for motors, AC-21 for resistors. Handle that takes a padlock.
+8. Count NO and NC. A safety reset contact calls for a mirror contact (contactor) or a force-guided one (relay).
 
-## Exemplo: três contatores da cervejaria
-| Carga | Corrente | Critério |
+## Example: three contactors in the brewery
+| Load | Current | Criterion |
 |---|---|---|
-| Moinho, 3 cv | 4,76 A | AC-3 de 9 A ou mais |
-| R1, 24 kW | 36,5 A | AC-1 ≥ 36,5 × 1,2 = 43,8 A |
-| R2, 36 kW | 54,7 A | AC-1 ≥ 54,7 × 1,2 = 65,6 A |
+| Mill, 3 cv | 4.76 A | AC-3 of 9 A or more |
+| R1, 24 kW | 36.5 A | AC-1 ≥ 36.5 × 1.2 = 43.8 A |
+| R2, 36 kW | 54.7 A | AC-1 ≥ 54.7 × 1.2 = 65.6 A |
 
-O contator de R1 no catálogo tem 50 A em AC-1 e só 32 A em AC-3. Num motor de 36 A ele reprovaria.
+R1's contactor in the catalogue has 50 A in AC-1 and only 32 A in AC-3. On a 36 A motor it would be rejected.
 
-## Armadilhas de obra
-- Bobina de 24 Vcc puxa corrente que a saída do CLP não dá. Use relé de interface e supressor.
-- Diodo na bobina atrasa a abertura do contator. Em circuito de segurança isso conta no tempo de parada.
-- Troca de marca quebra a tabela de coordenação tipo 2, mesmo com corrente igual.
-- Contato auxiliar com 5 V e 1 mA oxida. Veja a carga mínima.
+## Site traps
+- A 24 Vdc coil draws current the PLC output can't give. Use an interface relay and a suppressor.
+- A diode across the coil delays the contactor's opening. In a safety circuit this counts in the stopping time.
+- Changing brand breaks the type 2 coordination table, even with the same current.
+- An auxiliary contact with 5 V and 1 mA oxidises. Look at the minimum load.
 
-## Reprova se
-- O item da lista não tem categoria, tensão de bobina e contatos.
-- A coordenação foi citada sem tabela de fabricante.
-- Usaram seccionadora como disjuntor.
-- O desenho pede mais contatos do que a peça tem.
+## Reject if
+- The item in the list has no category, coil voltage and contacts.
+- Coordination was mentioned with no manufacturer's table.
+- A disconnector was used as a breaker.
+- The drawing asks for more contacts than the part has.
 
-## No motor
-- Confere: Icu do disjuntor-motor contra o curto na entrada, contator do catálogo com `ac3` ou `ac1` acima da corrente, faixa do disjuntor-motor e quantidade de NA e NF por tag.
-- Não confere: tensão da coluna, AC-4, Icu de minidisjuntor, coordenação, vida elétrica, contato espelho e corrente da bobina na saída do CLP.
+## In the program
+- Checks: Icu of the motor breaker against the fault level at the supply, Icu of the miniature and main breakers against the fault current at the panel, contactor with `ac3` or `ac1` above the current, motor breaker range and number of NO and NC contacts per tag.
+- Doesn't check: voltage column, AC-4, coordination, electrical life, mirror contact and coil current at the PLC output.
 
-## Precisa de gente
-O fabricante confirma a coordenação por escrito. Quem assina o projeto aprova qualquer troca por equivalente.
+## Needs a person
+The manufacturer confirms the coordination in writing. Whoever signs the project approves any replacement by an equivalent.

@@ -1,58 +1,58 @@
 ---
 name: factory-site-acceptance-test
-description: Escreve protocolos de teste de fábrica (FAT) e de campo (SAT) com passo, valor esperado, critério e registro, pela IEC 62381. Use antes de liberar painel, programa ou sistema para embarque e na partida.
+description: Writes factory (FAT) and site (SAT) acceptance test protocols with step, expected value, criterion and record, following IEC 62381. Use before releasing a panel, program or system for shipment and at commissioning.
 ---
-# FAT e SAT
+# FAT and SAT
 
-O FAT existe para achar erro onde consertar é barato. Fio trocado na bancada leva cinco minutos. Na obra, leva o dia da equipe.
+The FAT exists to find mistakes where they are cheap to fix. A swapped wire on the bench takes five minutes. On site, it takes the team's day.
 
-## Norma
-IEC 62381:2024, edição 3 (FAT, FIT, SAT e SIT em automação de processo). Existe adoção ANSI/ISA-62381 de 2026. Painel segue a verificação de rotina da NBR IEC 61439-1:2016. Máquina segue os ensaios da NBR IEC 60204-1:2025.
+## Standard
+IEC 62381:2024, edition 3 (FAT, FIT, SAT and SIT in process automation). There is a 2026 ANSI/ISA-62381 adoption. Panels follow the routine verification of NBR IEC 61439-1:2016. Machines follow the tests of NBR IEC 60204-1:2025.
 
-## Entradas
-- Projeto na revisão do teste, descrição funcional, lista de E/S, matriz de causa e efeito.
-- Programa do CLP e da IHM com versão identificada.
-- Simulador de 4-20 mA, chaves para digitais, fonte, instrumentos com certificado.
-- Quem assina pelo cliente e pelo fornecedor.
+## Inputs
+- Project at the revision under test, functional description, I/O list, cause and effect matrix.
+- PLC and HMI programs with an identified version.
+- 4-20 mA simulator, switches for digital signals, power supply, instruments with a certificate.
+- Who signs for the client and for the supplier.
 
-## Passo a passo
-1. Congele a revisão. Anote versão de cada arquivo na primeira folha.
-2. Inspeção: materiais contra a lista, etiqueta, torque, distância, limpeza.
-3. Elétrico: continuidade do PE, isolação, polaridade e tensão de cada ramal de 24 V.
-4. E/S ponto a ponto: do borne até a tela. Digital nos dois estados, analógica em cinco valores.
-5. Sequência normal, com tempos anotados.
-6. Falhas: fio partido, contator que não fecha, comunicação perdida, energia que cai e volta.
-7. Segurança: cada botão e porta, contato colado simulado, rearme.
-8. Pendência com classe: A impede embarque, B resolve antes da partida, C melhora depois. Cada uma com dono e data.
-9. SAT repete o que o transporte e a montagem podem ter mudado, e acrescenta giro, malha completa e carga.
+## Step by step
+1. Freeze the revision. Write the version of each file on the first page.
+2. Inspection: materials against the list, labels, torque, clearances, cleanliness.
+3. Electrical: PE continuity, insulation, polarity and voltage of each 24 V branch.
+4. I/O point by point: from the terminal to the screen. Digital in both states, analogue at five values.
+5. Normal sequence, with the times recorded.
+6. Faults: broken wire, contactor that doesn't close, lost communication, power that fails and returns.
+7. Safety: each button and door, simulated welded contact, reset.
+8. Open items with a class: A prevents shipment, B is solved before commissioning, C is improved later. Each with an owner and a date.
+9. The SAT repeats what transport and installation may have changed, and adds rotation, complete loops and load.
 
-## Conta: tempo de E/S da cervejaria
-- 45 digitais a 3 min, 12 entradas analógicas a 10 min, 6 saídas a 8 min.
-- 135 + 120 + 48 = 303 min, perto de 5 h com duas pessoas, sem correção.
-- Reservar "uma manhã para o FAT inteiro" já nasceu errado.
+## Calculation: I/O time for the brewery
+- 45 digital points at 3 min, 12 analogue inputs at 10 min, 6 outputs at 8 min.
+- 135 + 120 + 48 = 303 min, close to 5 h with two people, with no corrections.
+- Setting aside "a morning for the whole FAT" was wrong from the start.
 
-## Linha de protocolo que serve
-| Passo | Ação | Esperado | Medido | Ok |
+## A protocol line that works
+| Step | Action | Expected | Measured | Ok |
 |---|---|---|---|---|
-| 5.12 | Injetar 12 mA em X3:34 a 36 (TT-205) | tela 10 °C ± 0,2 | | |
-| 5.13 | Abrir o fio do TT-205 | "sinal ruim" em até 5 s | | |
-| 7.03 | Travar K1 fechado e rearmar KS-01 | KS-01 não arma | | |
+| 5.12 | Inject 12 mA at X3:34 to 36 (TT-205) | screen 10 °C ± 0.2 | | |
+| 5.13 | Open the TT-205 wire | "bad signal" within 5 s | | |
+| 7.03 | Hold K1 closed and reset KS-01 | KS-01 doesn't reset | | |
 
-## Armadilhas de obra
-- Forçar variável no CLP e marcar como testado. O teste começa no borne.
-- Roteiro escrito pelo programador, só com o caminho que funciona.
-- Corrigir programa no meio e não repetir o que já passou.
-- Cliente assina com lista aberta sem classe nem prazo.
+## Site traps
+- Forcing a variable in the PLC and marking it as tested. The test starts at the terminal.
+- Script written by the programmer, covering only the path that works.
+- Correcting the program halfway and not repeating what had already passed.
+- Client signs with an open list that has no class or deadline.
 
-## Reprova se
-- "Funciona conforme projeto" aparece no lugar do valor esperado.
-- O protocolo não testa nenhuma falha.
-- O certificado do instrumento está vencido.
-- A versão testada difere da entregue.
+## Reject if
+- "Works as designed" appears in place of the expected value.
+- The protocol tests no faults.
+- The instrument certificate has expired.
+- The version tested differs from the one delivered.
 
-## No motor
-- Confere: que cada ponto de E/S está num diagrama e cada malha chega ao canal. A lista `io` do `projeto.json` pode gerar as linhas do protocolo.
-- Não confere: montagem, programa, tempo de resposta e resultado de teste.
+## In the program
+- Checks: that each I/O point is in a diagram and each loop reaches its channel. The `io` list in `projeto.json` can generate the lines of the protocol.
+- Doesn't check: assembly, PLC program, response time and test results.
 
-## Precisa de gente
-O teste inteiro. Fornecedor executa, cliente presencia e os dois assinam. Função de segurança exige validação por profissional competente.
+## Needs a person
+The whole test. The supplier carries it out, the client witnesses it and both sign. A safety function requires validation by a competent professional.

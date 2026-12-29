@@ -1,54 +1,54 @@
 ---
 name: isa-18-2-alarms
-description: Racionaliza alarmes pela ISA-18.2 e IEC 62682, com causa, consequência, resposta, prioridade, limite, banda morta e atraso. Use ao montar matriz de alarmes, IHM ou quando a operação ignora a buzina.
+description: Rationalises alarms following ISA-18.2 and IEC 62682, with cause, consequence, response, priority, limit, deadband and delay. Use when building an alarm matrix or HMI, or when operators ignore the horn.
 ---
-# Alarmes que pedem ação
+# Alarms that ask for action
 
-Regra de corte: se o operador não tem o que fazer, não é alarme. Vai para o histórico ou para a tela de estado.
+Cut-off rule: if the operator has nothing to do, it isn't an alarm. It goes to the history or to the status screen.
 
-## Norma
-ANSI/ISA-18.2-2016 e IEC 62682. Em 2026 havia proposta de alinhar a ISA à IEC 62682:2025. Confirme a edição vigente antes de citar no contrato.
+## Standard
+ANSI/ISA-18.2-2016 and IEC 62682. In 2026 there was a proposal to align ISA with IEC 62682:2025. Confirm the current edition before citing it in a contract.
 
-## Entradas
-- Lista de variáveis com faixa, valor normal e limite do equipamento.
-- Velocidade do processo: em quanto tempo sai do normal e chega ao dano.
-- Quem atende, em que turno e onde fica a tela.
-- Intertravamentos existentes, da matriz de causa e efeito.
+## Inputs
+- List of variables with range, normal value and equipment limit.
+- Process speed: how long it takes to leave normal and reach damage.
+- Who responds, on which shift and where the screen is.
+- Existing interlocks, from the cause and effect matrix.
 
-## Passo a passo
-1. Escreva a filosofia: prioridades, cores, quem muda limite e como registra.
-2. Para cada candidato, responda: causa, consequência se ninguém agir, ação do operador, tempo disponível.
-3. Corte o que ficou sem ação. Corte também o alarme repetido, consequência de outro.
-4. Prioridade por consequência e tempo. Muitos alarmes "altos" equivalem a nenhum.
-5. Limite entre o normal e o intertravamento, com tempo para agir.
-6. Banda morta e atraso. Partida comum: 1 % da faixa em temperatura, 5 % em nível e vazão. Ajuste com dado real.
-7. Suprima por estado: bomba parada não gera vazão baixa.
-8. Meça depois de partir: por dia, por hora, inundação e alarmes parados há mais de 24 h.
+## Step by step
+1. Write the philosophy: priorities, colours, who changes a limit and how it is recorded.
+2. For each candidate, answer: cause, consequence if nobody acts, operator action, time available.
+3. Cut whatever has no action. Also cut the repeated alarm that results from another.
+4. Priority by consequence and time. Many "high" alarms are the same as none.
+5. A limit between normal and the interlock, with time to act.
+6. Deadband and delay. Common starting point: 1 % of range for temperature, 5 % for level and flow. Adjust with real data.
+7. Suppress by state: a stopped pump doesn't raise low flow.
+8. Measure after start-up: per day, per hour, floods and alarms standing for more than 24 h.
 
-## Conta: temperatura do glicol, TT-205, −20 a 40 °C
-- Trabalho a −4 °C (hipótese). Alarme alto em 0 °C, com 10 min de atraso para passar o degelo.
-- 0 °C no sinal: 4 + 16 × (0 + 20)/60 = 9,33 mA.
-- Banda morta de 1 % da faixa: 0,6 °C. O alarme volta ao normal em −0,6 °C.
-- Ação: conferir chiller e bomba P-201. Com o chiller em falha, só a falha toca; a temperatura fica suprimida por 30 min.
+## Calculation: glycol temperature, TT-205, −20 to 40 °C
+- Operating at −4 °C (assumption). High alarm at 0 °C, with a 10 min delay to ride through defrost.
+- 0 °C in the signal: 4 + 16 × (0 + 20)/60 = 9.33 mA.
+- Deadband of 1 % of range: 0.6 °C. The alarm returns to normal at −0.6 °C.
+- Action: check the chiller and pump P-201. With the chiller in fault only the fault sounds; the temperature is suppressed for 30 min.
 
-## Metas por operador
-Cerca de 150 por dia é aceitável e 300 é o máximo administrável. Mais de 10 em 10 minutos conta como inundação. Se a falta de energia solta 60 alarmes de uma vez, a planta já nasce com inundação.
+## Targets per operator
+About 150 per day is acceptable and 300 is the most that can be managed. More than 10 in 10 minutes counts as a flood. If a power failure releases 60 alarms at once, the plant already starts out with a flood.
 
-## Armadilhas de obra
-- Alarme de falha de comunicação acompanhado de 12 alarmes de sinal fora da faixa.
-- Limite copiado do intertravamento: alarme e desligamento chegam juntos.
-- Buzina com reconhecimento que apaga o registro.
-- Operador muda limite pela tela sem senha e sem registro.
+## Site traps
+- A communication failure alarm followed by 12 out-of-range alarms.
+- A limit copied from the interlock: alarm and trip arrive together.
+- A horn whose acknowledgement erases the record.
+- An operator changes a limit on the screen with no password and no record.
 
-## Reprova se
-- A coluna "ação do operador" diz "verificar" e mais nada.
-- Todos os alarmes têm a mesma prioridade.
-- Faltam banda morta e atraso.
-- Alarme foi usado no lugar de proteção para risco grave.
+## Reject if
+- The "operator action" column says "check" and nothing else.
+- All alarms have the same priority.
+- Deadband and delay are missing.
+- An alarm was used in place of protection for a serious risk.
 
-## No motor
-- Confere: a existência da folha "Matriz de causa e efeito", se ela estiver no plano, e os pontos de E/S ligados.
-- Não confere: limite, prioridade, atraso, resposta e quantidade de alarmes.
+## In the program
+- Checks: that the cause and effect matrix sheet exists, if it is in the plan, and that the I/O points are connected.
+- Doesn't check: limit, priority, delay, response and number of alarms.
 
-## Precisa de gente
-Reunião de racionalização com operação, processo e manutenção. Os limites são ajustados na planta e aprovados por quem responde pelo processo.
+## Needs a person
+A rationalisation meeting with operation, process and maintenance. Limits are tuned in the plant and approved by whoever answers for the process.

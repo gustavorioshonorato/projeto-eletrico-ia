@@ -1,52 +1,52 @@
 ---
 name: iec-60034-motor-data
-description: Lê e especifica motor trifásico pela IEC 60034, com potência, rendimento, serviço, isolação, IP e conjugado, e prepara o cadastro no catálogo. Use ao cadastrar motor, conferir placa ou trocar motor em obra.
+description: Reads and specifies a three-phase motor following IEC 60034, with power, efficiency, duty, insulation, IP and torque, and prepares its catalogue entry. Use when registering a motor, checking a nameplate or replacing a motor on site.
 ---
-# Dados de motor
+# Motor data
 
-A placa manda no ajuste da proteção. O catálogo serve para projetar antes de o motor chegar.
+The nameplate rules the protection setting. The catalogue is for designing before the motor arrives.
 
-## Norma
-IEC 60034-1:2022 (nominais e desempenho), 60034-5 (IP), 60034-30-1:2025 (classes de rendimento, com IE5). No Brasil, ABNT NBR 17094-1:2018, confirmada em 2023. O rendimento mínimo para vender no país é definido por portaria: confirme a vigente.
+## Standard
+IEC 60034-1:2022 (rating and performance), 60034-5 (IP), 60034-30-1:2025 (efficiency classes, with IE5). In Brazil, ABNT NBR 17094-1:2018, confirmed in 2023. The minimum efficiency for sale in the country is set by ordinance: confirm the one in force.
 
-## Entradas
-- Potência em kW e cv, polos, tensão, frequência e ligação.
-- In, Ip/In, rendimento e fator de potência a plena carga, com folha de dados.
-- Regime: S1 contínuo, S3 intermitente e outros. Partidas por hora.
-- Ambiente: temperatura, altitude, IP, área classificada, limpeza.
-- Carga: curva de conjugado e inércia.
+## Inputs
+- Power in kW and cv, poles, voltage, frequency and connection.
+- In, Ip/In, efficiency and power factor at full load, with a data sheet.
+- Duty: S1 continuous, S3 intermittent and others. Starts per hour.
+- Environment: temperature, altitude, IP, hazardous area, cleaning.
+- Load: torque curve and inertia.
 
-## Passo a passo
-1. Confira a corrente: I = P/(√3·V·cosφ·η), com P em W no eixo. Diferença de mais de 5 % do catálogo pede explicação.
-2. Conjugado: T = 9550·P/n, com P em kW, n em rpm e T em N·m.
-3. Tensão da rede contra a ligação: motor 220/380 V fecha em estrela na rede de 380 V.
-4. Isolação F com elevação da classe B dá folga de temperatura e vida.
-5. Acima de 40 °C ou de 1000 m, reduza a potência pela tabela do fabricante.
-6. Fator de serviço não é potência de projeto. A 1,15 ele esquenta mais e perde vida.
-7. Com inversor: veja rotação mínima com ventilação própria, isolação para pico de tensão e corrente pelo mancal.
-8. Grave no catálogo com fabricante, documento e página. O motor exige: `codigo`, `cv`, `kw`, `polos`, `i`, `ip_in`, `rendimento`, `fp` e `carcaca`.
+## Step by step
+1. Check the current: I = P/(√3·V·cosφ·η), with P in W at the shaft. More than 5 % away from the catalogue needs an explanation.
+2. Torque: T = 9550·P/n, with P in kW, n in rpm and T in N·m.
+3. Supply voltage against connection: a 220/380 V motor is connected in star on a 380 V supply.
+4. Class F insulation with class B temperature rise gives thermal margin and life.
+5. Above 40 °C or 1000 m, derate using the manufacturer's table.
+6. The service factor is not design power. At 1.15 the motor runs hotter and loses life.
+7. With a drive: look at minimum speed with self-ventilation, insulation for voltage peaks and bearing current.
+8. Save it in the catalogue with manufacturer, document and page. The program requires `codigo` (code), `cv`, `kw`, `polos` (poles), `i`, `ip_in`, `rendimento` (efficiency), `fp` (power factor) and `carcaca` (frame).
 
-## Conta: moinho, 3 cv (2,2 kW), 4 polos, 380 V
-- I = 2200/(√3 × 380 × 0,80 × 0,875) = 4,78 A. O catálogo dá 4,76 A: fecha.
-- T a 1720 rpm: 9550 × 2,2/1720 = 12,2 N·m.
-- Partida com Ip/In = 7,4: 35,2 A.
-- Em 440 V, o método `corrente(v)` do catálogo divide pela tensão: 4,76 × 380/440 = 4,11 A. Só vale para motor enrolado para 440 V.
+## Calculation: mill, 3 cv (2.2 kW), 4 poles, 380 V
+- I = 2200/(√3 × 380 × 0.80 × 0.875) = 4.78 A. The catalogue gives 4.76 A: it matches.
+- T at 1720 rpm: 9550 × 2.2/1720 = 12.2 N·m.
+- Starting with Ip/In = 7.4: 35.2 A.
+- At 440 V, the catalogue's `corrente(v)` method divides by the voltage: 4.76 × 380/440 = 4.11 A. Only valid for a motor wound for 440 V.
 
-## Armadilhas de obra
-- Ajustar o térmico pelo projeto e esquecer a placa do motor que chegou.
-- 3 cv arredondado para 2,2 kW, e de novo para 3 cv de outra tabela.
-- Motor de 60 Hz comprado em 50 Hz: rotação, corrente e vazão mudam.
-- Caixa de ligação com chapinhas em triângulo na rede de 380 V. Queima na primeira hora.
+## Site traps
+- Setting the overload from the design and forgetting the nameplate of the motor that arrived.
+- 3 cv rounded to 2.2 kW, then back to 3 cv from another table.
+- A 60 Hz motor bought for 50 Hz: speed, current and flow change.
+- Terminal box links in delta on a 380 V supply. It burns in the first hour.
 
-## Reprova se
-- O cadastro não tem documento e página.
-- Corrente, rendimento e fator de potência não fecham na fórmula.
-- A lista diz "motor 3 cv" e omite polos, tensão, IP e regime.
-- Motor com inversor a 10 Hz contínuos sem ventilação forçada nem aval do fabricante.
+## Reject if
+- The entry has no document and page.
+- Current, efficiency and power factor don't match in the formula.
+- The list says "3 cv motor" and omits poles, voltage, IP and duty.
+- A motor on a drive at a continuous 10 Hz with no forced ventilation or manufacturer approval.
 
-## No motor
-- Confere: campos obrigatórios do catálogo e faixa do disjuntor-motor sobre a corrente. Converte a corrente de 380 V para a tensão do projeto.
-- Não confere: se I, η e cosφ fecham entre si, serviço, altitude, temperatura, conjugado e ligação.
+## In the program
+- Checks: required catalogue fields and motor breaker range against the current. Converts the 380 V current to the project voltage.
+- Doesn't check: whether I, η and cosφ agree, duty, altitude, temperature, torque and connection.
 
-## Precisa de gente
-Medir isolação e corrente em carga na partida da planta. O fabricante aprova uso com inversor, em altitude e em área Ex.
+## Needs a person
+Measure insulation and loaded current at commissioning. The manufacturer approves use with a drive, at altitude and in Ex areas.

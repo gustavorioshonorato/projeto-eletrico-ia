@@ -1,57 +1,57 @@
 ---
 name: isa-101-hmi
-description: Projeta telas de IHM pela ISA-101, com hierarquia, cor com função, estados de motor e navegação. Use ao desenhar a folha de telas, escolher cores ou revisar IHM que ninguém entende.
+description: Designs HMI screens following ISA-101, with hierarchy, functional colour, motor states and navigation. Use when drawing the screens sheet, choosing colours or reviewing an HMI nobody understands.
 ---
-# IHM pela ISA-101
+# HMI following ISA-101
 
-A tela boa parece sem graça em operação normal. A cor aparece quando algo saiu do lugar.
+A good screen looks dull in normal operation. Colour appears when something is out of place.
 
-## Norma
-ANSI/ISA-101.01-2015 (confirme a edição vigente). A IEC tem a IEC 63303:2024 sobre o mesmo tema. Alarme segue `isa-18-2-alarms`.
+## Standard
+ANSI/ISA-101.01-2015 (confirm the current edition). IEC has IEC 63303:2024 on the same subject. Alarms follow `isa-18-2-alarms`.
 
-## Entradas
-- Tarefas do operador por turno, na ordem em que acontecem.
-- Lista de E/S, matriz de causa e efeito, receitas.
-- Tamanho da tela, distância de leitura, uso de luva, luz do local.
-- Níveis de acesso: operação, manutenção, engenharia.
+## Inputs
+- Operator tasks per shift, in the order they happen.
+- I/O list, cause and effect matrix, recipes.
+- Screen size, reading distance, use of gloves, light at the location.
+- Access levels: operation, maintenance, engineering.
 
-## Passo a passo
-1. Escreva o guia de estilo antes da primeira tela: cor, fonte, símbolo, botão.
-2. Monte a hierarquia: nível 1 visão geral, 2 área, 3 equipamento, 4 diagnóstico. Até três toques do geral ao detalhe.
-3. Fundo cinza claro. Tubulação e motor em cinza. Vermelho e amarelo ficam reservados para alarme.
-4. Estado nunca só por cor: some texto, forma ou preenchimento. Parte dos operadores não separa vermelho de verde.
-5. Valor sempre com unidade e, quando ajuda, com barra de faixa normal.
-6. Separe estes estados de motor: parado, partindo, ligado, falha, bloqueado, manual, sem comunicação.
-7. Comando que causa perda pede confirmação com o nome do equipamento.
-8. Valor ruim aparece marcado. Nunca congele o último número sem aviso.
-9. Altura de texto: distância em mm dividida por 200, como ponto de partida. A 700 mm dá 3,5 mm.
+## Step by step
+1. Write the style guide before the first screen: colour, font, symbol, button.
+2. Build the hierarchy: level 1 overview, 2 area, 3 equipment, 4 diagnostics. Up to three touches from overview to detail.
+3. Light grey background. Pipes and motors in grey. Red and yellow are reserved for alarms.
+4. Never show a state by colour alone: add text, shape or fill. Some operators can't tell red from green.
+5. A value always has a unit and, when it helps, a bar with the normal range.
+6. Separate these motor states: stopped, starting, running, fault, interlocked, manual, no communication.
+7. A command that causes a loss asks for confirmation with the equipment name.
+8. A bad value is shown as bad. Never freeze the last number without a warning.
+9. Text height: distance in mm divided by 200, as a starting point. At 700 mm it gives 3.5 mm.
 
-## Conta: contraste entre cor e fundo
-| Par | Contraste |
+## Calculation: contrast between colour and background
+| Pair | Contrast |
 |---|---|
-| Preto em cinza claro (C0C0C0) | 11,5 para 1 |
-| Vermelho puro no mesmo cinza | 2,2 para 1 |
-| Branco em vermelho escuro (C00000) | 6,5 para 1 |
-| Verde puro em branco | 1,4 para 1 |
+| Black on light grey (C0C0C0) | 11.5 to 1 |
+| Pure red on the same grey | 2.2 to 1 |
+| White on dark red (C00000) | 6.5 to 1 |
+| Pure green on white | 1.4 to 1 |
 
-Alvo comum: 4,5 para 1 em texto. Letra vermelha em fundo cinza falha. Use caixa vermelha escura com letra branca.
+Common target: 4.5 to 1 for text. Red letters on a grey background fail. Use a dark red box with white letters.
 
-## Armadilhas de obra
-- Tanque em 3D com brilho e o valor em fonte 8.
-- Verde para ligado e vermelho para parado: a planta parada fica cheia de vermelho e o alarme some.
-- Botão "Ligar" que muda para "Desligar" no mesmo lugar. Toque duplo faz o contrário.
-- Confirmação do comando pela saída do CLP. Use o retorno do contator.
-- Modo manual esquecido. Mostre na visão geral.
+## Site traps
+- A shiny 3D tank with the value in size 8 font.
+- Green for running and red for stopped: a stopped plant fills with red and the alarm disappears.
+- A "Start" button that turns into "Stop" in the same place. A double touch does the opposite.
+- Confirming the command from the PLC output. Use the contactor feedback.
+- Manual mode left on. Show it in the overview.
 
-## Reprova se
-- A cor é a única diferença entre dois estados.
-- A tela não diferencia comando enviado de equipamento ligado.
-- Falta unidade ou indicação de sinal ruim.
-- Emergência existe só como botão na tela.
+## Reject if
+- Colour is the only difference between two states.
+- The screen doesn't distinguish a command sent from equipment running.
+- The unit or the bad signal indication is missing.
+- The emergency stop exists only as a button on the screen.
 
-## No motor
-- Confere: texto legível dentro da folha da IHM e sem sobreposição.
-- Não confere: cor, contraste, hierarquia, estados e ligação entre a tela e a tag do CLP. A folha "IHM - telas" é desenho; o programa da IHM é outro trabalho.
+## In the program
+- Checks: legible text inside the HMI sheet, with no overlap.
+- Doesn't check: colour, contrast, hierarchy, states and the link between the screen and the PLC tag. The HMI screens sheet is a drawing; the HMI program is another job.
 
-## Precisa de gente
-Teste com operador real: dê uma falha e marque quanto tempo ele leva para achar a causa. Corrija a tela, não o operador.
+## Needs a person
+A test with a real operator: give them a fault and time how long they take to find the cause. Fix the screen, not the operator.

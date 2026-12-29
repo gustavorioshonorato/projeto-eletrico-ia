@@ -1,52 +1,52 @@
 ---
 name: nr12-machine-safety
-description: Confere partida, parada, emergência, proteções e painel de máquina pela NR-12, com o número do item. Use em moinho, agitador, transportador e qualquer máquina com parte móvel acessível.
+description: Checks starting, stopping, emergency stop, guards and machine panel against Brazil's NR-12, with the clause number. Use for mills, agitators, conveyors and any machine with accessible moving parts.
 ---
-# NR-12 no projeto elétrico
+# NR-12 in the electrical project
 
-A NR-12 trata do acidente que já aconteceu muitas vezes: máquina que parte sozinha, porta que abre com a lâmina girando, emergência que não para.
+NR-12 deals with the accident that has already happened many times: a machine that starts by itself, a door that opens with the blade turning, an emergency stop that doesn't stop.
 
-## Norma
-NR-12, texto público no site do Ministério do Trabalho. A última alteração listada na versão consultada é a Portaria MTE 344, de 21/03/2024. Confira se saiu outra. Apoio técnico: NBR ISO 12100:2013, NBR ISO 13849-1:2019, NBR ISO 13850:2021 e NBR ISO 14119:2021.
+## Standard
+NR-12, public text on the website of Brazil's Ministry of Labour. The last amendment listed in the version consulted is Ordinance MTE 344, of 21/03/2024. Check whether there is a newer one. Technical support: NBR ISO 12100:2013, NBR ISO 13849-1:2019, NBR ISO 13850:2021 and NBR ISO 14119:2021.
 
-## Entradas
-- Apreciação de risco por máquina, com categoria ou PL de cada função.
-- Lista de acessos: portas, tampas, bocas de carga.
-- Tempo de parada de cada movimento, medido ou de catálogo, em s.
-- Quem opera, limpa e destrava.
+## Inputs
+- Risk assessment per machine, with the category or PL of each function.
+- List of access points: doors, covers, loading openings.
+- Stopping time of each movement, measured or from a catalogue, in s.
+- Who operates, cleans and clears jams.
 
-## Passo a passo
-1. Partida e parada (12.4.1): o operador alcança, ninguém liga sem querer, e sempre dá para desligar.
-2. Energizar a máquina não pode dar partida (12.4.2).
-3. Comando de partida e parada em até 25 Vca ou 60 Vcc (12.4.13).
-4. Interface de segurança com categoria definida, falha detectada e rearme manual depois da atuação (12.5.2 e 12.5.3).
-5. Acesso mais de uma vez por turno pede proteção móvel intertravada (12.5.6). Se a máquina demora a parar, some bloqueio.
-6. Portas em série no mesmo canal: leia 12.5.6.1 e a ISO/TR 24119. A série pode esconder defeito.
-7. Emergência (12.6): botão em cada posto, retenção, categoria pela análise. Ela complementa a proteção e não substitui grade.
-8. Painel: porta fechada, sinalização de choque, IP do ambiente (12.3.5). Falta e inversão de fase quando causar risco (12.3.7.2).
-9. Chave geral não serve para partir e parar (12.3.8).
+## Step by step
+1. Start and stop (12.4.1): the operator can reach it, nobody starts it by accident, and it can always be switched off.
+2. Energising the machine can't start it (12.4.2).
+3. Start and stop control at up to 25 Vac or 60 Vdc (12.4.13).
+4. Safety interface with a defined category, fault detection and manual reset after actuation (12.5.2 and 12.5.3).
+5. Access more than once per shift asks for an interlocked movable guard (12.5.6). If the machine takes time to stop, add guard locking.
+6. Doors in series in the same channel: read 12.5.6.1 and ISO/TR 24119. The series can hide a fault.
+7. Emergency stop (12.6): a button at each station, latching, category from the assessment. It complements the protection and doesn't replace a guard.
+8. Panel: closed door, shock warning sign, IP for the environment (12.3.5). Phase loss and reversal when they cause a risk (12.3.7.2).
+9. The main switch isn't for starting and stopping (12.3.8).
 
-## Exemplo: moinho da cervejaria
-- Tampa com chave SM-01 em série com EM, EM-02 e EM-03 no relé KS-01.
-- A tampa abre todo dia. Defeito na chave dela pode sumir quando alguém aperta e solta uma emergência da mesma série.
-- Saída: relé próprio para a tampa ou chave com diagnóstico individual. Leve à apreciação de risco.
-- Se o rolo leva 3 s para parar e a mão chega a 1,6 m/s, a distância de segurança dá 4,8 m. Fica claro que a tampa precisa de bloqueio até parar.
+## Example: brewery mill
+- Cover with switch SM-01 in series with EM, EM-02 and EM-03 on relay KS-01.
+- The cover opens every day. A fault in its switch can disappear when someone presses and releases an emergency stop in the same series.
+- Way out: a separate relay for the cover, or a switch with individual diagnostics. Take it to the risk assessment.
+- If the roller takes 3 s to stop and a hand arrives at 1.6 m/s, the safety distance is 4.8 m. It becomes clear that the cover has to stay locked until it stops.
 
-## Armadilhas de obra
-- Botão de emergência atrás da máquina, longe de quem alimenta.
-- Rearme dentro da zona perigosa ou onde não se vê a área.
-- Chave de segurança fixada com parafuso comum. Sai com chave Philips e vai para o bolso.
-- Jumper "provisório" no relé durante o comissionamento.
+## Site traps
+- An emergency button behind the machine, far from whoever feeds it.
+- Reset inside the danger zone or where the area can't be seen.
+- A safety switch fixed with an ordinary screw. It comes off with a Phillips screwdriver and goes into a pocket.
+- A "temporary" jumper on the relay during commissioning.
 
-## Reprova se
-- Uma função de segurança não tem categoria ou PL de origem conhecida.
-- O rearme liga a máquina em vez de só liberar a partida.
-- O CLP comum executa sozinho a parada de emergência.
-- A máquina volta com a energia.
+## Reject if
+- A safety function has no category or PL of known origin.
+- The reset starts the machine instead of only allowing it to start.
+- The ordinary PLC carries out the emergency stop on its own.
+- The machine comes back when the power does.
 
-## No motor
-- Confere: proteção e contator cortam as três fases no desenho, e os contatos usados existem na peça.
-- Não confere: dois canais, categoria, rearme, tempo de parada, distância, posição de botão e grade.
+## In the program
+- Checks: protection and contactor cut all three phases on the drawing, and the contacts used exist in the part.
+- Doesn't check: dual channel, category, reset, stopping time, distance, button position and guard.
 
-## Precisa de gente
-Apreciação de risco, validação e laudo por profissional habilitado. Medição do tempo de parada na máquina montada.
+## Needs a person
+Risk assessment, validation and report by a qualified professional. Stopping time measured on the assembled machine.

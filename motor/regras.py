@@ -29,13 +29,18 @@ class CargasNoCalculo(Regra):
 
 class CapacidadeDeInterrupcao(Regra):
     nome = "Disjuntor aguenta o curto-circuito do quadro"
-    fonte = "icu_ka em catalogo/disjuntores_motor.json; usa o curto na entrada, que é o pior caso"
+    fonte = "icu_ka em catalogo/disjuntores_motor.json; motor: curto na entrada, o pior caso; demais: curto no quadro"
 
     def conferir(s, obra):
         curto, E = obra.projeto["rede"].get("icc_ka", 0), []
         for c in obra.circuitos:
             q = c.get("disjuntor") or (obra.estante.codigo("disjuntor_motor", c["inv"]["disjuntor"]) if "inv" in c else None)
             if q and q.dados.get("icu_ka", 0) < curto: E.append(f"{c['tag_prot']}: {q.codigo} interrompe {q.dados.get('icu_ka', 0)} kA e o curto é de {curto} kA")
+        if not curto: return E
+        from prontas.base import curto_painel, geral, mini                       # disjuntor comum e geral: valem com o curto que chega ao quadro, já com o cabo de entrada
+        p, r = obra.projeto, obra.calculo; chega = curto_painel(p, r) / 1000
+        L = [("QG", geral(p, r))] + [(c["tag_prot"], mini(r, c.get("polos", 3), c.get("dj"))) for c in obra.circuitos if "disjuntor" not in c and "inv" not in c]
+        E += [f"{t}: {q.codigo} interrompe {q.icu_ka} kA e chegam {chega:.1f} kA ao quadro. Troque o disjuntor ou reduza o curto" for t, q in L if q and q.icu_ka < chega]
         return E
 
 

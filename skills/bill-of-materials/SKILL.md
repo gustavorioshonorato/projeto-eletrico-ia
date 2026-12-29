@@ -1,25 +1,25 @@
 ---
 name: bill-of-materials
-description: Monta lista de materiais e de cabos que bate com o desenho, pronta para cotar. Use ao gerar, revisar ou exportar lista de compra, quantidade ou metragem.
+description: Builds a bill of materials and cable list that match the drawing, ready to quote. Use when generating, reviewing or exporting a purchase list, quantities or cable lengths.
 ---
-# Lista de materiais
+# Bill of materials
 
-A lista nasce do desenho. Peça desenhada e não listada, ou o contrário, reprova.
+The list comes from the drawing. A part drawn and not listed, or the other way round, is rejected.
 
-## Passos
-1. Cada tag tem uma especificação só, em `componentes()`.
-2. A descrição permite comprar: tipo, corrente, tensão, polos, contatos e fixação. Com peça escolhida, inclua fabricante e código.
-3. Junte peças iguais em uma linha e mostre todas as tags.
-4. Separe por quem compra ou monta: painel e campo.
-5. Inclua o que some fácil: terminal, trava, tampa, ponte, anilha, prensa-cabo, trilho e canaleta.
-6. Cabo leva percurso e metro de corte. A sobra para ligação aparece separada.
-7. Uma lista por folha, mesma altura de linha e mesmas colunas.
+## Steps
+1. Each tag has a single specification, in `componentes()`.
+2. The description is enough to buy: type, current, voltage, poles, contacts and fixing. With a chosen part, include manufacturer and code.
+3. Group equal parts in one line and show all the tags.
+4. Separate by who buys or installs: panel and field.
+5. Include what is easily forgotten: lug, end stop, end cover, jumper, ferrule marker, cable gland, rail and wiring duct.
+6. Cables have a route and a cutting length. The allowance for connection is shown separately.
+7. One list per sheet, same row height and same columns.
 
-## Reprova se
-- A mesma tag tem duas especificações.
-- O relé tem menos contatos do que o desenho usa. O motor conta.
-- A quantidade foi digitada na lista em vez de sair do projeto.
+## Reject if
+- The same tag has two specifications.
+- The relay has fewer contacts than the drawing uses. The program counts them.
+- The quantity was typed into the list instead of coming from the project.
 
-Use `lista-de-materiais.csv` para cotar. Preço não entra neste repositório.
+Use `lista-de-materiais.csv` to get quotes. Prices don't belong in this repository.
 
-No exemplo: folhas 52 a 59.
+In the example: sheets 52 to 59.

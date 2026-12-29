@@ -1,53 +1,53 @@
 ---
 name: custom-rule
-description: Transforma um critério da empresa, do cliente ou da concessionária em uma classe Regra que reprova o projeto. Use quando alguém disser "aqui a gente não aceita", quando a revisão pegar o mesmo erro duas vezes ou quando uma norma virar conta que o programa consegue fazer.
+description: Turns a criterion from the company, the client or the utility into a Regra class that rejects the project. Use when someone says "we don't accept that here", when the review catches the same mistake twice or when a standard becomes a calculation the program can do.
 ---
-# O seu critério reprovando o projeto
+# Your criterion rejecting the project
 
-Texto em skill orienta quem desenha. `Regra` impede de entregar. Erro que apareceu duas vezes na revisão merece virar `Regra`.
+Text in a skill guides whoever draws. A `Regra` blocks the delivery. A mistake that showed up twice in review deserves to become a `Regra`.
 
-## Onde
-`minhas/*.py`, na pasta do projeto. O motor lê sozinho e roda junto com as regras dele.
+## Where
+`minhas/*.py`, in the project folder. The program reads it on its own and runs it together with its own rules.
 
-## Como
+## How
 ```python
 from objetos import Regra
 
 class DiretaAte10cv(Regra):
-    nome = "Motor acima de 10 cv não parte direto"
-    fonte = "Padrão da nossa engenharia"
+    nome = "Motor above 10 cv cannot start direct-on-line"
+    fonte = "Our engineering standard"
 
     def conferir(s, obra):
-        return [f"{c['tag']}: {c['cv']} cv em partida direta"
+        return [f"{c['tag']}: {c['cv']} cv starting direct-on-line"
                 for c in obra.circuitos
                 if c["tipo"] == "direta" and c["cv"] > 10]
 ```
 
-`conferir` devolve a lista de erros. Lista vazia passa.
+`conferir` (check) returns the list of errors. An empty list passes.
 
-## O que está à mão
-| Nome | O que tem |
+## What you can use
+| Name | What it has |
 |---|---|
-| `obra.circuitos` | cada circuito calculado: tipo, cv, `i`, `ip`, `dj`, `s`, `iz`, `q_total` |
-| `obra.projeto` | o `projeto.json` inteiro |
-| `obra.calculo` | totais: corrente, geral, cabo de entrada |
-| `obra.componentes` | tag, quantidade e descrição |
-| `obra.estante` | o catálogo, com as suas peças por cima |
-| `obra.rede` | `obra.rede.chega("INV2:1", "KA6")` diz que fios chegam no borne com o relé fechado |
+| `obra.circuitos` | each calculated circuit: tipo, cv, `i`, `ip`, `dj`, `s`, `iz`, `q_total` |
+| `obra.projeto` | the whole `projeto.json` |
+| `obra.calculo` | totals: current, main breaker, supply cable |
+| `obra.componentes` | tag, quantity and description |
+| `obra.estante` | the catalogue, with your parts on top |
+| `obra.rede` | `obra.rede.chega("INV2:1", "KA6")` says which potentials reach the terminal with the relay closed |
 
-## Passo a passo
-1. Escreva o critério em uma frase, com número. "Cabo bem dimensionado" não dá para conferir; "queda até 3% em motor" dá.
-2. Escreva em `fonte` a norma, o item ou o nome de quem decidiu.
-3. A mensagem de erro diz a tag, o valor achado e o limite.
-4. Estrague o projeto de propósito e veja a regra reprovar. Regra que nunca reprovou não foi testada.
-5. Desfaça o estrago e veja o APROVADO.
+## Step by step
+1. Write the criterion in one sentence, with a number. "Well-sized cable" can't be checked; "voltage drop up to 3% on motors" can.
+2. In `fonte`, write the standard, the clause or the name of whoever decided.
+3. The error message gives the tag, the value found and the limit.
+4. Break the project on purpose and watch the rule reject it. A rule that never rejected anything was not tested.
+5. Undo the damage and see APROVADO.
 
-## Trocar uma regra do motor
-Dê à sua classe o mesmo nome da original, como `CorrenteProtecaoCabo`. Vale a sua. Escreva o motivo em `fonte`, porque você tirou uma proteção do caminho.
+## Replacing one of the program's rules
+Give your class the same name as the original, such as `CorrenteProtecaoCabo`. Yours wins. Write the reason in `fonte`, because you took a protection out of the way.
 
-## Reprova se
-- A regra foi afrouxada para o projeto passar.
-- `conferir` corrige o valor em vez de acusar.
-- Não existe teste que faça a regra reprovar.
+## Reject if
+- The rule was loosened so the project would pass.
+- `conferir` corrects the value instead of reporting it.
+- No test makes the rule reject.
 
-Exemplo completo: `exemplo/personalizar/minhas/regras_da_casa.py`.
+Complete example: `exemplo/personalizar/minhas/regras_da_casa.py`.

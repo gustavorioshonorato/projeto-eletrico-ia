@@ -1,52 +1,52 @@
 ---
 name: iec-60079-hazardous-areas
-description: Orienta classificação de área e escolha de equipamento Ex para gás, vapor e poeira pela série IEC 60079. Use quando houver solvente, gás, álcool, CO e pó combustível, como farinha, açúcar, malte ou grão.
+description: Guides area classification and the choice of Ex equipment for gas, vapour and dust following the IEC 60079 series. Use when there is solvent, gas, alcohol, CO or combustible dust, such as flour, sugar, malt or grain.
 ---
-# Área classificada
+# Hazardous areas
 
-Pó de grão explode. Moinho, elevador e silo precisam de avaliação, mesmo em planta pequena.
+Grain dust explodes. Mills, elevators and silos need an assessment, even in a small plant.
 
-## Norma
-- Gás e vapor: NBR IEC 60079-10-1:2022 com errata. Poeira: NBR IEC 60079-10-2:2016, confirmada em 2022, errata de 2025. A IEC publicou edição nova da -10-2 em 2026.
-- Projeto e montagem: NBR IEC 60079-14:2016 com erratas. A IEC já tem a edição de 2024.
-- Inspeção e manutenção: NBR IEC 60079-17:2025. Requisitos gerais: NBR IEC 60079-0:2020.
+## Standard
+- Gas and vapour: NBR IEC 60079-10-1:2022 with corrigendum. Dust: NBR IEC 60079-10-2:2016, confirmed in 2022, corrigendum of 2025. IEC published a new edition of -10-2 in 2026.
+- Design and installation: NBR IEC 60079-14:2016 with corrigenda. IEC already has the 2024 edition.
+- Inspection and maintenance: NBR IEC 60079-17:2025. General requirements: NBR IEC 60079-0:2020.
 
-## Entradas
-- Substância e ficha: limite de explosividade, ponto de fulgor, densidade. Para pó: temperatura de ignição da nuvem e da camada, MIE, Kst.
-- Fontes de liberação: contínua, primária ou secundária.
-- Ventilação e sua disponibilidade. Limpeza e espessura de camada, para pó.
+## Inputs
+- Substance and data sheet: explosive limit, flash point, density. For dust: ignition temperature of the cloud and of the layer, MIE, Kst.
+- Sources of release: continuous, primary or secondary.
+- Ventilation and its availability. Cleaning and layer thickness, for dust.
 
-## Passo a passo
-1. Tente tirar o risco: vedar, exaurir, trocar produto, mudar o equipamento elétrico de lugar.
-2. Classifique. Gás: zona 0, 1 ou 2. Pó: zona 20, 21 ou 22. Faça planta e corte.
-3. Grupo: IIA, IIB ou IIC para gás; IIIA, IIIB ou IIIC para pó.
-4. Temperatura: a superfície fica abaixo da ignição do gás. Em pó, veja a conta.
-5. EPL: Ga, Gb, Gc ou Da, Db, Dc conforme a zona.
-6. Tipo de proteção: Ex d, e, i, t e outros. O certificado vale para o conjunto com prensa-cabo.
-7. Ex i: some a capacitância e a indutância do cabo e compare Uo, Io e Po da barreira com o instrumento.
-8. Motor com inversor em área Ex: só combinação aceita pelo fabricante, com proteção térmica.
+## Step by step
+1. Try to remove the risk: seal, extract, change the product, move the electrical equipment elsewhere.
+2. Classify. Gas: zone 0, 1 or 2. Dust: zone 20, 21 or 22. Draw a plan and a section.
+3. Group: IIA, IIB or IIC for gas; IIIA, IIIB or IIIC for dust.
+4. Temperature: the surface stays below the ignition temperature of the gas. For dust, see the calculation.
+5. EPL: Ga, Gb, Gc or Da, Db, Dc according to the zone.
+6. Type of protection: Ex d, e, i, t and others. The certificate covers the assembly with its cable gland.
+7. Ex i: add the cable's capacitance and inductance and compare the barrier's Uo, Io and Po with the instrument.
+8. Motor with a drive in an Ex area: only a combination accepted by the manufacturer, with thermal protection.
 
-## Conta: pó hipotético, para mostrar o método
-- Ignição da nuvem: 400 °C. Limite: 2/3 disso, 267 °C.
-- Ignição da camada de 5 mm: 280 °C. Limite: 280 − 75 = 205 °C.
-- Vale o menor: superfície até 205 °C. Marcação de 135 °C atende.
-- Ensaie o pó real. Umidade e granulometria mudam o número.
+## Calculation: hypothetical dust, to show the method
+- Cloud ignition: 400 °C. Limit: 2/3 of that, 267 °C.
+- Ignition of a 5 mm layer: 280 °C. Limit: 280 − 75 = 205 °C.
+- The lower one applies: surface up to 205 °C. A 135 °C marking meets it.
+- Test the real dust. Moisture and particle size change the number.
 
-## Armadilhas de obra
-- Aspirador comum para limpar pó do moinho.
-- Ex d com parafuso faltando na tampa, ou junta pintada.
-- Prensa-cabo industrial em caixa Ex e. O certificado cai.
-- Trocar lâmpada ou motor "igual" sem a marcação.
+## Site traps
+- An ordinary vacuum cleaner used on mill dust.
+- Ex d with a missing cover screw, or a painted joint.
+- An industrial cable gland on an Ex e box. The certificate no longer applies.
+- Replacing a lamp or motor with "the same one" without the marking.
 
-## Reprova se
-- Há pó ou gás inflamável e o projeto se cala sobre classificação.
-- A planta de zonas não tem corte nem lista de fontes de liberação.
-- O equipamento tem EPL menor que a zona pede.
-- O certificado não acompanha a lista de materiais.
+## Reject if
+- There is flammable dust or gas and the project says nothing about classification.
+- The zone plan has no section or list of sources of release.
+- The equipment has a lower EPL than the zone asks for.
+- The certificate doesn't come with the bill of materials.
 
-## No motor
-- Confere: nada de zona, grupo, temperatura ou certificado.
-- Não confere: o exemplo tem moinho de malte e não traz estudo de poeira. Trate isso como pendência em projeto real.
+## In the program
+- Checks: nothing about zone, group, temperature or certificate.
+- Doesn't check: the example has a malt mill and includes no dust study. Treat this as a pending item in a real project.
 
-## Precisa de gente
-Classificação por profissional habilitado com o pessoal de processo. Ensaio do pó em laboratório. Montagem e inspeção por pessoa com competência em Ex.
+## Needs a person
+Classification by a qualified professional together with the process team. Dust testing in a laboratory. Installation and inspection by someone competent in Ex.

@@ -1,52 +1,52 @@
 ---
 name: nr10-electrical-safety
-description: Confere no projeto o que a NR-10 pede, com memorial, bloqueio, sinalização, prontuário e desenergização. Use ao fechar projeto elétrico, montar o prontuário ou escrever procedimento de serviço. Trata da transição para o texto de 2026.
+description: Checks in the design what Brazil's NR-10 asks for, with design report, lockout, signs, installation file and de-energising. Use when closing an electrical project, building the installation file or writing a work procedure. Covers the transition to the 2026 text.
 ---
-# NR-10 dentro do projeto
+# NR-10 inside the project
 
-O projeto decide se o eletricista consegue bloquear, testar e aterrar com segurança. Depois da montagem fica caro corrigir.
+The design decides whether the electrician can lock out, test and earth safely. After assembly it is expensive to fix.
 
-## Norma
-- Em vigor: texto da Portaria 598/2004 com alterações até 2019.
-- Texto novo: Portaria MTE 737, de 29/05/2026, retificada em 24/06/2026. Vale um ano após a publicação, em junho de 2027.
-- Projeto entregue agora será usado sob as duas. Escreva qual atendeu e aponte o que muda.
+## Standard
+- In force: text of Ordinance 598/2004 with amendments up to 2019.
+- New text: Ordinance MTE 737, of 29/05/2026, corrected on 24/06/2026. It takes effect one year after publication, in June 2027.
+- A project delivered now will be used under both. Write which one it meets and point out what changes.
 
-## Entradas
-- Carga instalada em kW e tensão de fornecimento.
-- Unifilar atual, esquema de aterramento, dispositivos de proteção.
-- Pontos de bloqueio e forma de aterrar temporariamente.
-- Classificação de área, se houver.
+## Inputs
+- Installed load in kW and supply voltage.
+- Current single-line, earthing system, protective devices.
+- Lockout points and how to earth temporarily.
+- Area classification, if any.
 
-## Passo a passo
-1. Seccionamento com impedimento de religar e posição indicada (10.3.1 e 10.3.2).
-2. Preveja lugar físico para o aterramento temporário (10.3.6).
-3. Memorial com o conteúdo do 10.3.9: proteção contra choque, posição dos dispositivos, sinalização, influências externas. Indicação padrão: verde "D", desligado; vermelho "L", ligado.
-4. Unifilar atualizado para todo estabelecimento (10.2.3). Acima de 75 kW, prontuário (10.2.4).
-5. Roteiro de desenergização pelo 10.5.1: seccionar, impedir, constatar ausência de tensão, aterrar, proteger a zona controlada, sinalizar.
-6. No texto novo (10.13.1) a constatação de ausência vem antes do impedimento, repete antes do aterramento, e entra a delimitação da área.
-7. Texto novo: memorial no 10.4.9, energia incidente de arco no 10.4.12, DR no 10.6.4 e arco no 10.6.5.
-8. Separe comando em extrabaixa tensão para manutenção com a força desligada.
+## Step by step
+1. Isolation that prevents reconnection and shows its position (10.3.1 and 10.3.2).
+2. Provide a physical place for temporary earthing (10.3.6).
+3. Design report with the content of 10.3.9: shock protection, position of devices, signs, external influences. Standard indication: green "D", off; red "L", on.
+4. Up-to-date single-line for every establishment (10.2.3). Above 75 kW, an installation file, the prontuário (10.2.4).
+5. De-energising script following 10.5.1: isolate, prevent, verify absence of voltage, earth, protect the controlled zone, put up signs.
+6. In the new text (10.13.1), verification of absence comes before prevention, repeats before earthing, and marking off the area is added.
+7. New text: design report in 10.4.9, arc incident energy in 10.4.12, RCD in 10.6.4 and arc in 10.6.5.
+8. Separate the extra-low-voltage control so maintenance can be done with power off.
 
-## Exemplo: cervejaria
-- Carga: 78,8 kW. Passa de 75 kW, então o texto em vigor exige prontuário.
-- No texto novo o critério de 75 kW sai: o prontuário fica ligado a quem integra o SEP ou atua em média e alta tensão (10.15.6). Outros documentos continuam obrigatórios.
-- Não entregue "sem prontuário" contando com a mudança. A data da visita do fiscal decide.
+## Example: brewery
+- Load: 78.8 kW. It exceeds 75 kW, so the text in force requires the installation file.
+- In the new text the 75 kW criterion disappears: the file is linked to whoever is part of the public power system or works in medium and high voltage (10.15.6). Other documents remain mandatory.
+- Don't deliver "without the file" counting on the change. The date of the inspector's visit decides.
 
-## Armadilhas de obra
-- Cadeado cabe na manopla, mas o painel tem segunda alimentação pelo comando do chiller.
-- Capacitor do inversor segura tensão por minutos. Escreva o tempo do manual na porta.
-- Unifilar na porta com revisão velha.
-- Multímetro sem teste antes e depois, em fonte conhecida.
+## Site traps
+- A padlock fits the handle, but the panel has a second supply through the chiller's control.
+- The drive's capacitor holds voltage for minutes. Write the time from the manual on the door.
+- A single-line on the door at an old revision.
+- A multimeter not tested before and after on a known source.
 
-## Reprova se
-- O memorial é genérico e não cita o esquema de aterramento.
-- Existe fonte de tensão que o seccionador geral não corta, sem aviso.
-- O roteiro de bloqueio não nomeia a chave pela tag.
-- O documento cita item do texto novo como se já valesse, ou o antigo depois de junho de 2027.
+## Reject if
+- The design report is generic and doesn't mention the earthing system.
+- There is a voltage source the main switch doesn't cut, with no warning.
+- The lockout script doesn't name the switch by its tag.
+- The document cites a clause of the new text as if it were already in force, or the old one after June 2027.
 
-## No motor
-- Confere: o unifilar e os diagramas saem dos mesmos dados, e cada proteção aberta desliga sua carga no desenho.
-- Não confere: memorial, prontuário, bloqueio, energia incidente, sinalização e treinamento.
+## In the program
+- Checks: single-line and diagrams come from the same data, and each protection, when opened, switches off its load on the drawing.
+- Doesn't check: design report, installation file, lockout, incident energy, signs and training.
 
-## Precisa de gente
-Profissional habilitado assina projeto e prontuário. Estudo de arco elétrico define a vestimenta. Autorização e treinamento são responsabilidade da empresa.
+## Needs a person
+A qualified professional signs the design and the installation file. An arc flash study defines the clothing. Authorisation and training are the company's responsibility.

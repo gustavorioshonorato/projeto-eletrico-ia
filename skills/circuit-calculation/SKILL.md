@@ -1,31 +1,31 @@
 ---
 name: circuit-calculation
-description: Calcula corrente, proteção, cabo, queda de tensão, curto-circuito e seletividade de cada circuito, com a conta à vista. Use ao criar circuito ou mudar carga, distância, temperatura, agrupamento ou proteção.
+description: Calculates current, protection, cable, voltage drop, short circuit and selectivity of each circuit, with the working shown. Use when creating a circuit or changing load, distance, temperature, grouping or protection.
 ---
-# Cálculo de circuito
+# Circuit calculation
 
-A conta sai de `motor/calculo.py`. Seu trabalho é dar entrada certa e conferir o resultado.
+The numbers come from `motor/calculo.py`. Your job is to give it the right input and check the result.
 
-## Ordem da conta
-1. **Corrente:** I = P / (√3 x V x FP x rendimento).
-2. **Proteção:** o disjuntor fica acima da corrente do circuito.
-3. **Cabo:** a capacidade, já corrigida por temperatura e agrupamento, fica acima da proteção.
-4. **Queda de tensão:** some o trecho e o alimentador. Compare a soma com o limite.
-5. **Curto máximo:** a capacidade de interrupção fica acima do curto no ponto.
-6. **Curto mínimo:** no fim do cabo, o curto ainda precisa disparar a proteção.
-7. **Seletividade:** desenhe as curvas juntas e diga em que corrente as duas atuam.
+## Order of the calculation
+1. **Current:** I = P / (√3 x V x PF x efficiency).
+2. **Protection:** the breaker is above the circuit current.
+3. **Cable:** its ampacity, already corrected for temperature and grouping, is above the protection.
+4. **Voltage drop:** add the section and the feeder. Compare the sum with the limit.
+5. **Maximum fault:** the breaking capacity is above the fault current at that point.
+6. **Minimum fault:** at the end of the cable, the fault current must still trip the protection.
+7. **Selectivity:** draw the curves together and say at which current both trip.
 
-## Cuidados
-- O agrupamento usado na conta é o mesmo da eletrocalha desenhada.
-- Inversor sem reator puxa mais corrente na entrada do que na saída.
-- Mostre a queda total. Só a do trecho engana.
-- Cabo de sinal e de comando também têm limite de corrente e de distância.
+## Watch out
+- The grouping used in the calculation is that of the tray drawn.
+- A drive without a reactor draws more current at the input than at the output.
+- Show the total drop. The section alone is misleading.
+- Signal and control cables also have a current and distance limit.
 
-## Reprova se
-- corrente ≤ proteção ≤ capacidade corrigida do cabo não vale em algum circuito.
-- A folha mostra resultado sem as entradas da conta.
-- O valor do unifilar é diferente do valor do quadro de cargas.
+## Reject if
+- current ≤ protection ≤ corrected cable ampacity fails in any circuit.
+- The sheet shows a result without the inputs.
+- The value on the single-line differs from the load schedule.
 
-O cálculo do motor é simplificado. Confira na norma vigente e no catálogo.
+The program's calculation is simplified. Check it against the current standard and the catalogue.
 
-No exemplo: folhas 10, 11 e 12.
+In the example: sheets 10, 11 and 12.

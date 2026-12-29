@@ -1,53 +1,53 @@
 ---
 name: nbr5410-final-inspection
-description: Monta o roteiro de inspeção visual e ensaios antes de energizar pela NBR 5410, com valores esperados tirados do projeto. Use ao criar a folha de testes, o comissionamento ou o aceite da instalação.
+description: Builds the script for visual inspection and tests before energising following NBR 5410, with expected values taken from the project. Use when creating the test sheet, commissioning or acceptance of the installation.
 ---
-# Verificação final antes de energizar
+# Final verification before energising
 
-Um bom roteiro diz quanto o instrumento tem de mostrar. Lista com "verificar continuidade" e quadradinho em branco não ajuda quem está no campo.
+A good script says what the instrument should show. A list with "check continuity" and an empty box doesn't help whoever is in the field.
 
-## Norma
-ABNT NBR 5410:2004 (confirme a edição vigente), capítulo 7. A inspeção visual está em 7.2.3 e vem antes dos ensaios. A máquina também passa pela NBR IEC 60204-1:2025.
+## Standard
+ABNT NBR 5410:2004 (confirm the current edition), chapter 7. Visual inspection is in 7.2.3 and comes before the tests. A machine also goes through NBR IEC 60204-1:2025.
 
-## Entradas
-- Projeto como construído, com revisão igual à da obra.
-- Lista de cabos com seção e comprimento.
-- Ajustes: disjuntor-motor, relés, temporizadores, parâmetros dos inversores.
-- Instrumentos calibrados: miliohmímetro ou continuidade com 200 mA, megômetro, testador de DR, sequencímetro.
+## Inputs
+- As-built project, at the same revision as the site.
+- Cable list with size and length.
+- Settings: motor breaker, relays, timers, drive parameters.
+- Calibrated instruments: milliohmmeter or continuity tester at 200 mA, insulation tester, RCD tester, phase sequence meter.
 
-## Passo a passo
-1. Desenergize e bloqueie conforme a NR-10. Confirme ausência de tensão.
-2. Visual: seção, cor, aperto com torque, identificação, IP, distância, etiqueta, documento na porta.
-3. Continuidade do PE e das ligações equipotenciais. Compare com o valor calculado do cabo.
-4. Isolação entre condutores vivos e terra, em CC. Desligue inversor, fonte, DPS e CLP antes.
-5. Seccionamento automático: Zs ou conta com o PE medido. DR com corrente e tempo.
-6. Energize por etapa: entrada, comando em 24 V, uma carga por vez.
-7. Sequência de fases e giro de cada motor, desacoplado quando girar ao contrário quebra algo.
-8. Funcional: emergência, rearme, falta de fase, nível, temperatura, retorno da energia.
-9. Meça corrente de cada motor e compare com a placa. Registre valor, instrumento, data e responsável.
+## Step by step
+1. De-energise and lock out following NR-10. Confirm absence of voltage.
+2. Visual: size, colour, tightening with torque, labelling, IP, distance, labels, document on the door.
+3. Continuity of the PE and bonding connections. Compare with the calculated value of the cable.
+4. Insulation between live conductors and earth, in DC. Disconnect drive, power supply, SPD and PLC first.
+5. Automatic disconnection: Zs, or a calculation with the measured PE. RCD with current and time.
+6. Energise in stages: supply, 24 V control, one load at a time.
+7. Phase sequence and rotation of each motor, uncoupled when turning backwards breaks something.
+8. Functional: emergency stop, reset, phase loss, level, temperature, return of power.
+9. Measure the current of each motor and compare it with the nameplate. Record value, instrument, date and person.
 
-## Conta: valor esperado na folha
-- R do PE = 0,01786·L/S, em Ω, a 20 °C.
-- R2: 16 mm², 9 m, 10 mΩ. Moinho: 2,5 mm², 14 m, 100 mΩ. Alimentador: 50 mm², 30 m, 10,7 mΩ.
-- Leitura de 45 mΩ no PE de R2 "passa" num limite genérico de 1 Ω. A conta mostra que há terminal ruim.
+## Calculation: expected value on the sheet
+- PE resistance = 0.01786·L/S, in Ω, at 20 °C.
+- R2: 16 mm², 9 m, 10 mΩ. Mill: 2.5 mm², 14 m, 100 mΩ. Feeder: 50 mm², 30 m, 10.7 mΩ.
+- A reading of 45 mΩ on R2's PE "passes" a generic 1 Ω limit. The calculation shows there is a bad lug.
 
-## Armadilhas de obra
-- Megômetro com inversor ligado: queima a entrada. Escreva na folha quais bornes abrir.
-- DPS deixa a isolação baixa e parece cabo ruim. Retire o módulo durante o ensaio.
-- Ponta de cabo sem terminal depois do ensaio. Reaperte e marque.
-- Bomba centrífuga girando ao contrário ainda bombeia. Vazão baixa vira "problema de processo".
-- Teste de emergência feito só no botão da porta. Teste todos os botões, um a um.
+## Site traps
+- Insulation tester with the drive connected: it burns the input. Write on the sheet which terminals to open.
+- An SPD lowers the insulation reading and looks like a bad cable. Remove the module during the test.
+- A cable end left without its lug after the test. Tighten again and mark it.
+- A centrifugal pump turning backwards still pumps. Low flow becomes a "process problem".
+- Emergency stop tested only at the door button. Test every button, one by one.
 
-## Reprova se
-- O roteiro não tem valor esperado nem campo para valor medido.
-- Falta o ensaio de falta e volta de energia com o comando em automático.
-- O ensaio de isolação não diz o que desconectar.
-- A folha manda apertar parafuso e não informa torque nem onde achar.
+## Reject if
+- The script has no expected value and no field for the measured one.
+- The test for loss and return of power with control in automatic is missing.
+- The insulation test doesn't say what to disconnect.
+- The sheet says to tighten screws and doesn't give the torque or where to find it.
 
-## No motor
-- Confere: o que está desenhado, como fio, tag, carga ligada e ponto de CLP. Cria a base para o roteiro.
-- Não confere: nada do que foi montado. `APROVADO` na tela não substitui um único ensaio.
-- A folha "Testes antes de ligar" do exemplo é modelo de partida.
+## In the program
+- Checks: what is drawn, such as wire, tag, connected load and PLC point. It creates the basis for the script.
+- Doesn't check: anything that was built. `APROVADO` on the screen doesn't replace a single test.
+- The example's sheet of tests before switching on is a starting model.
 
-## Precisa de gente
-Todos os ensaios. Profissional habilitado assina o laudo e o recolhimento de responsabilidade técnica. Trabalho em painel exige autorização pela NR-10.
+## Needs a person
+All the tests. A qualified professional signs the report and the technical responsibility record. Work inside a panel requires NR-10 authorisation.

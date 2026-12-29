@@ -1,55 +1,55 @@
 ---
 name: iec-61800-3-drive-emc
-description: Define categoria de EMC, filtro, cabo blindado, aterramento e separação de inversores pela IEC 61800-3. Use ao projetar painel com inversor ou investigar sinal analógico oscilando e comunicação caindo.
+description: Defines EMC category, filter, screened cable, earthing and separation for drives following IEC 61800-3. Use when designing a panel with a drive or investigating an unstable analogue signal or dropped communication.
 ---
-# EMC de inversores
+# Drive EMC
 
-O inversor chaveia centenas de volts em menos de um microssegundo. A corrente de alta frequência volta por algum caminho: escolha você, com blindagem e placa sem pintura.
+The drive switches hundreds of volts in under a microsecond. The high-frequency current returns by some path: you choose it, with screening and an unpainted plate.
 
-## Norma
-IEC 61800-3:2022, edição 4, com corrigenda de 2025. Adoção ABNT não confirmada. O manual do inversor diz com que filtro, cabo e frequência ele atende cada categoria.
+## Standard
+IEC 61800-3:2022, edition 4, with a 2025 corrigendum. ABNT adoption not confirmed. The drive manual says with which filter, cable and frequency it meets each category.
 
-## Entradas
-- Ambiente: primeiro (rede pública que alimenta residências) ou segundo (industrial com transformador próprio).
-- Modelo, tensão, corrente, frequência de chaveamento, filtro interno.
-- Comprimento e tipo do cabo do motor.
-- Esquema de aterramento. Em IT, o filtro comum costuma ser proibido.
-- Sinais próximos: 4-20 mA, PT100, encoder, RS-485.
+## Inputs
+- Environment: first (public network that supplies homes) or second (industrial with its own transformer).
+- Model, voltage, current, switching frequency, internal filter.
+- Length and type of the motor cable.
+- Earthing system. In IT, the ordinary filter is usually not allowed.
+- Nearby signals: 4-20 mA, PT100, encoder, RS-485.
 
-## Passo a passo
-1. Escolha a categoria. C1: primeiro ambiente, sem restrição. C2: primeiro ambiente, instalado por profissional. C3: segundo ambiente. C4: 1000 V, 400 A ou sistema complexo, com plano de EMC.
-2. Copie do manual a combinação aceita: filtro, metros de cabo, chaveamento.
-3. Motor com cabo blindado simétrico. Blindagem presa em 360° nas duas pontas.
-4. Placa zincada sem pintura sob filtro e inversor.
-5. Separe em três grupos: rede, cabo de motor, sinal. Afaste 200 mm ou use septo aterrado. Cruze a 90°.
-6. Blindagem de 4-20 mA: aterrada num lado, em geral no painel.
-7. Reator de linha para harmônica; filtro EMC para alta frequência. Um não faz o serviço do outro.
-8. Cabo longo: confira pico de tensão no motor. Use filtro dV/dt ou senoidal quando o manual pedir.
-9. DR a montante: tipo e corrente conforme o fabricante.
+## Step by step
+1. Choose the category. C1: first environment, no restriction. C2: first environment, installed by a professional. C3: second environment. C4: 1000 V, 400 A or a complex system, with an EMC plan.
+2. Copy the accepted combination from the manual: filter, metres of cable, switching frequency.
+3. Motor on a symmetrical screened cable. Screen clamped over 360° at both ends.
+4. Unpainted galvanised plate under the filter and the drive.
+5. Separate into three groups: supply, motor cable, signal. Keep 200 mm apart or use an earthed divider. Cross at 90°.
+6. 4-20 mA screen: earthed at one end, usually at the panel.
+7. Line reactor for harmonics; EMC filter for high frequency. One doesn't do the other's job.
+8. Long cable: check the voltage peak at the motor. Use a dV/dt or sine filter when the manual asks for it.
+9. Upstream RCD: type and current as the manufacturer states.
 
-## Conta: por que o rabicho estraga a blindagem
-- Um rabicho de 5 cm tem perto de 50 nH.
-- Em 10 MHz: X = 2π × 10·10⁶ × 50·10⁻⁹ = 3,1 Ω.
-- Uma corrente de ruído de 1 A gera 3,1 V bem na entrada do cabo. A abraçadeira em 360° fica muito abaixo disso.
+## Calculation: why a pigtail ruins the screen
+- A 5 cm pigtail has close to 50 nH.
+- At 10 MHz: X = 2π × 10·10⁶ × 50·10⁻⁹ = 3.1 Ω.
+- A 1 A noise current generates 3.1 V right at the cable entry. A 360° clamp stays far below that.
 
-## Exemplo: cervejaria
-Quatro inversores, cabos de motor blindados, eletrocalha com septo de 200 e 100 mm. O exemplo não declara a categoria. Projeto real precisa declarar.
+## Example: brewery
+Four drives, screened motor cables, tray with a divider at 200 and 100 mm. The example doesn't declare the category. A real project has to.
 
-## Armadilhas de obra
-- Contator entre inversor e motor abrindo em carga.
-- Cabo do motor passando por canaleta ao lado do cartão analógico.
-- Prensa-cabo EMC em chapa pintada.
-- Aumentar o chaveamento para calar o motor: sobe fuga, calor e ruído.
+## Site traps
+- A contactor between drive and motor opening under load.
+- The motor cable running in a duct next to the analogue card.
+- An EMC gland on a painted plate.
+- Raising the switching frequency to quieten the motor: leakage, heat and noise go up.
 
-## Reprova se
-- "Cabo blindado" aparece sem o detalhe de como prender a malha.
-- Falta a categoria ou o filtro correspondente.
-- Força do motor e sinal ficam no mesmo compartimento.
-- O filtro foi ligado em rede IT sem consulta ao manual.
+## Reject if
+- "Screened cable" appears without the detail of how to clamp the braid.
+- The category or the matching filter is missing.
+- Motor power and signal share the same compartment.
+- The filter was connected to an IT system without consulting the manual.
 
-## No motor
-- Confere: tensão que chega à entrada de partida do inversor, corrente do modelo e disjuntor do catálogo.
-- Não confere: categoria, filtro, metros de cabo, separação, blindagem e DR.
+## In the program
+- Checks: voltage reaching the drive's start input, current of the model and breaker from the catalogue.
+- Doesn't check: category, filter, metres of cable, separation, screening and RCD.
 
-## Precisa de gente
-Ensaio de EMC quando houver contrato, reclamação ou categoria C4. Na partida, meça o ruído no 4-20 mA com todos os inversores rodando.
+## Needs a person
+An EMC test when there is a contract, a complaint or category C4. At commissioning, measure the noise on the 4-20 mA with all the drives running.

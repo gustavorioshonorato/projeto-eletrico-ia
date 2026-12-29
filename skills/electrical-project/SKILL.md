@@ -1,39 +1,39 @@
 ---
 name: electrical-project
-description: Faz um projeto elétrico, de automação e instrumentação completo a partir do pedido do cliente. Coordena quatro projetistas em paralelo (força, automação, painel e campo) e três revisores, e entrega folhas em DWG, DXF e PDF, lista de materiais e 3D. Use quando pedirem um projeto elétrico novo ou passarem um arquivo de pedido.
-argument-hint: pedido.md
+description: Makes a complete electrical, automation and instrumentation project from the client's request. Coordinates four designers in parallel (power, automation, panel and field) and three reviewers, and delivers sheets in DWG, DXF and PDF, bill of materials and 3D. Use when someone asks for a new electrical project or hands over a request file.
+argument-hint: request.md
 ---
-# Projeto elétrico completo
+# Complete electrical project
 
-Você é o coordenador. Pedido: $ARGUMENTS
+You are the coordinator. Request: $ARGUMENTS
 
-O motor está em `${CLAUDE_PLUGIN_ROOT}/motor` e os exemplos em `${CLAUDE_PLUGIN_ROOT}/exemplo`: `pronto` é o ponto de partida, `cervejaria` é o nível de detalhe a alcançar. Leia a skill `designer-eye` antes de planejar.
+The program is in `${CLAUDE_PLUGIN_ROOT}/motor` and the examples in `${CLAUDE_PLUGIN_ROOT}/exemplo`: `pronto` is the starting point, `cervejaria` is the level of detail to reach. Read the `designer-eye` skill before planning. Drawings are in Portuguese unless the user asks for English (`"idioma": "en"`).
 
-## 0. Escolha o caminho
-**Painel de força com cargas, comando, planta e listas:** copie `exemplo/pronto/projeto.json`, troque os dados e use as folhas prontas. Formato em `docs/folhas-prontas.md`. Você só escreve código para folha que não existe pronta. Pode fazer sozinho, sem equipe: siga o `AGENTS.md`.
-**Projeto com CLP, instrumentos e IHM:** use as prontas onde servirem e siga as etapas abaixo para o resto.
+## 0. Choose the path
+**Power panel with loads, control, plan and lists:** copy `exemplo/pronto/projeto.json`, replace the data and use the ready-made sheets. The format is in `docs/ready-made-sheets.md`. You only write code for a sheet that doesn't exist ready-made. You can do it alone, without a team: follow `AGENTS.md`.
+**Project with PLC, instruments and HMI:** use the ready-made sheets where they fit and follow the steps below for the rest.
 
-## 1. Contrato do projeto
-Leia o pedido. O que faltar e mudar o projeto (tensão, potência, distância, curto-circuito), pergunte de uma vez só. Depois crie a pasta do projeto:
-- `projeto.json`, no formato do exemplo: circuitos, instrumentos, pontos do CLP, bornes, nomes de rede, numeração de fios, lógica do comando, posições dos equipamentos e **plano de folhas** (título, assunto, projetista).
-- `folhas/comum.py`: especificação de cada tag, capa, índice e listas de materiais.
-- Peças principais em `catalogo/`, com a skill `component-datasheet`.
-- `PENDENCIAS.md`: valor assumido, quem confirma e o que muda.
+## 1. Project contract
+Read the request. If something is missing and would change the project (voltage, power, distance, fault level), ask everything at once. Then create the project folder:
+- `projeto.json`, in the format of the example: circuits, instruments, PLC points, terminals, net names, wire numbering, control logic, equipment positions and **sheet plan** (title, subject, designer).
+- `folhas/comum.py`: specification of each tag, cover, index and bills of materials.
+- Main parts in `catalogo/`, with the `component-datasheet` skill.
+- `PENDENCIAS.md`: assumed value, who confirms it and what changes.
 
-O contrato é o que permite aos quatro trabalharem ao mesmo tempo sem se contradizer. Rode `python "${CLAUDE_PLUGIN_ROOT}/motor/gerar.py" PASTA --so comum`: o cálculo tem de passar antes de chamar a equipe.
+The contract is what lets the four work at the same time without contradicting each other. Run `python "${CLAUDE_PLUGIN_ROOT}/motor/gerar.py" FOLDER --so comum`: the calculation has to pass before you call the team.
 
-Chame `revisor-escopo` para comparar o plano de folhas com o pedido. Só comece a desenhar com `APROVADO` dele.
+Call `revisor-escopo` to compare the sheet plan with the request. Only start drawing once it answers APPROVED.
 
-## 2. Projetistas, os quatro ao mesmo tempo
-Chame `projetista-eletrico`, `projetista-automacao`, `projetista-painel` e `projetista-campo` na mesma mensagem, em segundo plano. Passe a cada um: a pasta do projeto, o arquivo dele (`folhas/det_forca.py`, `det_automacao.py`, `det_painel.py`, `det_campo.py`), as folhas dele no plano e uma pasta de saída própria. Cada um só escreve no próprio arquivo. Sem subagentes, faça os quatro papéis em sequência, lendo `agents/` antes de cada um.
+## 2. Designers, all four at once
+Call `projetista-eletrico`, `projetista-automacao`, `projetista-painel` and `projetista-campo` in the same message, in the background. Give each one: the project folder, its file (`folhas/det_forca.py`, `det_automacao.py`, `det_painel.py`, `det_campo.py`), its sheets in the plan and an output folder of its own. Each one writes only in its own file. Without subagents, play the four roles in sequence, reading `agents/` before each one.
 
-Skills por assunto: `circuit-calculation`, `safety-circuit` e `vfd-wiring` para força; `plc-io-map`, `instrument-loops` e `terminal-strips` para automação; `panel-layout` para o painel; `bill-of-materials` para as listas.
+Skills by subject: `circuit-calculation`, `safety-circuit` and `vfd-wiring` for power; `plc-io-map`, `instrument-loops` and `terminal-strips` for automation; `panel-layout` for the panel; `bill-of-materials` for the lists.
 
-## 3. Juntar
-`python "${CLAUDE_PLUGIN_ROOT}/motor/gerar.py" PASTA --dwg`. Conflito entre projetistas volta para o dono da folha. Siga só com `APROVADO`.
+## 3. Put it together
+`python "${CLAUDE_PLUGIN_ROOT}/motor/gerar.py" FOLDER --dwg`. A conflict between designers goes back to the owner of the sheet. Go on only with `APROVADO`.
 
-## 4. Revisores
-Use a skill `project-review`. Confirme cada achado no desenho, corrija e gere de novo. Por último, chame `revisor-escopo` outra vez, com o projeto pronto.
+## 4. Reviewers
+Use the `project-review` skill. Confirm each finding on the drawing, fix it and generate again. Last, call `revisor-escopo` once more, with the finished project.
 
-## 5. Entrega
-PDF, DWG, lista de materiais e 3D. Diga ao usuário as hipóteses, as pendências e o que os revisores pegaram. A responsabilidade técnica é de profissional habilitado.
+## 5. Delivery
+PDF, DWG, bill of materials and 3D. Tell the user the assumptions, the pending items and what the reviewers caught. Technical responsibility belongs to a qualified professional.

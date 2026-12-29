@@ -1,6 +1,6 @@
 """Contas e traços usados pelas folhas prontas. Pode importar no seu projeto: from prontas.base import tab, forma, mini"""
 import math
-import percurso
+import idioma, percurso
 from calculo import RHO, br, catalogo
 from desenho import largura
 from pecas import *
@@ -110,7 +110,7 @@ def folha_de(s, chave, n=None):
 def quebra(t, w, h, neg=False):
     "quebra o texto na largura w"
     l = [""]
-    for q in str(t).split(" "):
+    for q in idioma.T(t).split(" "):
         if l[-1] and largura(l[-1] + " " + q, h, neg) > w: l.append("")
         l[-1] = (l[-1] + " " + q).strip()
     return "\n".join(l)
@@ -119,6 +119,7 @@ def quebra(t, w, h, neg=False):
 def tab(s, x, y, larg, linhas, h=5, th=2.1, al=None, cinza=()):
     "tabela que quebra a linha sozinha quando o texto não cabe. Devolve o y de baixo"
     al = al or "E" + "C" * (len(larg) - 1); W, yy = sum(larg), y
+    s.originais += [str(c) for l in linhas for c in l]                      # para a nota de detalhe, quando a folha sai em inglês
     for i, l in enumerate(linhas):
         l = [quebra(c, w - 2.4, th, i == 0 or k == 0 or i in cinza) for k, (w, c) in enumerate(zip(larg, l))]
         n = max(c.count("\n") for c in l) + 1; hh = h + (n - 1) * th * 1.5

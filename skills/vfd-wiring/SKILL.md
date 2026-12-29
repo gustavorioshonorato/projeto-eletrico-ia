@@ -1,28 +1,28 @@
 ---
 name: vfd-wiring
-description: Liga, monta e parametriza inversor de frequência com o dado do fabricante: força, comando, 4-20 mA, blindagem, espaço livre e parâmetros. Use em todo motor com inversor.
+description: Connects, mounts and sets up a variable-frequency drive with the manufacturer's data, covering power, control, 4-20 mA, screening, clearance and parameters. Use on every motor with a drive.
 ---
-# Inversor de frequência
+# Variable-frequency drive
 
-São duas folhas: uma com os bornes ligados, outra com montagem e parâmetros.
+There are two sheets: one with the terminals connected, another with mounting and parameters.
 
-## Folha de bornes
-1. Desenhe o inversor de frente, com R, S, T, U, V, W e os dois terras no lugar real.
-2. Amplie o conector de controle. Cada borne mostra número, função, fio, terminal e destino. Borne sem uso aparece como reserva.
-3. Confira em que tensão a entrada digital liga. No CFW500-IOS, o P0271 sai de fábrica em NPN (0 V) e pode ir a 8, PNP (+24 V). O CFW500-IOS-PNP vem travado em 8. O módulo é escolhido em `modulo_inversor`, no `projeto.json`, e o motor reprova se o fio trouxer a tensão errada.
-4. O relé de falha abre na falha e na falta de energia. Assim, fio partido também vira alarme.
-5. Se a entrada analógica aceita tensão e corrente, desenhe a chave na posição certa.
+## Terminal sheet
+1. Draw the drive from the front, with R, S, T, U, V, W and both earths in their real place.
+2. Enlarge the control connector. Each terminal shows number, function, wire, ferrule and destination. An unused terminal appears as spare.
+3. Check at which voltage the digital input switches. On the CFW500-IOS, P0271 leaves the factory as NPN (0 V) and can be set to 8, PNP (+24 V). The CFW500-IOS-PNP comes locked at 8. The module is chosen in `modulo_inversor`, in `projeto.json`, and the program rejects the project if the wire brings the wrong voltage.
+4. The fault relay opens on a fault and on loss of power. That way a broken wire also raises an alarm.
+5. If the analogue input accepts voltage and current, draw the switch in the right position.
 
-## Folha de montagem
-6. Medidas, furação, espaço livre em cima, embaixo, na frente e entre dois inversores.
-7. Cabo do motor blindado, com a malha presa em 360 graus nas duas pontas. Malha torcida em rabicho não serve.
-8. Controle separado da força pela distância que o manual pede.
-9. Parâmetros com três colunas: número, valor de fábrica e valor do projeto.
+## Mounting sheet
+6. Dimensions, drilling, clearance above, below, in front and between two drives.
+7. Screened motor cable, with the braid clamped over 360 degrees at both ends. A braid twisted into a pigtail won't do.
+8. Control separated from power by the distance the manual asks for.
+9. Parameters in three columns: number, factory value and project value.
 
-## Reprova se
-- A parada normal corta a entrada de força. Isso é para emergência e manutenção.
-- Falta o terra na carcaça do motor ou no inversor.
-- O parâmetro não combina com o fio: referência em 4-20 mA com a entrada ajustada para 0-10 V.
-- A proteção de entrada não é a que o fabricante indica.
+## Reject if
+- A normal stop cuts the power input. That is for emergency and maintenance.
+- The earth is missing on the motor frame or on the drive.
+- The parameter doesn't match the wire: 4-20 mA reference with the input set to 0-10 V.
+- The input protection isn't the one the manufacturer recommends.
 
-No exemplo: folhas 15, 16 e 17.
+In the example: sheets 15, 16 and 17.

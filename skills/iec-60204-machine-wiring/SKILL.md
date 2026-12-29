@@ -1,50 +1,50 @@
 ---
 name: iec-60204-machine-wiring
-description: Confere a fiação e o comando de máquina pela NBR IEC 60204-1, com seccionamento, cores, categorias de parada, 24 V e ensaios. Use quando o painel comanda máquina e não só alimenta prédio.
+description: Checks machine wiring and control against NBR IEC 60204-1, covering isolation, colours, stop categories, 24 V and tests. Use when the panel controls a machine and doesn't just supply a building.
 ---
-# Equipamento elétrico de máquina
+# Electrical equipment of machines
 
-A NBR 5410 vai até a alimentação da máquina. Do borne de entrada para dentro, a 60204-1 manda, e ela é mais dura no comando.
+NBR 5410 goes up to the machine's supply. From the incoming terminal inwards 60204-1 rules, and it is stricter on control.
 
-## Norma
-ABNT NBR IEC 60204-1:2025. A IEC tem a edição 6.1, de 2016 com emenda de 2021. No Brasil, a NR-12 é lei e prevalece quando for mais exigente.
+## Standard
+ABNT NBR IEC 60204-1:2025. IEC has edition 6.1, from 2016 with a 2021 amendment. In Brazil NR-12 is law and prevails where it is stricter.
 
-## Entradas
-- Limite da máquina: onde começa e termina.
-- Apreciação de risco com as funções de parada definidas.
-- Tensão, Icc, corrente total e maior motor.
-- Lista de cargas em 24 Vcc com corrente e distância.
+## Inputs
+- Machine boundary: where it starts and ends.
+- Risk assessment with the stop functions defined.
+- Voltage, fault level, total current and largest motor.
+- List of 24 Vdc loads with current and distance.
 
-## Passo a passo
-1. Um ponto de alimentação por máquina, quando possível. Se houver dois, sinalize cada seccionador.
-2. Seccionador geral com cadeado na posição aberta e punho acessível, em geral entre 0,6 e 1,9 m do piso. Confirme na norma.
-3. Circuitos que ficam vivos com o geral aberto recebem cor própria, laranja, e aviso.
-4. Cores: preto na potência, vermelho no comando CA, azul no comando CC, azul-claro no neutro, verde-amarelo só no PE.
-5. Categoria de parada: 0 corta a energia na hora; 1 freia e depois corta; 2 para com energia. Emergência usa 0 ou 1.
-6. Comando: uma falha para a terra não pode ligar a máquina nem impedir a parada. Aterre o lado comum da fonte.
-7. Queda de energia: a volta não religa nada sem comando.
-8. Identifique condutores nas duas pontas, com o mesmo número do diagrama.
-9. Ensaios: continuidade do PE, isolação com 500 Vcc e 1 MΩ ou mais, tensão aplicada quando couber, funcional.
+## Step by step
+1. One supply point per machine, when possible. If there are two, label each disconnector.
+2. Main disconnector that can be padlocked open, with an accessible handle, usually between 0.6 and 1.9 m from the floor. Confirm in the standard.
+3. Circuits that stay live with the main switch open have their own colour, orange, and a warning.
+4. Colours: black for power, red for AC control, blue for DC control, light blue for neutral, green-yellow for PE only.
+5. Stop category: 0 cuts the power at once; 1 brakes and then cuts; 2 stops with power on. Emergency uses 0 or 1.
+6. Control: an earth fault can't start the machine or prevent it from stopping. Earth the common side of the power supply.
+7. Power failure: when it returns, nothing restarts without a command.
+8. Label conductors at both ends, with the same number as the diagram.
+9. Tests: PE continuity, insulation with 500 Vdc and 1 MΩ or more, voltage test where applicable, functional test.
 
-## Conta: solenoide de 24 Vcc a 25 m
-- Corrente de 0,46 A, cabo de 1 mm². ΔV = 2·I·L·ρ/S = 2 × 0,46 × 25 × 0,0225/1 = 0,52 V, ou 2,2 %.
-- Válvula que aceita ±10 % ainda opera com a fonte em 24 V. Com a fonte em 22 V, sobra 21,5 V e ela fica abaixo do mínimo de 21,6 V.
+## Calculation: 24 Vdc solenoid 25 m away
+- Current of 0.46 A, 1 mm² cable. ΔV = 2·I·L·ρ/S = 2 × 0.46 × 25 × 0.0225/1 = 0.52 V, or 2.2 %.
+- A valve that accepts ±10 % still works with the supply at 24 V. With the supply at 22 V, 21.5 V is left, below the 21.6 V minimum.
 
-## Armadilhas de obra
-- Emergência que corta só o 24 V das saídas e deixa o inversor com comando pela rede.
-- Emenda dentro da canaleta. Emenda só em borne.
-- Verde-amarelo usado como fase porque "acabou o preto".
-- Contator de motor sem rearme no retorno: a bomba parte com gente perto.
+## Site traps
+- An emergency stop that only cuts the 24 V of the outputs and leaves the drive commanded over the network.
+- A splice inside the wiring duct. Join wires only at terminals.
+- Green-yellow used as a phase because "we ran out of black".
+- A motor contactor with no reset when power returns: the pump starts with people nearby.
 
-## Reprova se
-- Não há categoria de parada escrita para cada função.
-- Um fio do comando não tem número.
-- O +24 V está sem proteção por ramal ou o 0 V não está aterrado.
-- A tampa abre com tensão exposta e sem aviso.
+## Reject if
+- No stop category is written for each function.
+- A control wire has no number.
+- The +24 V has no protection per branch or the 0 V is not earthed.
+- The cover opens with exposed voltage and no warning.
 
-## No motor
-- Confere: número único por ligação, ponta solta, tensão no comando do inversor, fusível por malha e corte das três fases pela proteção.
-- Não confere: cor, categoria de parada, falha à terra do comando, queda no 24 V, altura do punho e ensaios.
+## In the program
+- Checks: one number per connection, loose ends, voltage at the drive command, one fuse per loop and all three phases cut by the protection.
+- Doesn't check: colour, stop category, earth fault in control, 24 V drop, handle height and tests.
 
-## Precisa de gente
-Apreciação de risco e validação das paradas com a máquina pronta. Ensaios com registro, feitos por pessoa autorizada.
+## Needs a person
+Risk assessment and validation of the stops on the finished machine. Recorded tests, carried out by an authorised person.

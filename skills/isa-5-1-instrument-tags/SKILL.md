@@ -1,55 +1,55 @@
 ---
 name: isa-5-1-instrument-tags
-description: Forma e confere tags de instrumentos e malhas no P&ID pela ANSI/ISA-5.1, com letras, sufixos, balões e linhas de sinal. Use ao criar P&ID, índice de instrumentos ou lista de E/S.
+description: Forms and checks instrument and loop tags on the P&ID following ANSI/ISA-5.1, with letters, suffixes, bubbles and signal lines. Use when creating a P&ID, instrument index or I/O list.
 ---
-# Tag de instrumento pela ISA-5.1
+# Instrument tags following ISA-5.1
 
-A primeira letra é a variável medida. O resto diz o que o instrumento faz com ela. Quem inverte isso escreve "TL" e ninguém sabe se é temperatura ou nível.
+The first letter is the measured variable. The rest says what the instrument does with it. Whoever swaps them writes "TL" and nobody knows whether it is temperature or level.
 
-## Norma
-ANSI/ISA-5.1-2024. Projetos antigos usam a edição de 2009. Confira qual o cliente adota, porque símbolos e tabelas mudaram.
+## Standard
+ANSI/ISA-5.1-2024. Older projects use the 2009 edition. Check which one the client uses, because symbols and tables changed.
 
-## Entradas
-- P&ID ou descrição do processo, com linhas e vasos.
-- Lista de malhas: variável, faixa, função, se fecha controle ou só indica.
-- Numeração usada na planta e, em reforma, a lista das tags existentes.
+## Inputs
+- P&ID or process description, with lines and vessels.
+- Loop list: variable, range, function, whether it controls or only indicates.
+- Numbering used in the plant and, in a renovation, the list of existing tags.
 
-## Passo a passo
-1. Primeira letra: F vazão, L nível, P pressão, T temperatura, A análise, S velocidade, W peso, Z posição, H manual.
-2. Modificador logo depois, se existir: D diferencial, Q totalização, S segurança, conforme a tabela.
-3. Letras de função: E elemento, I indicação, T transmissão, C controle, S chave, V válvula, Y relé ou conversão, A alarme.
-4. H, HH, L e LL vêm no fim: LSLL, TSH.
-5. Dê um número por malha. LE, LT, LIC e LV da mesma malha dividem o mesmo número.
-6. Balão: círculo no campo; linha contínua no meio, painel principal; quadrado com círculo, sistema de controle compartilhado.
-7. Linhas: processo contínua grossa, elétrico tracejado, pneumático com traços duplos, dados com círculos.
-8. Letra de escolha do usuário (N e O, por exemplo) e o X, sem classificação, entram na legenda com o significado.
-9. Leve a tag idêntica para índice, borne, CLP, IHM e plaqueta.
+## Step by step
+1. First letter: F flow, L level, P pressure, T temperature, A analysis, S speed, W weight, Z position, H manual.
+2. Modifier right after it, if any: D differential, Q totalising, S safety, following the table.
+3. Function letters: E element, I indication, T transmission, C control, S switch, V valve, Y relay or conversion, A alarm.
+4. H, HH, L and LL come at the end: LSLL, TSH.
+5. Give one number per loop. LE, LT, LIC and LV of the same loop share the same number.
+6. Bubble: circle in the field; solid line across the middle, main panel; square with a circle, shared control system.
+7. Lines: process thick and solid, electrical dashed, pneumatic with double strokes, data with circles.
+8. User's choice letters (N and O, for example) and X, unclassified, go into the legend with their meaning.
+9. Carry the identical tag to the index, terminal, PLC, HMI and nameplate.
 
-## Conferência: cervejaria
-| Tag | Leitura | Observação |
+## Check: brewery
+| Tag | Reading | Note |
 |---|---|---|
-| LIT-101 | transmissor indicador de nível | certo |
-| TSH-101 | chave de temperatura alta | certo |
-| LSL-101 | chave de nível baixo | certo |
-| XV-201 | X não tem variável fixa | exige linha na legenda |
+| LIT-101 | level indicating transmitter | right |
+| TSH-101 | high temperature switch | right |
+| LSL-101 | low level switch | right |
+| XV-201 | X has no fixed variable | requires a line in the legend |
 
-LIT-101, TT-101 e LSL-101 dividem o 101 porque estão no tanque TQ-101. É numeração por equipamento, e não por malha. Serve se a folha de simbologia disser isso.
+LIT-101, TT-101 and LSL-101 share 101 because they are in tank TQ-101. That is numbering by equipment, not by loop. It works if the symbol sheet says so.
 
-## Armadilhas de obra
-- TIT e TT usados para o mesmo aparelho em folhas diferentes. "I" só entra com indicação local.
-- PSH trocado por PAH. Um é a chave, o outro é o alarme na tela.
-- Poço, placa de orifício e manifold sem tag. Eles precisam ser comprados.
-- Faixa no índice, 0 a 100 °C; no CLP, 0 a 150 °C. O instrumento mede certo e a tela mente.
+## Site traps
+- TIT and TT used for the same device on different sheets. The "I" is only there with a local display.
+- PSH swapped with PAH. One is the switch, the other is the alarm on the screen.
+- Thermowell, orifice plate and manifold with no tag. They have to be bought.
+- Range in the index, 0 to 100 °C; in the PLC, 0 to 150 °C. The instrument measures correctly and the screen lies.
 
-## Reprova se
-- A mesma tag aparece em dois instrumentos.
-- Letra de escolha do usuário sem legenda.
-- A malha fecha controle no P&ID e falta o elemento final.
-- P&ID e índice têm quantidades diferentes.
+## Reject if
+- The same tag appears on two instruments.
+- A user's choice letter has no legend.
+- The loop controls on the P&ID and the final element is missing.
+- P&ID and index have different quantities.
 
-## No motor
-- Confere: tag de analógica com +24 V, fusível e canal certo; tag do desenho na lista de materiais; duas especificações para a mesma tag.
-- Não confere: letras, balão, tipo de linha, faixa entre índice e CLP, e número de malha.
+## In the program
+- Checks: analogue tag with +24 V, fuse and the right channel; tag on the drawing present in the bill of materials; two specifications for the same tag.
+- Doesn't check: letters, bubble, line type, range between index and PLC, and loop number.
 
-## Precisa de gente
-Processo e operação revisam o P&ID linha por linha. Na montagem, confira tag, faixa e fluido contra a plaqueta.
+## Needs a person
+Process and operation review the P&ID line by line. During installation, check tag, range and fluid against the nameplate.

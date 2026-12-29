@@ -61,6 +61,10 @@ class Prontas(unittest.TestCase):
         folhas = p[p.index('"folhas"'):]
         self.assertIn("REPROVADO", gerar([("projeto.json", p[i:j], ""), ("projeto.json", folhas, '"folhas": [{"titulo": "Quadro de cargas"}]\n}\n'), ("folhas/det_extra.py", 'FOLHAS = [("Campo - montagem da boia LSL-01", boia, "INDICADA")]', 'FOLHAS = [("Quadro de cargas", lambda s, p, r: s.texto(20, 200, "EST-01, 2 cv"), "")]')], "pronto"))
 
+    def test_passo_a_passo(self):
+        self.assertEqual(gerar(exemplo="step-by-step/1"), "APROVADO")   # só quadro e unifilar, sem folha de força
+        self.assertIn("REPROVADO: 2", gerar(exemplo="step-by-step/12"))   # curto maior que o dos minidisjuntores
+
     def test_nota_de_detalhe_minima(self):
         self.assertEqual(gerar([("projeto.json", '"alimentador_m"', '"detalhe_minimo": 75, "alimentador_m"')], "pronto"), "APROVADO")
         self.assertIn("REPROVADO", gerar([("projeto.json", '"obra"', '"detalhe_minimo": 90, "obra"')], "personalizar"))

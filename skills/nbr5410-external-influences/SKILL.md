@@ -1,56 +1,56 @@
 ---
 name: nbr5410-external-influences
-description: Classifica cada ambiente pelos códigos de influência externa da NBR 5410 e converte em IP, material e cabo. Use antes de especificar painel, motor, instrumento, eletroduto ou caixa de campo.
+description: Classifies each area with the external influence codes of NBR 5410 and converts them into IP, material and cable. Use before specifying a panel, motor, instrument, conduit or field box.
 ---
-# Influências externas
+# External influences
 
-"Uso industrial" não especifica nada. A norma pede um código por condição: água, poeira, corrosão, temperatura, pessoas. O material sai do código.
+"Industrial use" specifies nothing. The standard asks for one code per condition: water, dust, corrosion, temperature, people. The material comes from the code.
 
-## Norma
-ABNT NBR 5410:2004 (confirme a edição vigente), item 4.2.6 e tabelas do capítulo. A escolha dos componentes está no capítulo 6. O IP segue a ABNT NBR IEC 60529:2017.
+## Standard
+ABNT NBR 5410:2004 (confirm the current edition), clause 4.2.6 and the tables of that chapter. The choice of components is in chapter 6. IP follows ABNT NBR IEC 60529:2017.
 
-## Entradas
-- Planta com os ambientes e o que acontece em cada um: lavagem, vapor, sol, produto químico.
-- Temperatura mínima e máxima do ar no ponto, em °C.
-- Procedimento de limpeza: pressão, temperatura da água, produto usado.
-- Quem circula: só pessoal treinado ou qualquer pessoa.
+## Inputs
+- Plan with the areas and what happens in each: washing, steam, sun, chemicals.
+- Minimum and maximum air temperature at the point, in °C.
+- Cleaning procedure: pressure, water temperature, product used.
+- Who goes there: only trained staff or anyone.
 
-## Passo a passo
-1. Divida a planta em ambientes. A sala de brassagem e a sala elétrica recebem linhas diferentes.
-2. Água (AD): gotejamento AD2 pede IPX1 ou IPX2, aspersão AD3 pede IPX3, jato AD5 pede IPX5.
-3. Corpos sólidos (AE): anote poeira. Se a poeira queima, pare e abra `iec-60079-hazardous-areas`.
-4. Temperatura (AA): corrija cabo, disjuntor e eletrônica. O fator do cabo parte de 30 °C no ar.
-5. Corrosão (AF): soda e ácido de limpeza atacam alumínio e zinco. Defina inox, pintura ou plástico.
-6. Impacto (AG) e vibração (AH): moinho e agitador pedem cabo flexível no trecho final.
-7. Pessoas (BA) e contato com a terra (BC): piso molhado leva à situação 2, com 25 V e 0,2 s.
-8. Faça a tabela por ambiente: código, consequência, material escolhido, folha onde aparece.
+## Step by step
+1. Divide the plant into areas. The brewhouse and the electrical room get different rows.
+2. Water (AD): dripping AD2 asks for IPX1 or IPX2, spraying AD3 for IPX3, jets AD5 for IPX5.
+3. Solids (AE): note dust. If the dust burns, stop and open `iec-60079-hazardous-areas`.
+4. Temperature (AA): correct cable, breaker and electronics. The cable factor starts from 30 °C in air.
+5. Corrosion (AF): caustic soda and cleaning acid attack aluminium and zinc. Define stainless steel, paint or plastic.
+6. Impact (AG) and vibration (AH): mills and agitators ask for flexible cable on the last section.
+7. People (BA) and contact with earth (BC): a wet floor leads to situation 2, with 25 V and 0.2 s.
+8. Make a table per area: code, consequence, chosen material, sheet where it appears.
 
-## Exemplo: sala de brassagem
-| Condição | Código | O que muda no projeto |
+## Example: brewhouse
+| Condition | Code | What changes in the project |
 |---|---|---|
-| Lavagem com mangueira | AD5 | caixa, motor e prensa-cabo com IPX5 ou mais |
-| Ar a 40 °C | fator 0,87 | R2 passa de 25 para 35 mm² |
-| Limpeza com soda | AF, conferir grau | inox perto dos tanques |
-| Operador molhado | situação 2 | seccionamento em 0,2 s, DR nas tomadas |
+| Washing with a hose | AD5 | box, motor and gland with IPX5 or more |
+| Air at 40 °C | factor 0.87 | R2 goes from 25 to 35 mm² |
+| Cleaning with caustic soda | AF, check the degree | stainless steel near the tanks |
+| Wet operator | situation 2 | disconnection in 0.2 s, RCD on socket outlets |
 
-Sem a temperatura, R2 em 25 mm² teria 89 × 0,72 = 64,1 A e passaria com C63. Com 40 °C cai para 55,7 A e reprova.
+Without the temperature, R2 in 25 mm² would have 89 × 0.72 = 64.1 A and pass with a C63. At 40 °C it drops to 55.7 A and fails.
 
-## Armadilhas de obra
-- IP66 na caixa e furo passante no fundo para "entrar mais um cabo".
-- Prensa-cabo maior que o cabo. A vedação não encosta.
-- Instrumento com display virado para o jato. O IP vale, o vidro sofre.
-- Sol direto na eletrocalha de cobertura: a temperatura do cabo passa da temperatura do ar.
-- Jato quente de alta pressão é outro ensaio (IPX9). IP67 não cobre.
+## Site traps
+- IP66 on the box and a hole drilled in the bottom to "fit one more cable".
+- A gland larger than the cable. The seal doesn't touch it.
+- An instrument with its display facing the jet. The IP holds, the glass suffers.
+- Direct sun on a roof cable tray: the cable gets hotter than the air.
+- A hot high-pressure jet is another test (IPX9). IP67 doesn't cover it.
 
-## Reprova se
-- A especificação diz "IP adequado" ou "uso industrial".
-- Todos os ambientes têm a mesma classificação, sala elétrica inclusive.
-- O painel fica em área de lavagem com IP54.
-- O fator de temperatura do cálculo não bate com a temperatura escrita na tabela.
+## Reject if
+- The specification says "suitable IP" or "industrial use".
+- Every area has the same classification, electrical room included.
+- The panel is in a washdown area with IP54.
+- The temperature factor in the calculation doesn't match the temperature in the table.
 
-## No motor
-- Confere: a temperatura do projeto entra na capacidade do cabo, e o disjuntor recebe um fator digitado no `projeto.json`.
-- Não confere: códigos da norma, IP de componente, corrosão, sol, vibração e situação de choque.
+## In the program
+- Checks: the project temperature is used in the cable ampacity, and the breaker gets a factor typed into `projeto.json`.
+- Doesn't check: the standard's codes, component IP, corrosion, sun, vibration and shock situation.
 
-## Precisa de gente
-O usuário da planta confirma lavagem, produtos e circulação. A classificação final é do projetista responsável, de preferência depois de visita.
+## Needs a person
+The plant user confirms washing, products and access. The final classification belongs to the responsible designer, preferably after a visit.

@@ -1,25 +1,25 @@
 ---
 name: terminal-strips
-description: Desenha régua de bornes como a peça real, com origem, destino, fio, cabo, ponte, aperto e decapagem. Use ao criar ou revisar régua, borne ou ligação entre painel e campo.
+description: Draws a terminal strip as the real part, with origin, destination, wire, cable, jumper, torque and stripping. Use when creating or reviewing a strip, terminal or connection between panel and field.
 ---
-# Régua de bornes
+# Terminal strip
 
-Quem liga o painel abre esta folha com a chave na mão. Tudo que ele precisa está nela.
+Whoever wires the panel opens this sheet with a screwdriver in hand. Everything they need is on it.
 
-## Passos
-1. Uma régua por folha. Separe força, comando e sinal.
-2. Desenhe o corpo, os parafusos, o número, a tampa, a trava e o trilho. Nada de bolinha no lugar do borne.
-3. Em cima, de onde vem no painel. Embaixo, cabo e aparelho no campo. O número do fio vai junto do fio.
-4. Borne de terra em verde e amarelo. Os outros em cinza.
-5. Desenhe a ponte sobre os bornes que ela une.
-6. Deixe borne de reserva numerado.
-7. Uma folha de peças mostra o borne em corte, a ponta do fio preparada e um quadro com código, corrente, largura, decapagem e aperto.
-8. Some a largura dos bornes, tampas e travas e compare com o trilho.
+## Steps
+1. One strip per sheet. Separate power, control and signal.
+2. Draw the body, the screws, the number, the end cover, the end stop and the rail. No little circles in place of terminals.
+3. Above, where it comes from in the panel. Below, cable and device in the field. The wire number stays next to the wire.
+4. Earth terminal in green and yellow. The others in grey.
+5. Draw the jumper over the terminals it joins.
+6. Leave numbered spare terminals.
+7. A parts sheet shows the terminal in section, the prepared wire end and a table with code, current, width, stripping and torque.
+8. Add up the width of terminals, covers and stops and compare it with the rail.
 
-## Reprova se
-- Um borne tem fio de um lado só e não está marcado como reserva.
-- Há dois fios no mesmo parafuso sem o fabricante permitir.
-- A seção do fio não cabe no borne.
-- A ordem dos bornes na folha é diferente da ordem na placa.
+## Reject if
+- A terminal has a wire on one side only and isn't marked as spare.
+- There are two wires in the same screw and the manufacturer doesn't allow it.
+- The wire size doesn't fit the terminal.
+- The order of the terminals on the sheet differs from the order on the plate.
 
-No exemplo: folhas 29, 30, 31 e 32.
+In the example: sheets 29, 30, 31 and 32.

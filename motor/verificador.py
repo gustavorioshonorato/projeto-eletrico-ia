@@ -94,9 +94,9 @@ def contrato(folhas, R, p, r):
             if c["passa"]:
                 for a, b in zip("RST", "UVW"): C.unir(R.achar(f"{c['passa']}{c['n']}:{a}"), R.achar(f"{c['passa']}{c['n']}:{b}"))
         return lambda a, b: C.achar(R.achar(a)) == C.achar(R.achar(b))
-    fechado = rede()
+    fechado = rede(); forca = any(e["tipo"] == "POLO" for e in el)          # só quadro e unifilar: ainda não há ligação para conferir
     for c in r["C"].values():
-        if not c["m"]: continue
+        if not c["m"] or not forca: continue
         u = "UVW" if "cv" in c else "123"
         fases = [next((b for b in ("BL1", "BL2", "BL3") if fechado(f"{c['tag']}:{x}", "REDE " + b)), None) for x in u]
         if None in fases or len(set(fases)) < 3: E.append(f"{c['tag']} recebe {fases}, precisa de três fases")

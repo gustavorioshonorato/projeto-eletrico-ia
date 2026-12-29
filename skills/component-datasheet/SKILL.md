@@ -1,23 +1,23 @@
 ---
 name: component-datasheet
-description: Troca peça genérica por peça real, com dado do manual do fabricante, documento e página. Use ao escolher ou trocar inversor, disjuntor, borne, relé ou instrumento, antes de calcular, desenhar ou comprar.
+description: Replaces a generic part with a real one, with data from the manufacturer's manual, document and page. Use when choosing or changing a drive, breaker, terminal, relay or instrument, before calculating, drawing or buying.
 ---
-# Peça real, com fonte
+# A real part, with its source
 
-Peça genérica esconde erro. No exemplo, trocar o inversor genérico pelo WEG CFW500 mudou três coisas: o módulo padrão sai de fábrica acionando a entrada em 0 V (P0271 em 0, ajustável) e o projeto mandava +24 V; o fabricante não recomenda minidisjuntor na entrada; e o aperto do borne era outro.
+A generic part hides mistakes. In the example, replacing the generic drive with the WEG CFW500 changed three things: the standard module leaves the factory switching its input at 0 V (P0271 at 0, adjustable) and the project was sending +24 V; the manufacturer doesn't recommend a miniature breaker at the input; and the terminal torque was different.
 
-## Passos
-1. Pegue o manual oficial do código completo, não o da família. Anote o número do documento e a revisão.
-2. Grave em `catalogo/<tipo>.json`. Use `catalogo/inversores.json` como modelo.
-3. Extraia o que muda o projeto: corrente, proteção indicada, em que tensão a entrada liga, fio mínimo e máximo, decapagem, aperto, medidas, furação e espaço livre.
-4. Em `fontes`, escreva documento e tabela, figura ou página de cada grupo de dados.
-5. O que o manual não diz vai para `a_confirmar`. Não complete com valor parecido.
-6. Leia o catálogo pelo código: `catalogo("inversores")`. O número não se repete à mão na folha.
-7. Compare o desenho antigo com o dado novo e corrija ligação, proteção, cabo e lista.
+## Steps
+1. Get the official manual of the full code, not of the family. Note the document number and revision.
+2. Save it in `catalogo/<type>.json`. Use `catalogo/inversores.json` as a model.
+3. Extract what changes the project: current, recommended protection, voltage at which the input switches, minimum and maximum wire, stripping, torque, dimensions, drilling and clearance.
+4. In `fontes`, write the document and table, figure or page for each group of data.
+5. What the manual doesn't say goes to `a_confirmar` (to be confirmed). Don't fill it in with a similar value.
+6. Read the catalogue by code: `catalogo("inversores")`. The number isn't repeated by hand on the sheet.
+7. Compare the old drawing with the new data and correct connection, protection, cable and list.
 
-## Reprova se
-- Um dado de proteção, ligação, aperto ou medida não tem documento.
-- O dado veio de loja, fórum ou de outro modelo da mesma família.
-- A folha, a placa e a lista de materiais mostram códigos diferentes.
+## Reject if
+- A value for protection, connection, torque or dimension has no document.
+- The data came from a shop, a forum or another model of the same family.
+- The sheet, the plate and the bill of materials show different codes.
 
-No exemplo: folhas 16, 17 e 32.
+In the example: sheets 16, 17 and 32.

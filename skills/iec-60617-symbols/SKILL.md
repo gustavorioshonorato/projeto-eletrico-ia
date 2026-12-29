@@ -1,50 +1,50 @@
 ---
 name: iec-60617-symbols
-description: Confere símbolos gráficos de diagramas elétricos pela IEC 60617 e a legenda da folha de simbologia. Use ao criar símbolo no motor, revisar folha ou receber desenho em padrão ANSI.
+description: Checks graphical symbols in electrical diagrams against IEC 60617 and the legend on the symbol sheet. Use when creating a symbol in the program, reviewing a sheet or receiving a drawing in ANSI style.
 ---
-# Símbolos pela IEC 60617
+# Symbols following IEC 60617
 
-O eletricista lê o símbolo antes do texto. Contato NA desenhado como capacitor ANSI custa uma tarde de obra.
+The electrician reads the symbol before the text. An NO contact drawn as an ANSI capacitor costs an afternoon on site.
 
-## Norma
-IEC 60617, base de dados online mantida pela IEC, consultada na versão de 2026. É acesso pago: confira o símbolo lá e não copie a biblioteca para o repositório. Norma ABNT equivalente não confirmada; as antigas da família NBR 12519 a 12528 precisam de verificação antes de citar.
+## Standard
+IEC 60617, an online database kept by IEC, consulted in its 2026 version. Access is paid: check the symbol there and don't copy the library into the repository. Equivalent ABNT standard not confirmed; the old ones in the NBR 12519 to 12528 family need checking before you cite them.
 
-## Entradas
-- Lista dos aparelhos do projeto, com número de polos, bornes e contatos auxiliares.
-- Padrão pedido pelo cliente: IEC ou ANSI. Escolha um.
-- Numeração de bornes do catálogo.
+## Inputs
+- List of the project's devices, with number of poles, terminals and auxiliary contacts.
+- Style requested by the client: IEC or ANSI. Choose one.
+- Terminal numbering from the catalogue.
 
-## Passo a passo
-1. Desenhe sempre no estado de repouso: sem tensão, sem pressão, porta aberta ou fechada escrita na folha.
-2. Contato NA e NF: o móvel desloca no mesmo sentido em toda a folha. Na vertical, NF cruza o ponto fixo.
-3. Marque a função no contato: disjuntor com ×, seccionador com traço, contator com semicírculo, fusível-seccionador com os dois.
-4. Atuador aparece ligado ao contato por tracejado: térmico, magnético, botão, cogumelo com retenção.
-5. Temporizado: o arco indica o sentido do atraso, na energização ou na desenergização.
-6. Contatos auxiliares com função no segundo dígito: 1-2 é NF e 3-4 é NA. Relé térmico: 95-96 NF e 97-98 NA.
-7. Bobina A1 e A2, com polaridade quando tiver diodo ou LED.
-8. Símbolo inventado só com nome na legenda. Bloco retangular com bornes é aceito para inversor e CLP.
+## Step by step
+1. Always draw in the rest state: no voltage, no pressure, door open or closed as written on the sheet.
+2. NO and NC contacts: the moving part travels in the same direction across the whole sheet. Vertically, NC crosses the fixed point.
+3. Mark the function on the contact: circuit breaker with ×, disconnector with a bar, contactor with a semicircle, fuse switch with both.
+4. The actuator is linked to the contact by a dashed line: thermal, magnetic, push-button, latching mushroom.
+5. Timed contacts: the arc shows the direction of the delay, on energising or de-energising.
+6. Auxiliary contacts have the function in the second digit: 1-2 is NC and 3-4 is NO. Overload relay: 95-96 NC and 97-98 NO.
+7. Coil A1 and A2, with polarity when it has a diode or LED.
+8. An invented symbol needs a name in the legend. A rectangular block with terminals is accepted for drives and PLCs.
 
-## Exemplo: ler um disjuntor-motor
-- Três polos com × e seccionamento: abre curto e isola.
-- Retângulo do térmico e do magnético em cada polo.
-- Auxiliares 13-14 (NA) e 21-22 (NF) ligados ao mesmo eixo tracejado.
-- No comando, 13-14 aparece em outra folha com referência cruzada. A tag repete, o borne não.
+## Example: reading a motor breaker
+- Three poles with × and isolation: it breaks a short circuit and isolates.
+- Thermal and magnetic rectangle on each pole.
+- Auxiliaries 13-14 (NO) and 21-22 (NC) linked to the same dashed shaft.
+- In the control circuit, 13-14 appears on another sheet with a cross-reference. The tag repeats, the terminal doesn't.
 
-## Armadilhas de obra
-- Botão de emergência desenhado como botão comum. A retenção e a abertura positiva têm marca própria.
-- Contato de nível desenhado com o tanque cheio. Escreva "tanque vazio, contato aberto".
-- Símbolo de terra funcional e de PE trocados.
-- Escala diferente de um bloco faz o borne não tocar o fio.
+## Site traps
+- An emergency stop drawn as an ordinary button. Latching and positive opening have their own marks.
+- A level contact drawn with the tank full. Write "tank empty, contact open".
+- Functional earth and PE symbols swapped.
+- A block at a different scale makes the terminal miss the wire.
 
-## Reprova se
-- A folha mistura IEC e ANSI.
-- Um símbolo usado não está na legenda.
-- O contato foi desenhado acionado sem nota.
-- Os números de borne não são os do catálogo.
+## Reject if
+- The sheet mixes IEC and ANSI.
+- A symbol in use is not in the legend.
+- The contact was drawn actuated with no note.
+- The terminal numbers are not those of the catalogue.
 
-## No motor
-- Confere: pino do símbolo toca um fio, cada contato aparece uma vez e a quantidade de NA e NF cabe na peça.
-- Não confere: se a forma do símbolo segue a norma e se o estado de repouso está certo. Isso se vê na imagem da folha.
+## In the program
+- Checks: the symbol's pin touches a wire, each contact appears once and the number of NO and NC contacts fits the part.
+- Doesn't check: whether the symbol's shape follows the standard and whether the rest state is right. You see that in the image of the sheet.
 
-## Precisa de gente
-Um eletricista que não fez o projeto lê a folha e explica o circuito. Se ele errar, o símbolo ou o arranjo está ruim.
+## Needs a person
+An electrician who didn't make the project reads the sheet and explains the circuit. If they get it wrong, the symbol or the layout is poor.

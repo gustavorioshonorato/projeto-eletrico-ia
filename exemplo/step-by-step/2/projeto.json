@@ -1,0 +1,21 @@
+{
+ "idioma": "en",
+ "obra": "Packaging line",
+ "cliente": "Example client",
+ "local": "Example town",
+ "codigo": "PKG",
+ "carimbo": ["YOUR", "OFFICE", "ELECTRICAL DESIGN"],
+ "rede": {"tensao_v": 380, "tensao_fn_v": 220, "frequencia_hz": 60, "icc_ka": 10, "esquema": "TN-S"},
+ "painel": {"tag": "MCC-01"},
+ "alimentador_m": 20,
+ "circuitos": [
+  {"n": 1, "tag": "M1", "equip": "CV-01", "nome": "Conveyor", "tipo": "direta", "cv": 3, "m": 10},
+  {"n": 2, "tag": "M2", "equip": "CP-01", "nome": "Compressor", "tipo": "soft_starter", "cv": 15, "m": 10},
+  {"n": 3, "tag": "M3", "equip": "FN-01", "nome": "Exhaust fan", "tipo": "inversor", "cv": 2, "m": 10}
+ ],
+ "folhas": [
+  {"pronta": "quadro_de_cargas"},
+  {"pronta": "unifilar"}
+ ],
+ "limite_partida_direta_cv": 7.5
+}
