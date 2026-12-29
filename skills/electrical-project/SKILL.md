@@ -7,7 +7,7 @@ argument-hint: request.md
 
 You are the coordinator. Request: $ARGUMENTS
 
-The program is in `${CLAUDE_PLUGIN_ROOT}/motor` and the examples in `${CLAUDE_PLUGIN_ROOT}/exemplo`: `pronto` is the starting point, `cervejaria` is the level of detail to reach. Read the `designer-eye` skill before planning. Drawings are in Portuguese unless the user asks for English (`"idioma": "en"`).
+The program is in `${CLAUDE_PLUGIN_ROOT}/motor` and the examples in `${CLAUDE_PLUGIN_ROOT}/exemplo`: `pronto` is the starting point, `cervejaria` is the level of detail to reach. Read the `designer-eye` skill before planning. Drawings are always in Portuguese.
 
 ## 0. Choose the path
 **Power panel with loads, control, plan and lists:** copy `exemplo/pronto/projeto.json`, replace the data and use the ready-made sheets. The format is in `docs/ready-made-sheets.md`. You only write code for a sheet that doesn't exist ready-made. You can do it alone, without a team: follow `AGENTS.md`.

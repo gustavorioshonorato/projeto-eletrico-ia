@@ -1,31 +1,30 @@
 {
- "idioma": "en",
- "obra": "Packaging line",
- "cliente": "Example client",
- "local": "Example town",
- "codigo": "PKG",
- "carimbo": ["YOUR", "OFFICE", "ELECTRICAL DESIGN"],
+ "obra": "Linha de embalagem",
+ "cliente": "Cliente exemplo",
+ "local": "Cidade exemplo",
+ "codigo": "EMB",
+ "carimbo": ["SEU", "ESCRITÓRIO", "PROJETO ELÉTRICO"],
  "rede": {"tensao_v": 380, "tensao_fn_v": 220, "frequencia_hz": 60, "icc_ka": 25, "esquema": "TN-S"},
- "painel": {"tag": "MCC-01"},
+ "painel": {"tag": "QCM-01"},
  "alimentador_m": 20,
  "circuitos": [
   {
    "n": 1,
    "tag": "M1",
-   "equip": "CV-01",
-   "nome": "Conveyor",
+   "equip": "EST-01",
+   "nome": "Esteira",
    "tipo": "direta",
    "cv": 3,
    "permissivos": [
-    {"tag": "ZS-01", "funcao": "Guard door closed", "acionador": "fim_de_curso"}
+    {"tag": "ZS-01", "funcao": "Porta de proteção fechada", "acionador": "fim_de_curso"}
    ],
    "depois_de": [2, 6]
   },
   {"n": 2, "tag": "M2", "equip": "CP-01", "nome": "Compressor", "tipo": "soft_starter", "cv": 30},
-  {"n": 3, "tag": "M3", "equip": "FN-01", "nome": "Exhaust fan", "tipo": "inversor", "cv": 2},
-  {"n": 5, "tag": "R5", "equip": "AQ-01", "nome": "Shrink heater", "tipo": "resistencia", "kw": 9, "depois_de": 3},
-  {"n": 6, "tag": "M6", "equip": "CV-02", "nome": "Outfeed conveyor", "tipo": "direta", "cv": 5},
-  {"n": 4, "tag": "PS-01", "nome": "24 V supply", "tipo": "fonte"}
+  {"n": 3, "tag": "M3", "equip": "EX-01", "nome": "Exaustor", "tipo": "inversor", "cv": 2},
+  {"n": 5, "tag": "R5", "equip": "AQ-01", "nome": "Aquecedor do filme", "tipo": "resistencia", "kw": 9, "depois_de": 3},
+  {"n": 6, "tag": "M6", "equip": "EST-02", "nome": "Esteira de saída", "tipo": "direta", "cv": 5},
+  {"n": 4, "tag": "PS-01", "nome": "Fonte 24 V", "tipo": "fonte"}
  ],
  "folhas": [
   {"pronta": "capa"},
@@ -39,8 +38,8 @@
   {"pronta": "bornes"},
   {"pronta": "placa"},
   {"pronta": "porta"},
-  {"pronta": "fio_a_fio", "titulo": "Wire by wire - motors", "circuitos": [1, 2, 3]},
-  {"pronta": "fio_a_fio", "titulo": "Wire by wire - heater and outfeed", "circuitos": [5, 6]},
+  {"pronta": "fio_a_fio", "titulo": "Fio a fio - motores", "circuitos": [1, 2, 3]},
+  {"pronta": "fio_a_fio", "titulo": "Fio a fio - aquecedor e saída", "circuitos": [5, 6]},
   {"pronta": "planta"},
   {"pronta": "detalhes_calha"},
   {"pronta": "ligacao_motores"},
@@ -51,8 +50,8 @@
  "limite_partida_direta_cv": 7.5,
  "emergencias": [
   {"tag": "EM-01", "local": "Porta do painel"},
-  {"tag": "EM-02", "local": "Next to the conveyor"},
-  {"tag": "EM-03", "local": "Outfeed conveyor"}
+  {"tag": "EM-02", "local": "Ao lado da esteira"},
+  {"tag": "EM-03", "local": "Esteira de saída"}
  ],
  "planta": {
   "area_m": [12, 8],
@@ -60,11 +59,11 @@
   "painel": {"em": [6, 7.4], "altura_m": 1.6, "tam": [1, 0.5]},
   "calhas": {"EC-1": [ [1.5, 4], [11, 4] ], "EC-2": [ [6, 7.4], [6, 4] ]},
   "equipamentos": {
-   "CV-01": {"em": [4, 2.2], "altura_m": 0.8, "tam": [2.2, 0.7], "forma": "esteira"},
+   "EST-01": {"em": [4, 2.2], "altura_m": 0.8, "tam": [2.2, 0.7], "forma": "esteira"},
    "CP-01": {"em": [10.8, 5.8], "altura_m": 0.8, "tam": [1.4, 0.9], "forma": "motor"},
-   "FN-01": {"em": [2.2, 6.4], "altura_m": 2.2, "tam": [0.9, 0.9], "forma": "ventilador"},
+   "EX-01": {"em": [2.2, 6.4], "altura_m": 2.2, "tam": [0.9, 0.9], "forma": "ventilador"},
    "AQ-01": {"em": [8.6, 2.2], "altura_m": 1.2, "tam": [1.2, 0.8], "forma": "forno"},
-   "CV-02": {"em": [10.7, 2.2], "altura_m": 0.8, "tam": [1.8, 0.7], "forma": "esteira"}
+   "EST-02": {"em": [10.7, 2.2], "altura_m": 0.8, "tam": [1.8, 0.7], "forma": "esteira"}
   },
   "portoes": [
    [

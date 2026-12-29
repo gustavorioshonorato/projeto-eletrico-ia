@@ -25,7 +25,7 @@ EXIGE = [
 
 def medir(f):
     "devolve (nota, [o que falta]) de uma folha pronta"
-    ent = [e for e in f.m if e.dxftype() != "INSERT"]; T = [t for _, t in f.textos]; TT = T + f.originais if f.p.get("idioma") == "en" else T; falta = []
+    ent = [e for e in f.m if e.dxftype() != "INSERT"]; T = [t for _, t in f.textos]; falta = []
     # área usada: malha de 7 x 5 no espaço útil
     cel = set(); W, H = (406 - 14) / 7, (284 - 44) / 5; util = 0
     def marca(x0, y0, x1, y1):
@@ -52,7 +52,7 @@ def medir(f):
     if sem: falta.append("texto sem acento: " + ", ".join(sem[:6]))
     regra = next((x for p, x in EXIGE if re.search(p, ti)), []); ok = 0
     for nome, busca, n in regra:
-        achou = sum(bool(re.search(busca, t)) for t in TT)
+        achou = sum(bool(re.search(busca, t)) for t in T)
         if achou >= n: ok += 1
         else: falta.append(f"falta {nome}")
     if not regra: ok, regra = 1, [0]

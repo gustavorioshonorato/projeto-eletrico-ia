@@ -6,7 +6,7 @@ Escrevo o que o cliente pediu em um arquivo de texto e sai o projeto elétrico d
 
 Montei com agentes de IA que projetam e revisam, cada um na sua área. Quem define os critérios e aprova é a pessoa.
 
-[Read in English](README.md). As páginas de detalhe e as skills estão em inglês; os desenhos saem em português.
+[Read in English](README.md). A documentação está nas duas línguas; os desenhos saem em português.
 
 <!-- VÍDEO: colar aqui o link do vídeo quando for publicado -->
 
@@ -14,15 +14,15 @@ Montei com agentes de IA que projetam e revisam, cada um na sua área. Quem defi
 
 Não precisa acertar tudo na primeira mensagem. Este começou com uma esteira e duas folhas. Quatorze pedidos depois tinha 20 folhas, e cada pedido atualizou o conjunto inteiro, não um desenho só.
 
-![Quatorze pedidos em sequência: o projeto vai de 2 a 20 folhas, um pedido é reprovado e o seguinte resolve](docs/step-by-step.gif)
+![Quatorze pedidos em sequência: o projeto vai de 2 a 20 folhas, um pedido é reprovado e o seguinte resolve](docs/passo-a-passo.gif)
 
 *O pedido 12 aumentou o curto-circuito e o programa reprovou: dois disjuntores não aguentavam. O pedido 13 trouxe a distância real do cabo e passou.*
 
 Com o detalhe é igual. Esta é uma folha só, depois de doze pedidos curtos:
 
-![A mesma folha, de uma caixa com nome até o detalhe completo de montagem, em doze pedidos](docs/more-detail.gif)
+![A mesma folha, de uma caixa com nome até o detalhe completo de montagem, em doze pedidos](docs/mais-detalhe.gif)
 
-Os pedidos, os arquivos de cada passo e o que faz um pedido funcionar estão em [como conseguir resultados melhores](docs/better-results.md).
+Os pedidos, os arquivos de cada passo e o que faz um pedido funcionar estão em [como conseguir resultados melhores](pt-BR/docs/resultados-melhores.md).
 
 ## Um exemplo, do pedido ao desenho
 
@@ -76,9 +76,9 @@ pip install -r requirements.txt
 
 Escreva o seu `pedido.md`, abra a pasta no agente de IA que você usa e peça:
 
-> Leia o AGENTS.md e faça o projeto do meu pedido.md
+> Leia o pt-BR/AGENTS.md e faça o projeto do meu pedido.md
 
-São [18 folhas que já saem prontas](docs/ready-made-sheets.md) só com os dados do projeto: unifilar, força, comando, painel, planta, listas. O agente gasta o tempo no que é específico do seu.
+São [18 folhas que já saem prontas](pt-BR/docs/folhas-prontas.md) só com os dados do projeto: unifilar, força, comando, painel, planta, listas. O agente gasta o tempo no que é específico do seu.
 
 Depois abra os desenhos, revise e corrija o que não gostar. Para gravar em DWG é preciso instalar o [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter), gratuito.
 
@@ -100,20 +100,20 @@ No Claude Code também dá para instalar como plugin e rodar `/electrical-projec
 /plugin install projeto-eletrico-ia@projeto-eletrico-ia
 ```
 
-Para usar as skills em outra pasta: `python instalar.py PASTA_DO_SEU_PROJETO`.
+Para usar as skills em outra pasta: `python instalar.py PASTA_DO_SEU_PROJETO --pt`.
 
-A cervejaria foi feita com o Claude Code. Outros nove modelos fizeram projetos menores: veja os [testes](docs/benchmark.md).
+A cervejaria foi feita com o Claude Code. Outros nove modelos fizeram projetos menores: veja os [testes](pt-BR/docs/benchmark.md).
 </details>
 
 ## Funciona com outros modelos?
 
 Testei nove: três do Claude, três do Gemini e três da OpenAI. No primeiro teste, os menores acertavam a conta mas entregavam folha pobre. O problema estava mais no repositório do que neles, então mudei o repositório e testei de novo, com um pedido de 16 folhas.
 
-[![A mesma folha, do mesmo modelo, com o repositório antigo e com o novo](docs/benchmark-antes-depois.png)](docs/benchmark.md)
+[![A mesma folha, do mesmo modelo, com o repositório antigo e com o novo](docs/benchmark-antes-depois.png)](pt-BR/docs/benchmark.md)
 
 *A mesma folha, do mesmo modelo, antes e depois.*
 
-Na nota de detalhe, em que a cervejaria tira 97, o GPT-6-Luna foi de 52 para 96 e o Claude Haiku, de 77 para 98. [Veja os dois testes, os erros que ainda aparecem e os PDFs](docs/benchmark.md).
+Na nota de detalhe, em que a cervejaria tira 97, o GPT-6-Luna foi de 52 para 96 e o Claude Haiku, de 77 para 98. [Veja os dois testes, os erros que ainda aparecem e os PDFs](pt-BR/docs/benchmark.md).
 
 ## Seu equipamento, seus critérios
 
@@ -130,11 +130,12 @@ class DiretaAte10cv(Regra):
                 for c in obra.circuitos if c["tipo"] == "direta" and c["cv"] > 10]
 ```
 
-O passo a passo está em [usar o seu equipamento e os seus critérios](docs/your-own-parts.md).
+O passo a passo está em [usar o seu equipamento e os seus critérios](pt-BR/docs/personalizar.md).
 
 ## Onde fica cada coisa
 
 ```
+pt-BR/       skills, agentes e documentação em português
 skills/      como fazer cada parte do projeto, a maioria por norma
 agents/      quem projeta, quem revisa e quem confere o pedido
 catalogo/    equipamentos, com o documento de onde saiu cada dado
@@ -142,7 +143,7 @@ motor/       o programa que calcula, desenha e confere
 exemplo/     a cervejaria, um projeto feito com as folhas prontas, outro com peças e regras próprias e o passo a passo
 ```
 
-Mais detalhes: [lista das skills](docs/skills.md) e [o que é conferido antes de entregar](docs/checks.md).
+Mais detalhes: [lista das skills](pt-BR/docs/skills.md) e [o que é conferido antes de entregar](pt-BR/docs/conferencia.md).
 
 ## Antes de usar em um projeto real
 

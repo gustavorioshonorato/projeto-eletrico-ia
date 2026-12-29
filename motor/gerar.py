@@ -8,7 +8,7 @@ import argparse, math, csv, glob, importlib, os, pathlib, re, shutil, subprocess
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
-import idioma, prontas
+import prontas
 from detalhe import relatorio
 from calculo import calcular, ler
 from desenho import Folha
@@ -117,7 +117,7 @@ def main():
     for f in folhas: f.doc.saveas(saida / "dxf" / f"{p['codigo']}-{f.num:02d}.dxf")
     with open(saida / "lista-de-materiais.csv", "w", newline="", encoding="utf-8-sig") as c:
         w = csv.writer(c, delimiter=";"); w.writerow(["tag", "descrição", "quantidade", "unidade", "lista"])
-        w.writerows([l[0], idioma.T(l[1]), *l[2:], g] for g, L in r["materiais"].items() for l in L)
+        w.writerows([*l, g] for g, L in r["materiais"].items() for l in L)
     if not o.sem_imagem: pdf(folhas, saida, f"{p['codigo']} - {o.so or 'projeto completo'}")
     if o.dwg:
         if oda():

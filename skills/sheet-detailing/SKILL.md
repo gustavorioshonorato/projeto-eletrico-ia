@@ -23,7 +23,7 @@ FOLHAS = [("Title exactly as in the plan", my_sheet, "1:5")]     # scale "" = no
 ```
 - `p` is `projeto.json` (the contract). `r["C"][n]` is circuit n, calculated: `i` current, `prot` protection, `tag_prot`, `k` contactor, `s` phase size, `s_pe` earth size, `cabo` cable, `iz` ampacity, `q` drop, `q_total` total drop, `m` length, `equip, nome, tag, tipo, polos`; `r` also has `geral` (main breaker), `s, s_pe, i, P, fp, q`. `r["componentes"]` is the specification of each tag; `r["materiais"]`, the list.
 - Example of a circuit: `r["C"][2]` gives `tag "M2", equip "AG-102", i 2.49, prot "MPW18, 4 A", tag_prot "DJ2", s 2.5, s_pe 2.5, cabo "W03", q_total 0.47`. `prot` is ready text; `i`, `s` and `q_total` are numbers. The cable is empty for a circuit inside the panel.
-- `br(number, decimals=1)` returns text with a decimal comma. With `"idioma": "en"` it is printed with a point.
+- `br(number, decimals=1)` returns text with a decimal comma.
 - Read `motor/desenho.py`, `motor/pecas.py`, `folhas/comum.py` and any sheet already in your file.
 - `from prontas.base import *` brings the tools of the ready-made sheets: `tab` (table that wraps text), `cx` (filled box), `cort` (hatched section), `paraf` (screw), `bola` (disc), `tubo` (tube), `flex` (flexible conduit), `fundo` (text with white background) and `cargas_(r)` (the loads).
 

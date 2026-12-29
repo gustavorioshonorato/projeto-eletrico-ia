@@ -6,7 +6,7 @@ I write what the client asked for in a text file and get the electrical project 
 
 I built it with AI agents that design and review, each in its own field. A person sets the criteria and approves.
 
-[Leia em português](README.pt-BR.md)
+[Leia em português](README.pt-BR.md). The documentation comes in both languages; the drawings, in Portuguese.
 
 <!-- VIDEO: paste the link here once it is published -->
 
@@ -76,9 +76,9 @@ pip install -r requirements.txt
 
 Write your `request.md`, open the folder in the AI agent you use and ask:
 
-> Read AGENTS.md and make the project in my request.md. Drawings in English.
+> Read AGENTS.md and make the project in my request.md.
 
-[18 sheets come ready-made](docs/ready-made-sheets.md) from the project data alone: single-line, power, control, panel, plan, lists. The agent spends its time on what is specific to yours. Drawings come out in Portuguese by default; `"idioma": "en"` in the project file prints the ready-made sheets in English.
+[18 sheets come ready-made](docs/ready-made-sheets.md) from the project data alone: single-line, power, control, panel, plan, lists. The agent spends its time on what is specific to yours. Drawings always come out in Portuguese.
 
 Then open the drawings, review them and ask for changes. DWG output needs the free [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter).
 
@@ -100,7 +100,7 @@ In Claude Code you can also install it as a plugin and run `/electrical-project 
 /plugin install projeto-eletrico-ia@projeto-eletrico-ia
 ```
 
-To use the skills in another folder: `python instalar.py YOUR_PROJECT_FOLDER`.
+To use the skills in another folder: `python instalar.py YOUR_PROJECT_FOLDER`. Add `--pt` for the Portuguese version.
 
 The brewery was made with Claude Code. Nine other models made smaller projects: see the [tests](docs/benchmark.md).
 </details>
@@ -135,6 +135,7 @@ The steps are in [using your own equipment and criteria](docs/your-own-parts.md)
 ## Where things are
 
 ```
+pt-BR/       skills, agents and documentation in Portuguese
 skills/      how to do each part of the project, most of them by standard
 agents/      who designs, who reviews and who checks against the request
 catalogo/    equipment, with the document each value came from

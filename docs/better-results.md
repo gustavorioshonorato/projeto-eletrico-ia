@@ -60,7 +60,6 @@ Emergency stops: (how many and where)
 Room: (size, position of the panel, machines and trays, heights)
 We don't accept: (limits, brands, starting methods)
 Sheets: (which ones, or "start with the single-line and I'll ask for more")
-Drawings in: (English or Portuguese)
 ```
 
 ## Ask for detail in layers
@@ -71,24 +70,24 @@ The program gives each sheet a detail score from 0 to 100. The same sheet, reque
 
 | # | Request | Score |
 |---|---|---|
-| 1 | Draw the guard switch. | 39 |
-| 2 | Use the real shape, drawn to scale. | 55 |
-| 3 | Add the dimensions the fitter has to mark. | 60 |
+| 1 | Draw the guard switch. | 40 |
+| 2 | Use the real shape, drawn to scale. | 63 |
+| 3 | Add the dimensions the fitter has to mark. | 67 |
 | 4 | Show how it is fixed, with a full-size section. | 66 |
 | 5 | Number the parts and list them with size and quantity. | 75 |
 | 6 | Give me a full-size drilling template. | 78 |
-| 7 | Show what the contacts do as the door opens. | 80 |
+| 7 | Show what the contacts do as the door opens. | 81 |
 | 8 | Draw the wiring, with colours and panel terminals. | 87 |
-| 9 | Show the cable route and its length. | 90 |
-| 10 | Write the mounting steps, with tools and torque. | 95 |
+| 9 | Show the cable route and its length. | 91 |
+| 10 | Write the mounting steps, with tools and torque. | 96 |
 | 11 | Write the test, with expected values and room to note. | 100 |
 | 12 | Say what goes wrong later and how to fix it. | 100 |
 
 "Make it more detailed" doesn't tell the agent what is missing. Any of these twelve sentences does, and they work for almost any part: a level switch, a temperature sensor, a motor, a support.
 
-The score counts text, dimensions, area used and the items each subject needs. It says whether the sheet is complete, not whether it is right or good-looking. The last request added useful content and the score didn't move. Look at the drawing.
+The score counts text, dimensions, area used and the items each subject needs. It says whether the sheet is complete, not whether it is right or good-looking. Request 4 shrank the view to make room for the section and the score dropped a point; request 12 added useful content and it didn't move. Look at the drawing.
 
-In the first test I also drew the sheet with real dimensions. The bracket, the drilling and the torque there are an example, so check them against the manual of the switch you buy.
+The bracket, the drilling and the torque on this sheet are an example. Check them against the manual of the switch you buy.
 
 ## Let the program work for you
 

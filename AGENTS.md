@@ -2,7 +2,7 @@
 
 Works with Claude Code, Codex, Gemini CLI, Cursor, Copilot or any agent that reads files and runs Python. The root of this repository is what the skills call `${CLAUDE_PLUGIN_ROOT}`. `$ARGUMENTS` is the user's request file.
 
-The program and its field names are in Portuguese. `docs/ready-made-sheets.md` translates the fields. Talk to the user in the user's language.
+The program and its field names are in Portuguese. `docs/ready-made-sheets.md` translates the fields. Talk to the user in the user's language. This guide is also in [Portuguese](pt-BR/AGENTS.md).
 
 ## When you receive a project request
 Follow this order. Don't read every skill: read only the ones the steps mention.
@@ -14,9 +14,9 @@ Follow this order. Don't read every skill: read only the ones the steps mention.
    **Each sentence of the request about operation becomes a field:** "only runs with" another load is `depois_de`; "only runs with" a switch or level is `permissivos`. Then check on the control drawing that the contact is in series with the right coil. The program doesn't read the request: a forgotten sentence passes as approved.
 4. **Choose the ready-made sheets.** `python motor/prontas/__init__.py` lists all 18. They come out complete, with no code.
 5. **Generate:** `python motor/gerar.py FOLDER`. Fix things until it prints `APROVADO` (approved).
-6. **Draw what doesn't exist ready-made.** Read `skills/sheet-detailing/SKILL.md`, copy the structure of a commented sheet, `exemplo/pronto/folhas/det_extra.py` or, in English, `exemplo/step-by-step/14/folhas/det_extra.py`, and write yours in the same place. Also look at the similar sheet in `exemplo/cervejaria`.
+6. **Draw what doesn't exist ready-made.** Read `skills/sheet-detailing/SKILL.md`, copy the structure of a commented sheet, `exemplo/pronto/folhas/det_extra.py` or `exemplo/step-by-step/14/folhas/det_extra.py`, and write yours in the same place. Also look at the similar sheet in `exemplo/cervejaria`.
 7. **Raise the detail.** The program scores each sheet and writes what is missing. Go back to any sheet below 85.
-8. **Write the sheets in one language.** The default is Portuguese, with accents. If the user asked for English, set `"idioma": "en"` and write your own sheets, titles and names in English.
+8. **Write the sheets in Portuguese, with accents**, always, even if the conversation is in another language. That includes titles, load names and places.
 9. **Look at the image of every sheet** in `saida/png`, one by one. The program doesn't always catch text touching something, empty space or a drawing out of place.
 10. **Compare with the request**, item by item, as in `agents/revisor-escopo.md`. Only then deliver, saying on which sheet each item was answered.
 
