@@ -157,7 +157,7 @@ class Folha:
             s.texto(14, 27, a, 5, neg=True, conf=False); s.texto(14, 20, b, 5, neg=True, conf=False); s.texto(14, 12, c, 1.9, conf=False)
         s.linha([(84, 28), (410, 28)], "FINO")
         s.linha([(200, 18), (410, 18)], "FINO")
-        cel(84, 28, "OBRA", P["obra"].upper(), 2.8)
+        cel(84, 28, "PROJETO", P["obra"].upper(), 2.8)
         s.texto(85.6, 24.8, "TÍTULO", 1.7, conf=False)
         tit = s.titulo.upper()
         for k, v in (("VCC", "Vcc"), ("4-20 MA", "4-20 mA")):

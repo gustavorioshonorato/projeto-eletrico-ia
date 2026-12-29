@@ -45,6 +45,26 @@ class Personalizar(unittest.TestCase):
         self.assertIn("REPROVADO: 1", gerar([("projeto.json", '"tipo": "soft_starter"', '"tipo": "direta"')], "personalizar"))
 
 
+class Prontas(unittest.TestCase):
+    def test_projeto_so_com_dados(self):
+        self.assertEqual(gerar(exemplo="pronto"), "APROVADO")
+
+    def test_comprimento_diferente_da_planta(self):
+        self.assertIn("REPROVADO: 1", gerar([("projeto.json", '"tipo": "direta", "cv": 5', '"tipo": "direta", "cv": 5, "m": 3')], "pronto"))
+
+    def test_partida_direta_acima_do_limite_do_cliente(self):
+        self.assertIn("REPROVADO: 1", gerar([("projeto.json", '"limite_partida_direta_cv": 7.5', '"limite_partida_direta_cv": 4')], "pronto"))
+
+    def test_nota_de_detalhe_minima(self):
+        self.assertEqual(gerar([("projeto.json", '"alimentador_m"', '"detalhe_minimo": 75, "alimentador_m"')], "pronto"), "APROVADO")
+        self.assertIn("REPROVADO", gerar([("projeto.json", '"obra"', '"detalhe_minimo": 90, "obra"')], "personalizar"))
+
+    def test_caminho_em_trechos(self):
+        sys.path.insert(0, str(RAIZ / "motor"))
+        from percurso import comprimento
+        self.assertEqual(comprimento({}, {"caminho": [2, 4, 3]}), 9)
+
+
 class Desenho(unittest.TestCase):
     def test_disjuntores_com_espacamento_diferente_na_mesma_folha(self):
         sys.path.insert(0, str(RAIZ / "motor"))

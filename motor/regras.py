@@ -1,5 +1,6 @@
 """Regras que valem para todo projeto. Cada uma é uma classe: herde de Regra e faça a sua em minhas/*.py."""
 import re
+import percurso
 from calculo import IZ, catalogo
 from objetos import Regra
 
@@ -41,4 +42,26 @@ class ComandoDoInversor(Regra):
             if not re.fullmatch(r"INV\d+:1", q.get("destino", "")): continue
             chega = obra.rede.chega(q["destino"], q["rele"])          # com o relé de partida fechado
             if chega != {pede}: E.append(f"{q['destino']} recebe {' e '.join(sorted(chega)) or 'nada'}, mas o {nome} liga em {pede}, P0271 {p.get('p0271', mod['p0271'])} ({mod['fonte']})")
+        return E
+
+
+class LimiteDePartidaDireta(Regra):
+    nome = "Partida direta dentro do limite do cliente"
+    fonte = "limite_partida_direta_cv no projeto.json"
+
+    def conferir(s, obra):
+        lim = obra.projeto.get("limite_partida_direta_cv")
+        return [f"{c['tag']}: {c['cv']} cv em partida direta, o limite é {lim} cv" for c in obra.circuitos if lim and c["tipo"] == "direta" and c.get("cv", 0) > lim]
+
+
+class ComprimentoDaPlanta(Regra):
+    nome = "Comprimento do cabo igual ao caminho da planta"
+    fonte = "planta no projeto.json"
+
+    def conferir(s, obra):
+        p, E = obra.projeto, []
+        for c in obra.circuitos:
+            if not c["m"] or "caminho" in c or c.get("equip") not in p.get("planta", {}).get("equipamentos", {}): continue
+            t = percurso.rota(p, c["equip"])["total"]
+            if abs(t - c["m"]) > max(1, .15 * t): E.append(f"{c['cabo']}: {c['m']} m no circuito e {t} m na planta. Apague o 'm' para o motor medir")
         return E

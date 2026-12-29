@@ -1,7 +1,8 @@
 """Peças do painel vistas de frente, em milímetros reais. frente(s, tipo, x, y, w, h, k) desenha; k = papel por mm.
 
 Tipos: disjuntor_motor, contator, minidisjuntor, caixa_moldada, base_fusivel, porta_fusivel, estado_solido, fonte, clp,
-cartao, switch, rele_interface, borne_fusivel, rele_seguranca, rele_fase, bobina, dps, tc, barramento, termostato, borne.
+cartao, switch, rele_interface, borne_fusivel, rele_seguranca, rele_fase, bobina, dps, tc, barramento, termostato, borne,
+soft_starter, inversor, botao.
 Para criar outra: @frente_de("minha_peca") def f(d): ... usando d.ret, d.disco, d.parafuso, d.texto, com medida real.
 """
 import math
@@ -96,7 +97,7 @@ def _(d):
     n = d.o.get("polos", 3); q, h = d.w / n, d.h; d.corpo(r=1)
     for i in range(n):
         if i: d.risco((i * q, 0), (i * q, h), cam="MEDIO" if d.fino else "FINO")
-        d.ret(i * q + .5, h * .24, q - 1, h * .52, B); d.parafuso(i * q + q / 2, h * .92, 3.3, .5 + i); d.parafuso(i * q + q / 2, h * .08, 3.3, .9 + i)
+        d.ret(i * q + .5, h * .24, q - 1, h * .52, B); d.parafuso(i * q + q / 2, h * .92, 3.3, .5 + i); d.parafuso(i * q + q / 2, h * .08, 3.3, .9 + i); d.pino(str(2 * i + 1), i * q + q / 2, h * .92); d.pino(str(2 * i + 2), i * q + q / 2, h * .08)
         d.ret(i * q + q * .2, h * .37, q * .6, h * .23, CM); d.ret(i * q + q * .26, h * .47, q * .48, h * .11, CE, "FINO", .8)
         if d.fino: d.ret(i * q + q * .3, h * .325, q * .4, h * .03, "VERDE_CLARO"); d.ret(i * q + q * .25, h * .8, q * .5, 2.4, CE, None); d.ret(i * q + q * .25, h * .17, q * .5, 2.4, CE, None); d.texto(i * q + q / 2, h * .49, "I", 2.6, True, cam=B)
     if d.fino: d.ret(q * .25, h * .565, d.w - q * .5, 2.2, CE); d.texto(q * .5, h * .69, d.o.get("ajuste", ""), 3.6, True); d.texto(d.w - q * .5 if n > 1 else q * .5, h * (.69 if n > 1 else .63), d.o.get("nome", ""), 3 if n > 1 else 2.6, True)
@@ -241,3 +242,37 @@ def _(d):
 def frente(s, tipo, x, y, w, h, k, **o):
     "x, y no papel; w, h em mm reais. Devolve onde ficou cada borne: {'1L1': (x, y)}"
     d = Lapis(s, x, y, w, h, k, **o); TIPOS[tipo](d); return d.pinos
+
+
+@frente_de("soft_starter")
+def _(d):
+    "WEG SSW07: rede em cima, motor embaixo, tampa com o nome e bornes de controle no meio"
+    w, h = d.w, d.h; d.corpo(CL, 2); d.ret(w * .05, h * .17, w * .9, h * .66, CM, "FINO", 2)
+    for i, (a, b) in enumerate(zip(("R", "S", "T"), ("U", "V", "W"))):
+        x = w * (.2 + .3 * i)
+        for v, t in ((.92, a), (.08, b)): d.fino and d.ret(x - w * .11, h * v - h * .055, w * .22, h * .11, CM, "FINO", 1); d.parafuso(x, h * v, min(5, w * .06), .4 + .5 * i); d.pino(t, x, h * v); d.texto(x, h * (.85 if v > .5 else .135), t, 3.4, True)
+    d.ret(w * .14, h * .56, w * .72, h * .2, B, "FINO", 1); d.texto(w * .5, h * .67, d.o.get("nome", ""), 6, True); d.texto(w * .5, h * .595, d.o.get("ajuste", ""), 4)
+    d.ret(w * .14, h * .22, w * .72, h * .29, CE, "FINO", 1.5)
+    for i in range(3): d.disco(w * (.28 + .22 * i), h * .42, min(4, w * .05), CL); d.texto(w * (.28 + .22 * i), h * .345, ("RAMPA", "LIMITE", "PARADA")[i], 2.4, True, cam=B)
+    for i in range(8): d.parafuso(w * (.2 + .086 * i), h * .27, 1.8, .4 * i, False)
+
+
+@frente_de("inversor")
+def _(d):
+    "WEG CFW500 tamanho A: IHM em cima, módulo de controle no meio, força embaixo"
+    w, h = d.w, d.h; d.corpo(CL, 2); d.ret(w * .09, h * .5, w * .82, h * .4, CE, "FINO", 3); d.ret(w * .15, h * .69, w * .7, h * .17, B, "MEDIO", 1); d.texto(w * .56, h * .735, "60.0", 11, True); d.texto(w * .8, h * .735, "Hz", 3)
+    d.disco(w * .5, h * .6, w * .1, B); [d.disco(w * a, h * b, w * .055, B) for a, b in ((.22, .6), (.78, .6), (.32, .54), (.68, .54))]; d.texto(w * .22, h * .593, "O", 3, True); d.texto(w * .78, h * .593, "I", 3, True)
+    d.ret(w * .08, h * .23, w * .84, h * .24, CM, "MEDIO", 1); d.texto(w * .5, h * .165, d.o.get("nome", ""), 6, True)
+    for j in range(2):
+        d.ret(w * .11, h * (.36 - .1 * j), w * .78, h * .08, B)
+        for i in range(9): d.parafuso(w * (.16 + .085 * i), h * (.4 - .1 * j), 2, .4 * i, False)
+    d.pino("1", w * .16, h * .4); d.pino("17", w * .84, h * .4); d.ret(w * .04, h * .04, w * .92, h * .085, B, "MEDIO")
+    for i, t in enumerate(("PE", "R", "S", "T", "U", "V", "W")): x = w * (.12 + .127 * i); d.parafuso(x, h * .08, 2.6, .4 * i); d.pino(t, x, h * .08); d.texto(x, h * .137, t, 3, True)
+
+
+@frente_de("botao")
+def _(d):
+    "botão, sinaleiro ou emergência de porta; cor: VERMELHO, VERDE_CLARO, BRANCO, CINZA_ESCURO; emergencia=True"
+    w = d.w; c = w / 2; d.disco(c, c, w * .5, "AMARELO" if d.o.get("emergencia") else CM, "MEDIO"); d.disco(c, c, w * .39, d.o.get("cor", B), "MEDIO")
+    if d.o.get("lampada"): [d.risco((c + w * .27 * math.cos(q), c + w * .27 * math.sin(q)), (c - w * .27 * math.cos(q), c - w * .27 * math.sin(q))) for q in (.785, 2.356)]
+    if d.o.get("emergencia"): [d.risco((c + w * .16 * math.cos(q), c + w * .16 * math.sin(q)), (c + w * .3 * math.cos(q), c + w * .3 * math.sin(q)), cam="MEDIO") for q in (.5, 2.6, 4.7)]

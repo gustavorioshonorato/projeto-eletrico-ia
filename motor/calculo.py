@@ -3,7 +3,8 @@
 O cálculo de cada tipo de circuito é uma classe de objetos.py. Critérios simplificados: cobre, PVC 70 °C, três
 condutores carregados (ABNT NBR 5410), com correção de temperatura e de agrupamento. Confira na norma vigente.
 """
-import json, math, pathlib
+import datetime, json, math, pathlib
+import percurso
 from objetos import IZ, RAIZ, RHO, TEMPERATURA, Carga, Estante, br, cabo, carregar, queda, secao_pe
 
 
@@ -12,8 +13,11 @@ def catalogo(nome):
     return json.loads((RAIZ / "catalogo" / f"{nome}.json").read_text(encoding="utf-8"))
 
 
+PADRAO = {"cliente": "CLIENTE A DEFINIR", "local": "LOCAL A DEFINIR", "revisao": "0", "temperatura_c": 40, "agrupamento": .72, "queda_max_pct": 4, "fator_dj_temperatura": .9}
+
+
 def ler(pasta):
-    pasta = pathlib.Path(pasta).resolve(); p = json.loads((pasta / "projeto.json").read_text(encoding="utf-8")); p["pasta"] = str(pasta)
+    pasta = pathlib.Path(pasta).resolve(); p = {**PADRAO, "data": f"{datetime.date.today():%d/%m/%Y}", **json.loads((pasta / "projeto.json").read_text(encoding="utf-8"))}; p["pasta"] = str(pasta)
     if p.get("logo"): p["logo"] = json.loads((pasta / p["logo"]).read_text(encoding="utf-8"))
     return p
 
@@ -22,6 +26,7 @@ def calcular(p):
     "devolve {'C': {n: circuito calculado}, totais do alimentador}"
     carregar(p["pasta"]); estante, v, C = Estante(p["pasta"]), p["rede"]["tensao_v"], {}
     for c in p["circuitos"]:
+        if c.get("m") is None: c["m"] = 0 if c["tipo"] in ("fonte", "comando") else percurso.comprimento(p, c)
         if c["tipo"] not in Carga.classes: raise ValueError(f"circuito {c['n']}: tipo '{c['tipo']}' não existe. Crie uma classe em minhas/*.py. Existem: {', '.join(Carga.classes)}")
         C[c["n"]] = Carga.classes[c["tipo"]](c, p, estante).calcular()
     P = sum(c["pe"] for c in C.values()); Q = sum(c["pe"] * math.tan(math.acos(c["fp"])) for c in C.values())

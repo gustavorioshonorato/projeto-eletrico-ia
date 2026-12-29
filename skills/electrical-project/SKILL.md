@@ -7,7 +7,11 @@ argument-hint: pedido.md
 
 Você é o coordenador. Pedido: $ARGUMENTS
 
-O motor está em `${CLAUDE_PLUGIN_ROOT}/motor` e o exemplo pronto em `${CLAUDE_PLUGIN_ROOT}/exemplo/cervejaria`. Leia a skill `designer-eye` antes de planejar.
+O motor está em `${CLAUDE_PLUGIN_ROOT}/motor` e os exemplos em `${CLAUDE_PLUGIN_ROOT}/exemplo`: `pronto` é o ponto de partida, `cervejaria` é o nível de detalhe a alcançar. Leia a skill `designer-eye` antes de planejar.
+
+## 0. Escolha o caminho
+**Painel de força com cargas, comando, planta e listas:** copie `exemplo/pronto/projeto.json`, troque os dados e use as folhas prontas. Formato em `docs/folhas-prontas.md`. Você só escreve código para folha que não existe pronta. Pode fazer sozinho, sem equipe: siga o `AGENTS.md`.
+**Projeto com CLP, instrumentos e IHM:** use as prontas onde servirem e siga as etapas abaixo para o resto.
 
 ## 1. Contrato do projeto
 Leia o pedido. O que faltar e mudar o projeto (tensão, potência, distância, curto-circuito), pergunte de uma vez só. Depois crie a pasta do projeto:

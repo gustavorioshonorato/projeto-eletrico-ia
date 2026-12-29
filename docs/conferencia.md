@@ -1,6 +1,6 @@
 # O que é conferido antes de entregar
 
-O projeto só sai `APROVADO` se passar pelas nove:
+O projeto só sai `APROVADO` se passar por estas onze:
 
 1. Os quatro projetistas não se contradizem.
 2. Cada fio tem número e chega a um pino nas duas pontas.
@@ -11,6 +11,21 @@ O projeto só sai `APROVADO` se passar pelas nove:
 7. Corrente, proteção e cabo estão na ordem certa.
 8. O disjuntor aguenta o curto-circuito do quadro.
 9. O comando do inversor chega na tensão que o módulo pede.
+10. Nenhum motor parte direto acima do limite do cliente, quando ele deu um.
+11. O comprimento de cada cabo é o do caminho na planta.
+
+## O que falta em cada folha
+
+Passar na conferência quer dizer que está certo, não que está completo. Por isso o programa também dá uma nota de detalhe a cada folha, de 0 a 100, e diz o que falta:
+
+```
+04  27  Placa de montagem do painel
+        - 29 % da folha vazia: aumente a escala ou acrescente um detalhe, corte ou tabela
+        - falta cotas em mm (s.cota)
+        - falta lista de peças com trilho
+```
+
+A régua foi tirada da cervejaria, que fica em 96. Com `"detalhe_minimo": 80` no `projeto.json`, folha abaixo disso reprova o projeto. A nota conta o que está escrito e desenhado; não substitui olhar a folha.
 
 Trocando RF-01 por RF-99 na lista de materiais, sai isto:
 
@@ -27,4 +42,4 @@ REPROVADO: 2 erro(s)
 python -m unittest discover -s testes -p "teste_*.py"
 ```
 
-Cinco dos oito testes estragam o projeto de propósito e exigem que o motor reprove.
+Boa parte dos testes estraga o projeto de propósito e exige que o motor reprove.

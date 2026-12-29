@@ -156,6 +156,7 @@ class PartidaDireta(Carga):
     def proteger(s):
         i = s.d["i"]; L = [q for q in s.estante.todos("disjuntor_motor") if q.min <= i <= q.max]
         if not L: raise ValueError(f"circuito {s.d['n']}: nenhum disjuntor-motor do catálogo ajusta em {i:.1f} A")
+        L = [q for q in L if q.dados.get("icu_ka", 0) >= s.p["rede"].get("icc_ka", 0)] or L      # o que aguenta o curto; se nenhum aguenta, a regra reprova
         q = s.d["disjuntor"] = min(L, key=lambda q: (q.dados.get("largura", 0), q.max)); s.d["faixa"] = (q.min, q.max); s.d["prot"] = f"{br(q.min, 2)} a {br(q.max, 2)} A"; return i
 
     def manobrar(s): s.contator("ac3", s.d["i"])
@@ -177,8 +178,36 @@ class Resistencia(Carga):
     def manobrar(s): s.contator("ac1", s.d["i"] * 1.2)
 
 
+class SoftStarter(PartidaDireta):
+    """Contator de linha e soft-starter. "limite_partida": vezes a corrente nominal, 3 se não disser.
+    A linha SSW07 é escolhida para 3 vezes a corrente dela na partida; acima disso, sobe de tamanho. Confirme no manual."""
+    tipo, passa = "soft_starter", "SS"
+
+    def corrente(s):
+        super().corrente(); s.d["ip"] = s.d.get("limite_partida", 3)
+
+    def manobrar(s):
+        super().manobrar(); s.d["aparelho"] = s.estante.menor("soft_starter", "i", s.d["i"] * max(1, s.d["ip"] / 3))
+
+
 class Alimentador(Carga): tipo = "alimentador"
-class Fonte(Carga): tipo, polos, folga_disjuntor = "fonte", 1, 1.25
+
+
+class Fonte(Carga):
+    """Fonte de 24 Vcc. Sem "kw", o modelo sai do catálogo pela soma das bobinas; "fonte": "CÓDIGO" escolhe à mão."""
+    tipo, polos, folga_disjuntor = "fonte", 1, 1.25
+
+    def corrente(s):
+        d = s.d
+        if "kw" not in d:
+            n = sum(c["tipo"] not in ("fonte", "alimentador") for c in s.p["circuitos"]); d["carga_24v"] = round(n * (5.8 + .5) / 24 + .3, 2)      # 5,8 W por bobina, 0,5 W por sinaleiro e 0,3 A de relé de segurança
+            q = d["aparelho"] = s.estante.codigo("fonte", d["fonte"]) if "fonte" in d else s.estante.menor("fonte", "i", d["carga_24v"] * 1.25); d.update(kw=round(q.v_saida * q.i / q.rendimento / 1000, 3), fp=d.get("fp", .6))
+        super().corrente()
+
+    def proteger(s):
+        i = super().proteger()
+        if "aparelho" in s.d and i < 6: s.d["dj"], s.d["prot"] = 6, "C 6 A"; return 6
+        return i
 
 
 # ---------- regras

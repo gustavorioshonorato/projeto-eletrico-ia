@@ -7,6 +7,8 @@ python motor/gerar.py PASTA --dwg                            também DWG (precis
 import argparse, math, csv, glob, importlib, os, pathlib, re, shutil, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from concurrent.futures import ProcessPoolExecutor
+import prontas
+from detalhe import relatorio
 from calculo import calcular, ler
 from desenho import Folha
 from verificador import verificar
@@ -19,7 +21,7 @@ def oda():
 
 def modulos(pasta, so=None):
     sys.path.insert(0, str(pathlib.Path(pasta).resolve() / "folhas"))
-    return [importlib.import_module(n) for n in ["comum"] + sorted(f.stem for f in (pathlib.Path(pasta) / "folhas").glob("det_*.py") if not so or f.stem == so)]
+    return [importlib.import_module(n) for n in ["comum"] * (pathlib.Path(pasta) / "folhas/comum.py").exists() + sorted(f.stem for f in (pathlib.Path(pasta) / "folhas").glob("det_*.py") if not so or f.stem == so)]
 
 
 def componentes(mods, p, r):
@@ -34,8 +36,8 @@ def componentes(mods, p, r):
 
 def materiais(mods, p, r, comp):
     "lista final: {grupo: [(tags, descrição, quantidade, unidade)]}. comum.grupo(tag) diz a lista de cada tag"
-    comum, G = mods[0], {}
-    for t, (q, d) in comp.items(): G.setdefault(comum.grupo(t), {}).setdefault(d, []).append((t, q))
+    G = {}; grupo = next((m.grupo for m in mods if hasattr(m, "grupo")), lambda t: prontas.base.grupo(t, p))
+    for t, (q, d) in comp.items(): g = grupo(t); g and G.setdefault(g, {}).setdefault(d, []).append((t, q))
     out = {g: [(", ".join(t for t, _ in L), d, sum(q for _, q in L), "un") for d, L in v.items()] for g, v in G.items()}
     for m in mods:
         for g, L in (m.materiais(p, r) if hasattr(m, "materiais") else {}).items(): out.setdefault(g, []).extend(L)
@@ -69,18 +71,20 @@ def pdf(folhas, saida, nome, png=True):
 
 
 def desenhar(pasta, so=None):
-    p = ler(pasta); r = calcular(p); mods = modulos(pasta, so)
-    comp, erros = componentes(mods, p, r)
-    r["componentes"], r["materiais"] = comp, materiais(mods, p, r, comp)
+    p = ler(pasta); prontas.completar(p); r = calcular(p); mods = modulos(pasta, so)
+    comp, erros = componentes(mods, p, r); usa = [x for x in p["folhas"] if "pronta" in x and so in (None, "prontas")]
+    if usa: comp = {t: d for t, d in {**prontas.base.componentes(p, r), **comp}.items() if d}         # a especificação do projeto vale sobre a pronta; None tira a tag
+    r["componentes"], r["materiais"] = comp, materiais(mods + [prontas] * bool(usa), p, r, comp)
     plano = [x["titulo"] for x in p["folhas"]]; indice = {t: i for i, t in enumerate(plano, 1)}
-    func = {f[0]: f for m in mods for f in m.FOLHAS}
+    func = {x["titulo"]: (x["titulo"], *prontas.FOLHAS[x["pronta"]][2:4]) for x in usa} | {f[0]: f for m in mods for f in getattr(m, "FOLHAS", [])}
     erros += [f"folha '{t}' não está no plano" for t in func if t not in indice]
     folhas = []
     for x in p["folhas"]:
         if x["titulo"] not in func: continue
         _, f, escala = func[x["titulo"]]
         s = Folha(p, indice[x["titulo"]], len(plano), x["titulo"], escala or "SEM ESCALA", x["assunto"], indice)
-        f(s, p, r); folhas.append(s)
+        s.opcoes = x; f(s, p, r); folhas.append(s)
+    if usa: nas = {t for s in folhas for t in s.tags}; proprias = componentes(mods, p, r)[0]; comp = {t: d for t, d in comp.items() if t in nas or t in proprias}
     for s in folhas: s.preencher_cruzadas(folhas); s.finalizar()
     return p, r, folhas, comp, erros
 
@@ -116,7 +120,9 @@ def main():
         else: print("ODA File Converter não encontrado: use o DXF.")
     if o.freecad: para_freecad(saida / "dxf", saida / "freecad")
     G = [("Projetistas de acordo entre si", erros)] + verificar(folhas, p, r, comp, not o.so)
-    print(f"{len(folhas)} de {len(p['folhas'])} folhas em {saida}")
+    texto, notas = relatorio(folhas); m = p.get("detalhe_minimo")
+    if m: G.append((f"Detalhe de cada folha, mínimo {m}", [f"folha {n:02d}, {t}: detalhe {v}. " + "; ".join(q) for n, t, v, q in notas if v < m]))
+    print(f"{len(folhas)} de {len(p['folhas'])} folhas em {saida}"); print("\n".join(texto))
     for n, e in G:
         print(f"  [{'ok' if not e else 'ERRO'}] {n}")
         for x in e[:40]: print("       -", x)

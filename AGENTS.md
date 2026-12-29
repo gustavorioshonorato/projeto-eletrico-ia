@@ -3,11 +3,19 @@
 Vale para Claude Code, Codex, Gemini CLI, Cursor, Copilot ou outro agente que leia arquivos e rode Python. A raiz deste repositório é o que as skills chamam de `${CLAUDE_PLUGIN_ROOT}`. `$ARGUMENTS` é o arquivo do pedido do usuário.
 
 ## Ao receber um pedido de projeto
-1. Leia `skills/electrical-project/SKILL.md` e siga as etapas.
-2. Antes de cada folha, leia a skill do assunto em `skills/`. `docs/skills.md` agrupa as 50 por assunto; `skills/NORMAS.md` traz a edição de cada norma.
-3. Tem subagentes? Use os papéis de `agents/`, os quatro projetistas em paralelo. Não tem? Faça um papel de cada vez.
-4. Antes de desenhar e antes de entregar, faça o papel de `agents/revisor-escopo.md`: o projeto é o que o cliente pediu?
-5. Crie o projeto em pasta própria. Não altere `exemplo/`.
+Siga nesta ordem. Não leia todas as skills: leia só as que os passos citam.
+
+1. **Leia o pedido e o croqui.** Anote cargas, distâncias, exigências do cliente e folhas pedidas. O que faltar, pergunte de uma vez ou anote em `PENDENCIAS.md`.
+2. **Copie `exemplo/pronto/projeto.json`** para a pasta do projeto e troque todos os dados. O formato está em `docs/folhas-prontas.md`. Não sobra nada do exemplo.
+3. **Meça os cabos pela planta.** Ponha painel, eletrocalhas e equipamentos nas posições do croqui, em metros. O programa calcula o comprimento. Se o croqui dá o caminho em trechos, escreva `"caminho": [2, 4, 3]` no circuito e o programa soma.
+4. **Escolha as folhas prontas.** `python motor/prontas/__init__.py` lista as 18. Elas saem completas, sem código.
+5. **Gere:** `python motor/gerar.py PASTA`. Corrija até aparecer `APROVADO`.
+6. **Desenhe o que não existe pronto.** Leia `skills/sheet-detailing/SKILL.md` e escreva em `folhas/det_extra.py`. Olhe antes a folha parecida em `exemplo/cervejaria`: o nível é aquele.
+7. **Suba o detalhe.** O programa dá uma nota por folha e escreve o que falta. Folha abaixo de 85, volte nela.
+8. **Olhe a imagem de cada folha** em `saida/png`, uma por uma. Texto encostado, espaço vazio e desenho fora do lugar o programa nem sempre pega.
+9. **Compare com o pedido**, item por item, como em `agents/revisor-escopo.md`. Só então entregue.
+
+Projeto com CLP, instrumentos ou IHM, ou com equipe de subagentes: siga também `skills/electrical-project/SKILL.md`. As outras skills estão em `docs/skills.md`, por assunto; `skills/NORMAS.md` traz a edição de cada norma. Crie o projeto em pasta própria e não altere `exemplo/`.
 
 ## Peça, carga ou regra do usuário
 Nunca altere `motor/` para isso. Leia `skills/custom-component` e `skills/custom-rule` e grave na pasta do projeto, em `catalogo/` e `minhas/`.

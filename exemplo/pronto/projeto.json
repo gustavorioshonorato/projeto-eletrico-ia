@@ -1,0 +1,50 @@
+{
+ "obra": "Casa de bombas do reservatório",
+ "cliente": "CLIENTE EXEMPLO", "local": "MUNICÍPIO EXEMPLO", "codigo": "CBR",
+ "carimbo": ["SEU", "ESCRITÓRIO", "PROJETO ELÉTRICO"],
+ "rede": {"tensao_v": 380, "tensao_fn_v": 220, "frequencia_hz": 60, "icc_ka": 10, "esquema": "TN-S"},
+ "painel": {"tag": "QCB-01"},
+ "alimentador_m": 40,
+ "limite_partida_direta_cv": 7.5,
+ "circuitos": [
+  {"n": 1, "tag": "M1", "equip": "BB-01", "nome": "Bomba de recalque 1", "tipo": "soft_starter", "cv": 20, "limite_partida": 3, "permissivos": [{"tag": "LSL-01", "funcao": "Nível baixo do poço", "acionador": "nivel"}]},
+  {"n": 2, "tag": "M2", "equip": "BB-02", "nome": "Bomba de drenagem", "tipo": "direta", "cv": 5},
+  {"n": 3, "tag": "M3", "equip": "VT-01", "nome": "Ventilador da sala", "tipo": "inversor", "cv": 1.5},
+  {"n": 4, "tag": "R4", "equip": "AQ-01", "nome": "Aquecedor antiumidade", "tipo": "resistencia", "kw": 6, "depois_de": 3},
+  {"n": 5, "tag": "PS-01", "nome": "Fonte 24 Vcc", "tipo": "fonte"}
+ ],
+ "emergencias": [{"tag": "EM-01", "local": "Porta do painel"}, {"tag": "EM-02", "local": "Junto das bombas"}],
+ "planta": {
+  "area_m": [14, 9],
+  "altura_calha_m": 3,
+  "painel": {"em": [0.6, 5], "altura_m": 1.6, "tam": [0.5, 1]},
+  "calhas": {"EC-1": [[0.6, 5], [12, 5]], "EC-2": [[7, 5], [7, 2.5]]},
+  "equipamentos": {
+   "BB-01": {"em": [4, 2.4], "altura_m": 0.6, "tam": [1.6, 0.8], "forma": "bomba"},
+   "BB-02": {"em": [9.2, 2.5], "altura_m": 0.5, "tam": [1.2, 0.6], "forma": "bomba"},
+   "VT-01": {"em": [10.5, 7.8], "altura_m": 2.2, "tam": [1, 1], "forma": "ventilador"},
+   "AQ-01": {"em": [5, 7.8], "altura_m": 1, "tam": [1.2, 0.5], "forma": "caixa"}
+  },
+  "portoes": [[[11, 0], [13, 0]]]
+ },
+ "folhas": [
+  {"pronta": "capa"},
+  {"pronta": "quadro_de_cargas"},
+  {"pronta": "curto_circuito"},
+  {"pronta": "unifilar"},
+  {"pronta": "entrada"},
+  {"pronta": "forca"},
+  {"pronta": "seguranca"},
+  {"pronta": "comando"},
+  {"pronta": "bornes"},
+  {"pronta": "placa"},
+  {"pronta": "porta"},
+  {"pronta": "fio_a_fio", "circuitos": [1, 2, 3]},
+  {"pronta": "planta"},
+  {"pronta": "detalhes_calha"},
+  {"pronta": "ligacao_motores"},
+  {"pronta": "aterramento"},
+  {"pronta": "lista_de_cabos"},
+  {"pronta": "materiais"}
+ ]
+}

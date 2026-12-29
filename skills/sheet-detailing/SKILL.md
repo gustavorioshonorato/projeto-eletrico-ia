@@ -6,6 +6,9 @@ description: Como um projetista escreve folhas detalhadas no motor deste reposit
 
 Régua de qualidade: quem compra, monta e testa não precisa perguntar nada.
 
+## Antes: a folha já existe pronta?
+Rode `python "${CLAUDE_PLUGIN_ROOT}/motor/prontas/__init__.py"`. São 18 folhas que saem dos dados do `projeto.json`. Se o assunto está lá, use `{"pronta": "nome"}` e não escreva código. Só desenhe do zero o que não existe, ou o que precisa de mais detalhe do que a pronta dá: uma folha do projeto com o mesmo título entra no lugar da pronta.
+
 ## Onde escrever
 Cada projetista tem um arquivo em `PASTA/folhas/det_<nome>.py`:
 
@@ -23,6 +26,8 @@ FOLHAS = [("Título igual ao do plano", minha, "1:5")]            # escala "" = 
 - `br(numero, casas=1)` devolve texto com vírgula decimal.
 - Leia `motor/desenho.py`, `motor/pecas.py`, `folhas/comum.py` e a folha que já existir no seu arquivo.
 
+- `from prontas.base import *` traz as ferramentas das folhas prontas: `tab` (tabela que quebra o texto), `cx` (caixa com fundo), `cort` (corte com hachura), `paraf`, `bola`, `tubo`, `flex` (cabo flexível), `fundo` (texto com fundo branco) e `cargas_(r)`.
+
 ## Como desenhar
 - Folha A3 em mm. Área útil: x de 14 a 406, y de 42 a 286.
 - **Circuito de verdade** usa `s.fio`, `s.contato`, `s.polos`, `s.bobina`, `s.lampada`, `s.fusivel`, `s.borne`, `s.caixa`, `s.motor`, `s.nome`, `s.numero`: o verificador segue esses fios. **Vista, corte, tabela e unifilar** usam `s.linha`, `s.ret`, `s.circ`, `s.cheio`, `s.texto`.
@@ -37,6 +42,7 @@ FOLHAS = [("Título igual ao do plano", minha, "1:5")]            # escala "" = 
 - Sem nota de dúvida. Fabricante e código só com dado do `catalogo/`, que tem documento e página.
 
 ## Antes de entregar
-1. `python motor/gerar.py PASTA --so det_<nome> --saida <pasta sua>` termina em `APROVADO`.
-2. Abra o PNG de cada folha e olhe como cliente exigente. Corrija e olhe de novo.
-3. Relate: folhas feitas, hipóteses, erros achados no contrato e nas folhas dos outros, quantas vezes corrigiu depois de olhar.
+1. A nota de detalhe da folha é 85 ou mais. Abaixo disso, o programa escreve o que falta.
+2. `python motor/gerar.py PASTA --so det_<nome> --saida <pasta sua>` termina em `APROVADO`.
+3. Abra o PNG de cada folha e olhe como cliente exigente. Corrija e olhe de novo.
+4. Relate: folhas feitas, hipóteses, erros achados no contrato e nas folhas dos outros, quantas vezes corrigiu depois de olhar.
