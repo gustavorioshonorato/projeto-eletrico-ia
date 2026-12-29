@@ -1,0 +1,8 @@
+{
+ "tipo": "motor",
+ "fabricante": "Marca exemplo",
+ "modelos": [
+  {"codigo": "DOSADORA-075", "cv": 0.75, "kw": 0.55, "polos": 4, "carcaca": "71", "i": 1.4, "ip_in": 5.5, "rendimento": 0.78, "fp": 0.76}
+ ],
+ "fontes": {"todos": "Valores inventados para o exemplo. No seu projeto, escreva aqui a placa ou o catálogo do motor."}
+}

@@ -1,0 +1,44 @@
+"""Regras que valem para todo projeto. Cada uma é uma classe: herde de Regra e faça a sua em minhas/*.py."""
+import re
+from calculo import IZ, catalogo
+from objetos import Regra
+
+
+class CorrenteProtecaoCabo(Regra):
+    nome = "Corrente, proteção e cabo na ordem certa"
+
+    def conferir(s, obra):
+        E, r = [], obra.calculo
+        for c in obra.circuitos:
+            prot = c.get("dj", c["i"])
+            if not c["i"] <= prot <= IZ[c["s"]] * r["ft"] * r["fa"]: E.append(f"circuito {c['n']}: corrente, proteção e cabo não batem")
+            if c["q_total"] > obra.projeto["queda_max_pct"]: E.append(f"circuito {c['n']}: queda acima do limite")
+            if c["k"] and c["k"] < c["i"]: E.append(f"circuito {c['n']}: contator pequeno")
+        if not r["i"] <= r["geral"] <= r["iz"]: E.append("alimentador: corrente, proteção e cabo não batem")
+        return E
+
+
+class CapacidadeDeInterrupcao(Regra):
+    nome = "Disjuntor aguenta o curto-circuito do quadro"
+    fonte = "icu_ka em catalogo/disjuntores_motor.json; usa o curto na entrada, que é o pior caso"
+
+    def conferir(s, obra):
+        curto, E = obra.projeto["rede"].get("icc_ka", 0), []
+        for c in obra.circuitos:
+            q = c.get("disjuntor") or (obra.estante.codigo("disjuntor_motor", c["inv"]["disjuntor"]) if "inv" in c else None)
+            if q and q.dados.get("icu_ka", 0) < curto: E.append(f"{c['tag_prot']}: {q.codigo} interrompe {q.dados.get('icu_ka', 0)} kA e o curto é de {curto} kA")
+        return E
+
+
+class ComandoDoInversor(Regra):
+    nome = "Comando do inversor na tensão que o módulo pede"
+    fonte = "manual do módulo, em catalogo/inversores.json"
+
+    def conferir(s, obra):
+        p, inv, E = obra.projeto, catalogo("inversores"), []; nome = p.get("modulo_inversor", inv["modulo"]); mod = inv["modulos"][nome]
+        pede = mod.get("di_liga_em_p0271_8", mod["di_liga_em"]) if p.get("p0271") == 8 else mod["di_liga_em"]      # o P0271 muda a lógica no módulo padrão
+        for q in p.get("io", {}).get("saidas", []):
+            if not re.fullmatch(r"INV\d+:1", q.get("destino", "")): continue
+            chega = obra.rede.chega(q["destino"], q["rele"])          # com o relé de partida fechado
+            if chega != {pede}: E.append(f"{q['destino']} recebe {' e '.join(sorted(chega)) or 'nada'}, mas o {nome} liga em {pede}, P0271 {p.get('p0271', mod['p0271'])} ({mod['fonte']})")
+        return E

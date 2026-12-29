@@ -1,0 +1,18 @@
+{
+ "obra": "Casa de bombas - exemplo de personalização",
+ "cliente": "CLIENTE EXEMPLO", "local": "MUNICÍPIO EXEMPLO", "codigo": "CBP",
+ "logo": "logo.json", "carimbo": ["GRH", "ENGENHARIA", "PROJETO DE EXEMPLO"],
+ "revisao": "0", "data": "28/12/2026",
+ "rede": {"tensao_v": 380, "tensao_fn_v": 220, "frequencia_hz": 60, "icc_ka": 10, "esquema": "TN-S"},
+ "painel": {"tag": "QCB-01"},
+ "alimentador_m": 20, "temperatura_c": 40, "agrupamento": 0.8, "queda_max_pct": 4, "fator_dj_temperatura": 0.9,
+ "circuitos": [
+  {"n": 1, "tag": "M1", "equip": "B-01", "nome": "Bomba de captação", "tipo": "soft_starter", "cv": 15, "limite_partida": 3, "m": 25},
+  {"n": 2, "tag": "M2", "equip": "B-02", "nome": "Bomba de recalque", "tipo": "direta", "cv": 5, "m": 18},
+  {"n": 3, "tag": "M3", "equip": "BD-01", "nome": "Bomba dosadora", "tipo": "direta", "motor": "DOSADORA-075", "m": 12}
+ ],
+ "folhas": [
+  {"titulo": "Quadro de cargas", "assunto": "Cálculos"},
+  {"titulo": "Força - bombas", "assunto": "Diagramas elétricos"}
+ ]
+}

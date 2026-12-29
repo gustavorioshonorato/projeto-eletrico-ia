@@ -1,0 +1,47 @@
+{
+ "tipo": "sensor",
+ "fabricante": "NOVUS e Finder",
+ "serie": "Temperatura, pressão e nível",
+ "modelos": [
+  { "codigo": "TxRail 4-20 mA", "fabricante": "NOVUS", "grandeza": "temperatura", "funcao": "transmissor para Pt100 a 3 fios, em trilho 35 mm", "faixa_min": -200, "faixa_max": 650, "unidade_faixa": "°C", "faixa_minima_ajuste": 40, "precisao_pct": 0.2, "saida": "4-20 mA a 2 fios", "v_min": 12, "v_max": 35, "largura": 19, "altura": 78, "profundidade": 72 },
+  { "codigo": "NP640 1 bar", "fabricante": "NOVUS", "grandeza": "pressão", "funcao": "transmissor de pressão relativa", "faixa_min": 0, "faixa_max": 1, "unidade_faixa": "bar", "precisao_pct": 0.25, "saida": "4-20 mA a 2 fios", "v_min": 11, "v_max": 33, "ip": "IP65" },
+  { "codigo": "NP640 4 bar", "fabricante": "NOVUS", "grandeza": "pressão", "funcao": "transmissor de pressão relativa", "faixa_min": 0, "faixa_max": 4, "unidade_faixa": "bar", "precisao_pct": 0.25, "saida": "4-20 mA a 2 fios", "v_min": 11, "v_max": 33, "ip": "IP65" },
+  { "codigo": "NP640 10 bar", "fabricante": "NOVUS", "grandeza": "pressão", "funcao": "transmissor de pressão relativa", "faixa_min": 0, "faixa_max": 10, "unidade_faixa": "bar", "precisao_pct": 0.25, "saida": "4-20 mA a 2 fios", "v_min": 11, "v_max": 33, "ip": "IP65" },
+  { "codigo": "NP640 16 bar", "fabricante": "NOVUS", "grandeza": "pressão", "funcao": "transmissor de pressão relativa", "faixa_min": 0, "faixa_max": 16, "unidade_faixa": "bar", "precisao_pct": 0.25, "saida": "4-20 mA a 2 fios", "v_min": 11, "v_max": 33, "ip": "IP65" },
+  { "codigo": "72.A1.1000.0501", "fabricante": "Finder", "grandeza": "nível", "funcao": "boia para águas e efluentes", "saida": "1 contato reversível", "i": 10, "i_indutiva": 8, "v_max_ca": 250, "cabo_m": 5, "temp_max": 45, "ip": "IP68", "largura": 75, "altura": 146.2, "profundidade": 47 },
+  { "codigo": "72.A1.1000.1001", "fabricante": "Finder", "grandeza": "nível", "funcao": "boia para águas e efluentes", "saida": "1 contato reversível", "i": 10, "i_indutiva": 8, "v_max_ca": 250, "cabo_m": 10, "temp_max": 45, "ip": "IP68", "largura": 75, "altura": 146.2, "profundidade": 47 },
+  { "codigo": "72.A1.1000.1501", "fabricante": "Finder", "grandeza": "nível", "funcao": "boia para águas e efluentes", "saida": "1 contato reversível", "i": 10, "i_indutiva": 8, "v_max_ca": 250, "cabo_m": 15, "temp_max": 45, "ip": "IP68", "largura": 75, "altura": 146.2, "profundidade": 47 },
+  { "codigo": "72.A1.1000.2001", "fabricante": "Finder", "grandeza": "nível", "funcao": "boia para águas e efluentes", "saida": "1 contato reversível", "i": 10, "i_indutiva": 8, "v_max_ca": 250, "cabo_m": 20, "temp_max": 45, "ip": "IP68", "largura": 75, "altura": 146.2, "profundidade": 47 },
+  { "codigo": "72.B1.1000.0501", "fabricante": "Finder", "grandeza": "nível", "funcao": "boia para líquidos com sólidos em suspensão", "saida": "1 contato reversível", "i": 10, "i_indutiva": 8, "v_max_ca": 250, "cabo_m": 5, "temp_max": 45, "ip": "IP68", "altura": 170, "diametro": 81.2 },
+  { "codigo": "72.B1.1000.1001", "fabricante": "Finder", "grandeza": "nível", "funcao": "boia para líquidos com sólidos em suspensão", "saida": "1 contato reversível", "i": 10, "i_indutiva": 8, "v_max_ca": 250, "cabo_m": 10, "temp_max": 45, "ip": "IP68", "altura": 170, "diametro": 81.2 },
+  { "codigo": "72.B1.1000.1501", "fabricante": "Finder", "grandeza": "nível", "funcao": "boia para líquidos com sólidos em suspensão", "saida": "1 contato reversível", "i": 10, "i_indutiva": 8, "v_max_ca": 250, "cabo_m": 15, "temp_max": 45, "ip": "IP68", "altura": 170, "diametro": 81.2 },
+  { "codigo": "72.B1.1000.2001", "fabricante": "Finder", "grandeza": "nível", "funcao": "boia para líquidos com sólidos em suspensão", "saida": "1 contato reversível", "i": 10, "i_indutiva": 8, "v_max_ca": 250, "cabo_m": 20, "temp_max": 45, "ip": "IP68", "altura": 170, "diametro": 81.2 },
+  { "codigo": "72.B1.1000.3001", "fabricante": "Finder", "grandeza": "nível", "funcao": "boia para líquidos com sólidos em suspensão", "saida": "1 contato reversível", "i": 10, "i_indutiva": 8, "v_max_ca": 250, "cabo_m": 30, "temp_max": 45, "ip": "IP68", "altura": 170, "diametro": 81.2 }
+ ],
+ "unidades": {
+  "faixa_minima_ajuste": "menor faixa que dá para ajustar, na unidade da faixa",
+  "precisao_pct": "% do fundo de escala",
+  "v_min": "Vcc de alimentação",
+  "v_max": "Vcc de alimentação",
+  "i": "A, carga resistiva",
+  "i_indutiva": "A, carga indutiva",
+  "v_max_ca": "Vca no contato",
+  "cabo_m": "m",
+  "temp_max": "°C do líquido",
+  "largura": "mm",
+  "altura": "mm",
+  "profundidade": "mm",
+  "diametro": "mm"
+ },
+ "fontes": {
+  "TxRail 4-20 mA": "NOVUS, Transmisor TxRail 4-20 mA, Manual de Operación V1.2x F, páginas 2 e 3",
+  "NP640": "NOVUS, NP640 Relative Pressure Transmitter, User Guide V1.1x A, páginas 1 e 2",
+  "boias 72.A1 e 72.B1": "Finder, Série 72, catálogo em português, edição XI-2026, páginas 19, 21 e 23"
+ },
+ "a_confirmar": [
+  "Sensor Pt100 em si (haste, rosca, comprimento): não entrou, falta escolher fabricante",
+  "Código de compra do TxRail e do NP640. O NP640 pede também a rosca",
+  "Transmissor de nível hidrostático submersível: não achei documento oficial com faixa em mca",
+  "Medidas e peso do NP640 mudam com a rosca: ver a Tabela 2 do manual, página 5"
+ ]
+}

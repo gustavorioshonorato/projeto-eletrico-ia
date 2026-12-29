@@ -1,0 +1,62 @@
+{
+ "fabricante": "Phoenix Contact",
+ "modelos": {
+  "UT 2,5": {
+   "codigo": "3044076",
+   "secao": 2.5,
+   "i": 24,
+   "largura": 5.2,
+   "comprimento": 47.7,
+   "altura": 47.5,
+   "decapagem": 9,
+   "rosca": "M3",
+   "aperto": [
+    0.5,
+    0.6
+   ],
+   "fonte": "Phoenix Contact, ficha técnica UT 2,5, código 3044076, edição 2016/2017, páginas 2 a 5"
+  },
+  "UT 4": {
+   "codigo": "3044102",
+   "secao": 4,
+   "i": 32,
+   "largura": 6.2,
+   "comprimento": 47.7,
+   "altura": 47.5,
+   "decapagem": 9,
+   "rosca": "M3",
+   "aperto": [
+    0.6,
+    0.8
+   ],
+   "fonte": "Phoenix Contact, ficha técnica UT 4, código 3044102, edição 2016/2017, páginas 2 a 5"
+  },
+  "UT 35": {
+   "codigo": "3044225",
+   "secao": 35,
+   "i": 125,
+   "largura": 16,
+   "comprimento": 60.2,
+   "altura": 65.7,
+   "decapagem": 18,
+   "rosca": "M6",
+   "aperto": [
+    3.2,
+    3.7
+   ],
+   "fonte": "Phoenix Contact, ficha técnica UT 35, código 3044225, edição 2016/2017, páginas 2 a 5"
+  }
+ },
+ "acessorios": {
+  "ponte": "FBS 50-5",
+  "ponte_codigo": "3038930",
+  "ponte_fonte": "Phoenix Contact, ficha técnica UT 2,5, código 3044076, página 16",
+  "tampa": "D-UT 2,5/10",
+  "tampa_mm": 2.2,
+  "trava": "CLIPFIX 35",
+  "trava_mm": 9.5
+ },
+ "a_confirmar": [
+  "Dados dos bornes de terra UT 2,5-PE, UT 4-PE e UT 35-PE: adotada a largura do borne de passagem da mesma seção"
+ ]
+}

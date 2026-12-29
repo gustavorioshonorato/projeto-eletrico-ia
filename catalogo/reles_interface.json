@@ -1,0 +1,31 @@
+{
+ "tipo": "rele_interface",
+ "fabricante": "Finder",
+ "serie": "38",
+ "modelos": [
+  { "codigo": "38.51.7.024.0050", "reversiveis": 1, "i": 6, "i_pico": 10, "bobina": "24 Vcc", "i_bobina_ma": 10.4, "ligacao": "parafuso", "largura": 6.2, "altura": 87.8, "profundidade": 75.6 },
+  { "codigo": "38.51.0.024.0060", "reversiveis": 1, "i": 6, "i_pico": 10, "bobina": "24 Vca/Vcc", "i_bobina_ma": 12, "ligacao": "parafuso", "largura": 6.2, "altura": 87.8, "profundidade": 75.6 },
+  { "codigo": "38.61.7.024.0050", "reversiveis": 1, "i": 6, "i_pico": 10, "bobina": "24 Vcc", "i_bobina_ma": 10.4, "ligacao": "mola", "largura": 6.2, "altura": 93.6, "profundidade": 76 },
+  { "codigo": "38.61.0.024.0060", "reversiveis": 1, "i": 6, "i_pico": 10, "bobina": "24 Vca/Vcc", "i_bobina_ma": 12, "ligacao": "mola", "largura": 6.2, "altura": 93.6, "profundidade": 76 },
+  { "codigo": "38.01.7.024.0050", "reversiveis": 1, "i": 16, "i_pico": 30, "bobina": "24 Vcc", "i_bobina_ma": 19.5, "ligacao": "parafuso", "largura": 14, "altura": 91.1, "profundidade": 74.9 }
+ ],
+ "unidades": {
+  "reversiveis": "contatos reversíveis",
+  "i": "A, nominal em AC1",
+  "i_pico": "A, instantânea",
+  "i_bobina_ma": "mA em 24 V",
+  "largura": "mm",
+  "altura": "mm",
+  "profundidade": "mm, soma das duas cotas do desenho"
+ },
+ "fontes": {
+  "contatos": "Finder, Série 38, Relé modular de interface, catálogo em português, edição I-2026, páginas 1 e 4",
+  "bobina": "Finder, Série 38, Relé modular de interface, catálogo em português, edição I-2026, página 9",
+  "medidas": "Finder, Série 38, Relé modular de interface, catálogo em português, edição I-2026, página 13",
+  "códigos completos": "Finder, Série 38, Relé modular de interface, catálogo em português, edição I-2026, página 14"
+ },
+ "a_confirmar": [
+  "38.01 acima de 10 A: ligar os bornes em paralelo (21 com 11, 24 com 14 e 22 com 12)",
+  "Corrente do contato vale para carga resistiva. Para bobina de contator, ver AC15 e DC1 nas páginas 1 e 4"
+ ]
+}

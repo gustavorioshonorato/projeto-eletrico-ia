@@ -1,0 +1,104 @@
+{
+ "tipo": "inversor",
+ "fabricante": "WEG",
+ "serie": "WEG CFW500",
+ "modulo": "CFW500-IOS-PNP",
+ "modulos": {
+  "CFW500-IOS-PNP": {
+   "di_liga_em": "+24V",
+   "p0271": "fixo em 8",
+   "fonte": "Adendo CFW500-IOS-PNP, documento 10006459031/00, folha 1"
+  },
+  "CFW500-IOS": {
+   "di_liga_em": "0V",
+   "di_liga_em_p0271_8": "+24V",
+   "p0271": "de fábrica em 0, ajustável",
+   "fonte": "Guia de Instalação Rápida CFW500, documento 10007168908/00, Figura 5; P0271 no Manual de Programação, documento 10006739425"
+  }
+ },
+ "modelos": [
+  {
+   "codigo": "CFW500A02P6T4NB20C2",
+   "i": 2.6,
+   "cv": 1.5,
+   "disjuntor": "MPW18-3-U004",
+   "dj": 4.0,
+   "fio": 1.5,
+   "terra": 2.5
+  },
+  {
+   "codigo": "CFW500A04P3T4NB20C2",
+   "i": 4.3,
+   "cv": 2,
+   "disjuntor": "MPW18-3-D063",
+   "dj": 6.3,
+   "fio": 1.5,
+   "terra": 2.5
+  }
+ ],
+ "medidas": {
+  "largura": 75,
+  "altura": 189,
+  "profundidade": 150,
+  "furo_x": 50,
+  "furo_y": 175,
+  "parafuso": "M4",
+  "aperto_fixacao": 2,
+  "peso": 0.8
+ },
+ "livre": {
+  "acima": 15,
+  "abaixo": 40,
+  "frente": 30,
+  "lado": 10
+ },
+ "aperto": {
+  "forca": 0.5,
+  "terra": 0.5,
+  "controle": 0.5
+ },
+ "fio_controle": [
+  0.5,
+  1.5
+ ],
+ "separacao_controle_cm": 10,
+ "rendimento": 0.97,
+ "energizacoes_por_hora": 10,
+ "bornes": {
+  "1": "DI1",
+  "3": "DI2",
+  "5": "DI3",
+  "7": "DI4",
+  "9": "+24 V",
+  "11": "RL-NA",
+  "13": "RL-C",
+  "15": "RL-NF",
+  "17": "GND",
+  "2": "AO1",
+  "4": "GND",
+  "6": "AI1",
+  "8": "+10 V",
+  "10": "DO2",
+  "12": "GND",
+  "14": "A(-)",
+  "16": "B(+)",
+  "18": "GND 485"
+ },
+ "fontes": {
+  "modelos, disjuntores e fios": "WEG, Guia de Instalação Rápida CFW500, documento 10007168908/00, Tabela 5",
+  "medidas, fixação e espaço livre": "WEG, Guia de Instalação Rápida CFW500, documento 10007168908/00, Figuras 2 e 3",
+  "aperto dos bornes de força e terra": "WEG, Guia de Instalação Rápida CFW500, documento 10007168908/00, Tabela 2",
+  "controle: fio, aperto e separação": "WEG, Guia de Instalação Rápida CFW500, documento 10007168908/00, item 9.3.5 e Tabela 3",
+  "minidisjuntor não recomendado": "WEG, Guia de Instalação Rápida CFW500, documento 10007168908/00, item 9.2",
+  "rendimento e energizações por hora": "WEG, Guia de Instalação Rápida CFW500, documento 10007168908/00, item 11.1",
+  "bornes do módulo padrão": "WEG, Guia de Instalação Rápida CFW500, documento 10007168908/00, Figura 5",
+  "entradas digitais em +24 V": "WEG, Adendo CFW500-IOS-PNP, documento 10006459031/00, folha 1",
+  "parâmetros e chave DIP": "WEG, CFW500 Quick Setup Guide, documento 10003219660/00, folha 2"
+ },
+ "a_confirmar": [
+  "Corrente de entrada: calculada com FP 0,6, sem reator",
+  "Capacidade de interrupção do MPW18 em 380 V",
+  "Impedância mínima da rede",
+  "Ligação do CFW500-IOS com P0271 em 8: ver a figura do manual do usuário antes de usar"
+ ]
+}

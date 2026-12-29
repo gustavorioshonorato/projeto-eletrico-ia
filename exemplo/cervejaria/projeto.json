@@ -1,0 +1,1196 @@
+{
+ "obra": "Microcervejaria Serra do Lúpulo",
+ "cliente": "CLIENTE EXEMPLO",
+ "local": "MUNICÍPIO EXEMPLO",
+ "codigo": "MCL",
+ "carimbo": [
+  "GRH",
+  "ENGENHARIA",
+  "PROJETO DE EXEMPLO"
+ ],
+ "revisao": "0",
+ "data": "28/12/2026",
+ "rede": {
+  "tensao_v": 380,
+  "tensao_fn_v": 220,
+  "frequencia_hz": 60,
+  "icc_ka": 10,
+  "esquema": "TN-S"
+ },
+ "painel": {
+  "tag": "QCP-01"
+ },
+ "alimentador_m": 30,
+ "temperatura_c": 40,
+ "queda_max_pct": 4,
+ "modulo_inversor": "CFW500-IOS-PNP",
+ "circuitos": [
+  {
+   "n": 1,
+   "tag": "M1",
+   "equip": "MO-01",
+   "nome": "Moinho de malte",
+   "tipo": "direta",
+   "cv": 3,
+   "m": 14
+  },
+  {
+   "n": 2,
+   "tag": "M2",
+   "equip": "AG-102",
+   "nome": "Agitador mostura",
+   "tipo": "inversor",
+   "cv": 1.5,
+   "m": 10
+  },
+  {
+   "n": 3,
+   "tag": "M3",
+   "equip": "AG-103",
+   "nome": "Agitador fervura",
+   "tipo": "inversor",
+   "cv": 1.5,
+   "m": 9
+  },
+  {
+   "n": 4,
+   "tag": "M4",
+   "equip": "P-101",
+   "nome": "Bomba água quente",
+   "tipo": "direta",
+   "cv": 2,
+   "m": 13
+  },
+  {
+   "n": 5,
+   "tag": "M5",
+   "equip": "P-102",
+   "nome": "Bomba de mostura",
+   "tipo": "inversor",
+   "cv": 2,
+   "m": 10
+  },
+  {
+   "n": 6,
+   "tag": "M6",
+   "equip": "P-103",
+   "nome": "Bomba de mosto",
+   "tipo": "inversor",
+   "cv": 2,
+   "m": 12
+  },
+  {
+   "n": 7,
+   "tag": "M7",
+   "equip": "P-201",
+   "nome": "Bomba de glicol",
+   "tipo": "direta",
+   "cv": 2,
+   "m": 13
+  },
+  {
+   "n": 8,
+   "tag": "CH-01",
+   "equip": "CH-01",
+   "nome": "Chiller de glicol",
+   "tipo": "alimentador",
+   "kw": 6.5,
+   "fp": 0.85,
+   "m": 12
+  },
+  {
+   "n": 9,
+   "tag": "R1",
+   "equip": "TQ-101",
+   "nome": "Aquecimento água",
+   "tipo": "resistencia",
+   "kw": 24,
+   "m": 12
+  },
+  {
+   "n": 10,
+   "tag": "R2",
+   "equip": "TQ-103",
+   "nome": "Aquecimento fervura",
+   "tipo": "resistencia",
+   "kw": 36,
+   "m": 9
+  },
+  {
+   "n": 11,
+   "tag": "PS-01",
+   "equip": "PS-01",
+   "nome": "Fonte 24 Vcc",
+   "tipo": "fonte",
+   "kw": 0.27,
+   "fp": 0.95,
+   "m": 0
+  }
+ ],
+ "instrumentos": [
+  {
+   "tag": "LIT-101",
+   "funcao": "Nível de água quente",
+   "faixa": "0 a 1,2 mca",
+   "borne": "X3:1 a 3",
+   "cartao": "A1",
+   "canal": "AI1",
+   "fusivel": "F1"
+  },
+  {
+   "tag": "TT-101",
+   "funcao": "Temperatura de água quente",
+   "faixa": "0 a 100 °C",
+   "borne": "X3:4 a 6",
+   "cartao": "A1",
+   "canal": "AI2",
+   "fusivel": "F2"
+  },
+  {
+   "tag": "FIT-101",
+   "funcao": "Vazão de água quente",
+   "faixa": "0 a 6 m³/h",
+   "borne": "X3:7 a 9",
+   "cartao": "A1",
+   "canal": "AI3",
+   "fusivel": "F3"
+  },
+  {
+   "tag": "TT-102",
+   "funcao": "Temperatura da mostura",
+   "faixa": "0 a 100 °C",
+   "borne": "X3:10 a 12",
+   "cartao": "A1",
+   "canal": "AI4",
+   "fusivel": "F4"
+  },
+  {
+   "tag": "LIT-103",
+   "funcao": "Nível da fervura",
+   "faixa": "0 a 1,2 mca",
+   "borne": "X3:13 a 15",
+   "cartao": "A1",
+   "canal": "AI5",
+   "fusivel": "F5"
+  },
+  {
+   "tag": "TT-103",
+   "funcao": "Temperatura da fervura",
+   "faixa": "0 a 120 °C",
+   "borne": "X3:16 a 18",
+   "cartao": "A1",
+   "canal": "AI6",
+   "fusivel": "F6"
+  },
+  {
+   "tag": "TT-104",
+   "funcao": "Mosto após o trocador",
+   "faixa": "0 a 50 °C",
+   "borne": "X3:19 a 21",
+   "cartao": "A1",
+   "canal": "AI7",
+   "fusivel": "F7"
+  },
+  {
+   "tag": "TT-201",
+   "funcao": "Fermentador 1",
+   "faixa": "-5 a 40 °C",
+   "borne": "X3:22 a 24",
+   "cartao": "A1",
+   "canal": "AI8",
+   "fusivel": "F8"
+  },
+  {
+   "tag": "TT-202",
+   "funcao": "Fermentador 2",
+   "faixa": "-5 a 40 °C",
+   "borne": "X3:25 a 27",
+   "cartao": "A2",
+   "canal": "AI9",
+   "fusivel": "F9"
+  },
+  {
+   "tag": "TT-203",
+   "funcao": "Fermentador 3",
+   "faixa": "-5 a 40 °C",
+   "borne": "X3:28 a 30",
+   "cartao": "A2",
+   "canal": "AI10",
+   "fusivel": "F10"
+  },
+  {
+   "tag": "TT-204",
+   "funcao": "Fermentador 4",
+   "faixa": "-5 a 40 °C",
+   "borne": "X3:31 a 33",
+   "cartao": "A2",
+   "canal": "AI11",
+   "fusivel": "F11"
+  },
+  {
+   "tag": "TT-205",
+   "funcao": "Glicol na saída do chiller",
+   "faixa": "-20 a 40 °C",
+   "borne": "X3:34 a 36",
+   "cartao": "A2",
+   "canal": "AI12",
+   "fusivel": "F12"
+  }
+ ],
+ "agrupamento": 0.72,
+ "io": {
+  "entradas": [
+   {
+    "ponto": "DI1",
+    "pino": "CLP-01:DI1",
+    "funcao": "Moinho ligado",
+    "origem": "K1:14",
+    "fio": "301"
+   },
+   {
+    "ponto": "DI2",
+    "pino": "CLP-01:DI2",
+    "funcao": "Bomba P-101 ligada",
+    "origem": "K4:14",
+    "fio": "302"
+   },
+   {
+    "ponto": "DI3",
+    "pino": "CLP-01:DI3",
+    "funcao": "Bomba de glicol ligada",
+    "origem": "K7:14",
+    "fio": "303"
+   },
+   {
+    "ponto": "DI4",
+    "pino": "CLP-01:DI4",
+    "funcao": "Disjuntor do moinho normal",
+    "origem": "QM1:24",
+    "fio": "304"
+   },
+   {
+    "ponto": "DI5",
+    "pino": "CLP-01:DI5",
+    "funcao": "Disjuntor da P-101 normal",
+    "origem": "QM4:24",
+    "fio": "305"
+   },
+   {
+    "ponto": "DI6",
+    "pino": "CLP-01:DI6",
+    "funcao": "Disjuntor da P-201 normal",
+    "origem": "QM7:24",
+    "fio": "306"
+   },
+   {
+    "ponto": "DI7",
+    "pino": "CLP-01:DI7",
+    "funcao": "Inversor AG-102 energizado",
+    "origem": "K2:14",
+    "fio": "307"
+   },
+   {
+    "ponto": "DI8",
+    "pino": "CLP-01:DI8",
+    "funcao": "Inversor AG-103 energizado",
+    "origem": "K3:14",
+    "fio": "308"
+   },
+   {
+    "ponto": "DI9",
+    "pino": "CLP-01:DI9",
+    "funcao": "Inversor P-102 energizado",
+    "origem": "K5:14",
+    "fio": "309"
+   },
+   {
+    "ponto": "DI10",
+    "pino": "CLP-01:DI10",
+    "funcao": "Inversor P-103 energizado",
+    "origem": "K6:14",
+    "fio": "310"
+   },
+   {
+    "ponto": "DI11",
+    "pino": "CLP-01:DI11",
+    "funcao": "INV2 sem falha",
+    "origem": "INV2:11",
+    "fio": "311"
+   },
+   {
+    "ponto": "DI12",
+    "pino": "CLP-01:DI12",
+    "funcao": "INV3 sem falha",
+    "origem": "INV3:11",
+    "fio": "312"
+   },
+   {
+    "ponto": "DI13",
+    "pino": "CLP-01:DI13",
+    "funcao": "INV5 sem falha",
+    "origem": "INV5:11",
+    "fio": "313"
+   },
+   {
+    "ponto": "DI14",
+    "pino": "CLP-01:DI14",
+    "funcao": "INV6 sem falha",
+    "origem": "INV6:11",
+    "fio": "314"
+   },
+   {
+    "ponto": "DI15",
+    "pino": "CLP-01:DI15",
+    "funcao": "Aquecimento TQ-101 ligado",
+    "origem": "K9:14",
+    "fio": "315"
+   },
+   {
+    "ponto": "DI16",
+    "pino": "CLP-01:DI16",
+    "funcao": "Aquecimento TQ-103 ligado",
+    "origem": "K10:14",
+    "fio": "316"
+   },
+   {
+    "ponto": "DI17",
+    "pino": "CLP-01:DI17",
+    "funcao": "Nível e temperatura de R1 normais",
+    "origem": "X2:2",
+    "fio": "317"
+   },
+   {
+    "ponto": "DI18",
+    "pino": "CLP-01:DI18",
+    "funcao": "Nível e temperatura de R2 normais",
+    "origem": "X2:4",
+    "fio": "318"
+   },
+   {
+    "ponto": "DI19",
+    "pino": "CLP-01:DI19",
+    "funcao": "Chiller sem falha",
+    "origem": "X2:6",
+    "fio": "319"
+   },
+   {
+    "ponto": "DI20",
+    "pino": "CLP-01:DI20",
+    "funcao": "Segurança armada",
+    "origem": "KS-01:34",
+    "fio": "320"
+   },
+   {
+    "ponto": "DI21",
+    "pino": "CLP-01:DI21",
+    "funcao": "Protetor de surto normal",
+    "origem": "DPS:12",
+    "fio": "321"
+   },
+   {
+    "ponto": "DI22",
+    "pino": "CLP-01:DI22",
+    "funcao": "Fases presentes e em ordem",
+    "origem": "RF-01:24",
+    "fio": "322"
+   }
+  ],
+  "saidas": [
+   {
+    "ponto": "DO1",
+    "pino": "A4:DO1",
+    "funcao": "Liga moinho",
+    "rele": "KA1",
+    "destino": "K1:A1",
+    "fio": "401"
+   },
+   {
+    "ponto": "DO2",
+    "pino": "A4:DO2",
+    "funcao": "Liga bomba P-101",
+    "rele": "KA2",
+    "destino": "K4:A1",
+    "fio": "402"
+   },
+   {
+    "ponto": "DO3",
+    "pino": "A4:DO3",
+    "funcao": "Liga bomba de glicol",
+    "rele": "KA3",
+    "destino": "K7:A1",
+    "fio": "403"
+   },
+   {
+    "ponto": "DO4",
+    "pino": "A4:DO4",
+    "funcao": "Liga aquecimento TQ-101",
+    "rele": "KA4",
+    "destino": "K9:A1",
+    "fio": "404"
+   },
+   {
+    "ponto": "DO5",
+    "pino": "A4:DO5",
+    "funcao": "Liga aquecimento TQ-103",
+    "rele": "KA5",
+    "destino": "K10:A1",
+    "fio": "405"
+   },
+   {
+    "ponto": "DO6",
+    "pino": "A4:DO6",
+    "funcao": "Partida INV2",
+    "rele": "KA6",
+    "destino": "INV2:1",
+    "fio": "406"
+   },
+   {
+    "ponto": "DO7",
+    "pino": "A4:DO7",
+    "funcao": "Partida INV3",
+    "rele": "KA7",
+    "destino": "INV3:1",
+    "fio": "407"
+   },
+   {
+    "ponto": "DO8",
+    "pino": "A4:DO8",
+    "funcao": "Partida INV5",
+    "rele": "KA8",
+    "destino": "INV5:1",
+    "fio": "408"
+   },
+   {
+    "ponto": "DO9",
+    "pino": "A4:DO9",
+    "funcao": "Partida INV6",
+    "rele": "KA9",
+    "destino": "INV6:1",
+    "fio": "409"
+   },
+   {
+    "ponto": "DO10",
+    "pino": "A4:DO10",
+    "funcao": "Habilita chiller",
+    "rele": "KA10",
+    "destino": "X2:7 e 8",
+    "fio": "410"
+   },
+   {
+    "ponto": "DO11",
+    "pino": "A4:DO11",
+    "funcao": "XV-201, glicol do fermentador 1",
+    "rele": "KA11",
+    "destino": "X2:9 e 10",
+    "fio": "411"
+   },
+   {
+    "ponto": "DO12",
+    "pino": "A4:DO12",
+    "funcao": "XV-202, glicol do fermentador 2",
+    "rele": "KA12",
+    "destino": "X2:11 e 12",
+    "fio": "412"
+   },
+   {
+    "ponto": "DO13",
+    "pino": "A4:DO13",
+    "funcao": "XV-203, glicol do fermentador 3",
+    "rele": "KA13",
+    "destino": "X2:13 e 14",
+    "fio": "413"
+   },
+   {
+    "ponto": "DO14",
+    "pino": "A4:DO14",
+    "funcao": "XV-204, glicol do fermentador 4",
+    "rele": "KA14",
+    "destino": "X2:15 e 16",
+    "fio": "414"
+   },
+   {
+    "ponto": "DO15",
+    "pino": "A4:DO15",
+    "funcao": "XV-101, saída da água quente",
+    "rele": "KA15",
+    "destino": "X2:17 e 18",
+    "fio": "415"
+   },
+   {
+    "ponto": "DO16",
+    "pino": "A4:DO16",
+    "funcao": "XV-102, saída da mostura",
+    "rele": "KA16",
+    "destino": "X2:19 e 20",
+    "fio": "416"
+   },
+   {
+    "ponto": "DO17",
+    "pino": "A5:DO17",
+    "funcao": "XV-103, saída da fervura",
+    "rele": "KA17",
+    "destino": "X2:21 e 22",
+    "fio": "417"
+   },
+   {
+    "ponto": "DO18",
+    "pino": "A5:DO18",
+    "funcao": "XV-211, entrada do fermentador 1",
+    "rele": "KA18",
+    "destino": "X2:23 e 24",
+    "fio": "418"
+   },
+   {
+    "ponto": "DO19",
+    "pino": "A5:DO19",
+    "funcao": "XV-212, entrada do fermentador 2",
+    "rele": "KA19",
+    "destino": "X2:25 e 26",
+    "fio": "419"
+   },
+   {
+    "ponto": "DO20",
+    "pino": "A5:DO20",
+    "funcao": "XV-213, entrada do fermentador 3",
+    "rele": "KA20",
+    "destino": "X2:27 e 28",
+    "fio": "420"
+   },
+   {
+    "ponto": "DO21",
+    "pino": "A5:DO21",
+    "funcao": "XV-214, entrada do fermentador 4",
+    "rele": "KA21",
+    "destino": "X2:29 e 30",
+    "fio": "421"
+   },
+   {
+    "ponto": "DO22",
+    "pino": "A5:DO22",
+    "funcao": "Alarme geral",
+    "rele": "KA22",
+    "destino": "H4:X1",
+    "fio": "422"
+   },
+   {
+    "ponto": "DO23",
+    "pino": "A5:DO23",
+    "funcao": "Abre QM1, DJ9 e DJ10 se o contator colar",
+    "rele": "KA23",
+    "destino": "BA1, BA9 e BA10",
+    "fio": "423"
+   }
+  ],
+  "analogicas": [
+   {
+    "ponto": "AO1",
+    "pino": "A3:AO1",
+    "funcao": "Velocidade AG-102",
+    "destino": "INV2:6",
+    "fio": "701"
+   },
+   {
+    "ponto": "AO2",
+    "pino": "A3:AO2",
+    "funcao": "Velocidade AG-103",
+    "destino": "INV3:6",
+    "fio": "702"
+   },
+   {
+    "ponto": "AO3",
+    "pino": "A3:AO3",
+    "funcao": "Velocidade P-102",
+    "destino": "INV5:6",
+    "fio": "703"
+   },
+   {
+    "ponto": "AO4",
+    "pino": "A3:AO4",
+    "funcao": "Velocidade P-103",
+    "destino": "INV6:6",
+    "fio": "704"
+   },
+   {
+    "ponto": "AO5",
+    "pino": "A3:AO5",
+    "funcao": "Potência R1",
+    "destino": "RES9:IN+",
+    "fio": "705"
+   },
+   {
+    "ponto": "AO6",
+    "pino": "A3:AO6",
+    "funcao": "Potência R2",
+    "destino": "RES10:IN+",
+    "fio": "706"
+   }
+  ]
+ },
+ "valvulas": [
+  {
+   "tag": "XV-201",
+   "funcao": "Glicol do fermentador 1",
+   "rele": "KA11",
+   "bornes": [
+    9,
+    10
+   ]
+  },
+  {
+   "tag": "XV-202",
+   "funcao": "Glicol do fermentador 2",
+   "rele": "KA12",
+   "bornes": [
+    11,
+    12
+   ]
+  },
+  {
+   "tag": "XV-203",
+   "funcao": "Glicol do fermentador 3",
+   "rele": "KA13",
+   "bornes": [
+    13,
+    14
+   ]
+  },
+  {
+   "tag": "XV-204",
+   "funcao": "Glicol do fermentador 4",
+   "rele": "KA14",
+   "bornes": [
+    15,
+    16
+   ]
+  },
+  {
+   "tag": "XV-101",
+   "funcao": "Saída da água quente",
+   "rele": "KA15",
+   "bornes": [
+    17,
+    18
+   ]
+  },
+  {
+   "tag": "XV-102",
+   "funcao": "Saída da mostura",
+   "rele": "KA16",
+   "bornes": [
+    19,
+    20
+   ]
+  },
+  {
+   "tag": "XV-103",
+   "funcao": "Saída da fervura",
+   "rele": "KA17",
+   "bornes": [
+    21,
+    22
+   ]
+  },
+  {
+   "tag": "XV-211",
+   "funcao": "Entrada do fermentador 1",
+   "rele": "KA18",
+   "bornes": [
+    23,
+    24
+   ]
+  },
+  {
+   "tag": "XV-212",
+   "funcao": "Entrada do fermentador 2",
+   "rele": "KA19",
+   "bornes": [
+    25,
+    26
+   ]
+  },
+  {
+   "tag": "XV-213",
+   "funcao": "Entrada do fermentador 3",
+   "rele": "KA20",
+   "bornes": [
+    27,
+    28
+   ]
+  },
+  {
+   "tag": "XV-214",
+   "funcao": "Entrada do fermentador 4",
+   "rele": "KA21",
+   "bornes": [
+    29,
+    30
+   ]
+  }
+ ],
+ "redes": {
+  "BL1, BL2, BL3, BN": "barramento depois do QG",
+  "REDE-L1, REDE-L2, REDE-L3, REDE-N": "entrada",
+  "PE": "terra",
+  "+24V": "saída da fonte PS-01",
+  "0V": "zero da fonte",
+  "+24S": "positivo depois do relé de segurança KS-01",
+  "+24S-F27": "positivo seguro do chiller e do glicol, KA10 a KA14",
+  "+24S-F28": "positivo seguro das válvulas de processo, KA15 a KA21"
+ },
+ "fios": {
+  "1L1, 1L2, 1L3": "circuito 1 depois da proteção",
+  "1T1, 1T2, 1T3": "depois do contator",
+  "1U, 1V, 1W": "saída do inversor ou do relé de estado sólido",
+  "301 a 324": "entradas digitais",
+  "401 a 422": "saída do CLP até o relé",
+  "501 a 522": "contato do relé até a carga",
+  "601 a 612": "sinal 4-20 mA",
+  "651 a 662": "positivo da malha depois do fusível",
+  "701 a 706": "saída analógica",
+  "801 em diante": "segurança"
+ },
+ "comando": [
+  "KS-01: relé de segurança com 2 canais. Cada canal tem em série EM (porta), EM-02 (moinho), EM-03 (plataforma) e SM-01 (tampa do moinho). Rearme S0 com NF 21-22 de todos os contatores em série",
+  "KS-01 13-14 e 23-24 em série, depois RF-01 11-14 (falta e sequência de fase), formam +24S; 33-34 vai a DI20",
+  "K1, K4, K7: +24S > QM 13-14 > KA 11-14 > bobina",
+  "K9 e K10: +24S > LSL > TSH > KA 11-14 > bobina. Sem água ou com bainha quente, a resistência desliga sem depender do CLP",
+  "K2, K3, K5, K6: bobina direta em +24S; partida pelo KA 11-14 em INV:1",
+  "KA10 (chiller): +24S-F27 > K7 23-24 > KA10 11-14 > X2:7. Sem bomba de glicol, sem chiller. KA11 a KA14: +24S-F27. KA15 a KA21: +24S-F28. KA22 (alarme) e KA23: +24V-F24",
+  "KA23 11-14 > BA1, BA9 e BA10 (bobinas de abertura em QM1, DJ9 e DJ10): segunda barreira para contator colado",
+  "CLP: ao perder DI20, DI22, um QM ou uma permissão, zera as saídas; nada parte no rearme, só com nova ordem na IHM",
+  "H1 painel energizado, H2 comando armado (+24S), H3 emergência ou sem rearme, H4 alarme geral (KA22)",
+  "F21 CLP e cartões, F22 IHM e rede, F23 malhas, F24 contatores e saídas (6 A), F25 segurança, F26 ventilação: saem de +24V. F27 e F28 (2 A) saem de +24S",
+  "Cabos: W01 a W11 força; W21 a W32 instrumentos, 2x0,5 mm² blindado; W41 a W55 como antes; W56 LSL-101, W57 LSL-103 (2x1 mm²); W58 EM-02, W59 EM-03, W60 SM-01 (4x1 mm²)"
+ ],
+ "geometria": {
+  "centro_mm": {
+   "MO-01": [
+    560,
+    1810
+   ],
+   "TQ-101": [
+    980,
+    4330
+   ],
+   "TQ-102": [
+    2480,
+    4330
+   ],
+   "TQ-103": [
+    3980,
+    4330
+   ],
+   "P-101": [
+    980,
+    2550
+   ],
+   "P-103": [
+    2480,
+    2550
+   ],
+   "P-102": [
+    4480,
+    2550
+   ],
+   "QCP-01": [
+    5300,
+    830
+   ],
+   "FV-01": [
+    5850,
+    4350
+   ],
+   "FV-02": [
+    7500,
+    4350
+   ],
+   "FV-03": [
+    5850,
+    2450
+   ],
+   "FV-04": [
+    7500,
+    2450
+   ],
+   "CH-01": [
+    8875,
+    4350
+   ],
+   "TP-01": [
+    1930,
+    1680
+   ],
+   "P-201": [
+    8780,
+    3100
+   ],
+   "EM-02": [
+    1050,
+    1450
+   ],
+   "EM-03": [
+    3250,
+    3340
+   ]
+  },
+  "piso_mm": [
+   9900,
+   6300
+  ],
+  "plataforma": "x 200 a 4900, y 3300 a 5200, topo em 940",
+  "tanques_brassagem": "diâmetro 1150, 1250 e 1300; base em 1140; altura 1150 mais tampo 190",
+  "fermentadores": "diâmetro 1220; cilindro de 900 a 2400; cone até 330",
+  "eletrocalha": "300 x 100 mm com septo: 200 mm para força em camada única (sustenta o fator 0,72) e 100 mm para sinal. EC-1 sai da caixa de transição (piso + 2180) em x 5280, sobe a 2850 e segue em y até 4640. W01 chega por eletroduto próprio E-00",
+  "painel": "1200 x 1900 x 420 mm, base de 100 mm, frente em y 620",
+  "origem": "mesmas medidas de modelo3d.py"
+ },
+ "folhas": [
+  {
+   "titulo": "Capa",
+   "assunto": "Documentos gerais",
+   "projetista": "coordenador"
+  },
+  {
+   "titulo": "Índice de folhas 1",
+   "assunto": "Documentos gerais",
+   "projetista": "coordenador"
+  },
+  {
+   "titulo": "Índice de folhas 2",
+   "assunto": "Documentos gerais",
+   "projetista": "coordenador"
+  },
+  {
+   "titulo": "Simbologia e numeração",
+   "assunto": "Documentos gerais",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "P&ID - brassagem e fermentação",
+   "assunto": "Processo e instrumentação",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "Arquitetura de automação",
+   "assunto": "Processo e instrumentação",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "Índice de instrumentos",
+   "assunto": "Processo e instrumentação",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "Matriz de causa e efeito",
+   "assunto": "Processo e instrumentação",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "IHM - telas",
+   "assunto": "Processo e instrumentação",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "Quadro de cargas",
+   "assunto": "Cálculos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Curto-circuito e seletividade",
+   "assunto": "Cálculos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Diagrama unifilar",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Força - entrada e medição",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Força - partidas diretas",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Força - inversores",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Inversor - ligação dos bornes",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Inversor - montagem e parâmetros",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Força - aquecimento e chiller",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Comando - segurança e emergência",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Comando - contatores",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Distribuição 24 Vcc",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "CLP - entradas digitais 1",
+   "assunto": "Diagramas elétricos",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "CLP - entradas digitais 2",
+   "assunto": "Diagramas elétricos",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "CLP - saídas digitais 1",
+   "assunto": "Diagramas elétricos",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "CLP - saídas digitais 2",
+   "assunto": "Diagramas elétricos",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "CLP - malhas da brassagem",
+   "assunto": "Diagramas elétricos",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "CLP - malhas da fermentação",
+   "assunto": "Diagramas elétricos",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "CLP - saídas analógicas",
+   "assunto": "Diagramas elétricos",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "Bornes X1 - força",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Bornes X2 - digitais",
+   "assunto": "Diagramas elétricos",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "Bornes X3 - 4-20 mA",
+   "assunto": "Diagramas elétricos",
+   "projetista": "automacao"
+  },
+  {
+   "titulo": "Bornes - peças e montagem",
+   "assunto": "Diagramas elétricos",
+   "projetista": "forca"
+  },
+  {
+   "titulo": "Painel - placa de montagem",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Painel - trilhos ampliados",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Painel - partidas fio a fio",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Painel - porta por fora",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Painel - porta por dentro",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Painel - furação da porta",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Painel - vistas e corte",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Painel - entrada de cabos",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Painel - trilho e furação da placa",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Painel - dispositivos e terra",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Painel - plaquetas",
+   "assunto": "Painel",
+   "projetista": "painel"
+  },
+  {
+   "titulo": "Planta - equipamentos",
+   "assunto": "Campo e montagem",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Planta - eletrocalhas",
+   "assunto": "Campo e montagem",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Eletrocalhas - suportes",
+   "assunto": "Campo e montagem",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Campo - ligação dos motores",
+   "assunto": "Campo e montagem",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Campo - montagem de temperatura",
+   "assunto": "Campo e montagem",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Campo - montagem de nível e vazão",
+   "assunto": "Campo e montagem",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Campo - válvulas",
+   "assunto": "Campo e montagem",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Aterramento",
+   "assunto": "Campo e montagem",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Lista de cabos 1",
+   "assunto": "Listas",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Lista de cabos 2",
+   "assunto": "Listas",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Resumo de cabos e eletrodutos",
+   "assunto": "Listas",
+   "projetista": "campo"
+  },
+  {
+   "titulo": "Materiais - painel 1",
+   "assunto": "Listas",
+   "projetista": "coordenador"
+  },
+  {
+   "titulo": "Materiais - painel 2",
+   "assunto": "Listas",
+   "projetista": "coordenador"
+  },
+  {
+   "titulo": "Materiais - painel 3",
+   "assunto": "Listas",
+   "projetista": "coordenador"
+  },
+  {
+   "titulo": "Materiais - campo 1",
+   "assunto": "Listas",
+   "projetista": "coordenador"
+  },
+  {
+   "titulo": "Materiais - campo 2",
+   "assunto": "Listas",
+   "projetista": "coordenador"
+  },
+  {
+   "titulo": "Testes antes de ligar",
+   "assunto": "Comissionamento",
+   "projetista": "coordenador"
+  }
+ ],
+ "donos": {
+  "forca": "polos de força, cargas, X1; bobinas K; contatos 13-14 de QM; NF 21-22 dos K (realimentação do KS-01); KS-01, EM, S0, H1 a H3; contatos 11-14 de KA1 a KA9; INV:1; termostatos TSH em série (a rede depois do TSH-101 se chama 317 e a depois do TSH-103 se chama 318); PS-01, F21 a F25 e alimentação de CLP, cartões, IHM, SW-01 e PM-01; LSL-101 e LSL-103 em série com os TSH; EM-02, EM-03 e SM-01 nos canais do KS-01; RF-01 (alimentação e 11-14); BA1, BA9, BA10; FU9 e FU10 entre contator e RES; F27 e F28",
+  "automacao": "bobinas KA1 a KA23; contatos 11-14 de KA10 a KA22, válvulas, habilitação do chiller e H4; entradas DI com NA 13-14 dos K, NA 23-24 dos QM, relé de falha dos INV, KS-01 33-34, DPS 11-12, RF-01 21-24; DI17 e DI18 chegam pelas redes 317 e 318; F1 a F12, instrumentos, cartões A1 a A3, INV:6 e RES:IN+; X2 e X3; K7 23-24 no chiller; KA23 11-14 leva a rede 523 até BA1, BA9 e BA10 (bobinas com a força)",
+  "painel": "só vistas, sem circuito",
+  "campo": "só vistas, sem circuito"
+ },
+ "pinos_carga": "motores: M1:U, M1:V, M1:W, M1:PE; resistências e chiller: R1:1, R1:2, R1:3, R1:PE; inversor e relé de estado sólido: INV2:R/S/T entrada, INV2:U/V/W saída (RES9 igual)",
+ "fator_dj_temperatura": 0.9,
+ "logica_entradas": "1 = normal ou ligado. Fio partido vale 0 e gera alarme.",
+ "terminais": {
+  "TSH": "11 e 12, contato NF",
+  "LSL": "13 e 14, contato NA que fecha com água",
+  "XV": "A1 e A2",
+  "CH-01 falha": "11 e 12, contato que abre na falha",
+  "CH-01 habilita": "E+ e E-",
+  "motores": "U, V, W e PE em todas as folhas",
+  "PM-01": "V1 V2 V3 VN, I1 I2 I3 IN",
+  "EM, EM-02, EM-03, SM-01": "11-12 e 21-22, dois NF",
+  "QM": "13-14 na bobina, 23-24 no CLP",
+  "K7": "13-14 no CLP, 23-24 no chiller, 21-22 na realimentação",
+  "RF-01": "L1 L2 L3; 11-14 em +24S; 21-24 em DI22",
+  "BA1, BA9, BA10": "C1 e C2"
+ },
+ "bornes_x2": {
+  "1 e 2": "permissão de R1 (LSL-101 e TSH-101 em série: +24S > X2:31 LSL-101 X2:32 > X2:1 TSH-101 X2:2 > rede 317)",
+  "3 e 4": "permissão de R2 (+24S > X2:33 LSL-103 X2:34 > X2:3 TSH-103 X2:4 > rede 318)",
+  "5 a 30": "como antes",
+  "31 e 32": "LSL-101",
+  "33 e 34": "LSL-103",
+  "35 a 38": "EM-02, canal 1 e canal 2",
+  "39 a 42": "EM-03, canal 1 e canal 2",
+  "43 a 46": "SM-01, canal 1 e canal 2",
+  "47 e 48": "reserva"
+ },
+ "ajustes": {
+  "TSH-101": "105 °C na bainha de R1",
+  "TSH-103": "125 °C na bainha de R2",
+  "LSL-101 e LSL-103": "abrem 100 mm acima do topo da resistência"
+ },
+ "nomes": {
+  "TP-01": "trocador de placas (era TC-01)",
+  "HT1 a HT6": "hastes de aterramento",
+  "RV1 a RV3": "furos reserva da flange"
+ },
+ "barra_terra": "BPE, 20 furos M8: 18 é o anel enterrado de 50 mm² (terminal com furo M8), 19 é a eletrocalha de 16 mm², 20 é a ligação única 0 V e terra da fonte. BPE-2 (12 furos) junto ao DPS, ligada à BPE por 16 mm², recebe o DPS e o S2 dos TC, para o trecho do DPS ficar abaixo de 0,5 m",
+ "autor": "Gustavo Rios Honorato",
+ "logo": "logo.json"
+}

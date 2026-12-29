@@ -1,0 +1,33 @@
+{
+ "tipo": "fonte",
+ "fabricante": "Siemens",
+ "serie": "SITOP PSU100S e LOGO!Power, 24 Vcc",
+ "modelos": [
+  { "codigo": "6EP1332-2BA20", "linha": "SITOP PSU100S", "v_saida": 24, "i": 2.5, "i_max_45c": 3, "i_entrada_230v": 0.74, "perda_w": 10, "rendimento": 0.85, "largura": 32.5, "altura": 125, "profundidade": 120, "peso": 0.32 },
+  { "codigo": "6EP1333-2BA20", "linha": "SITOP PSU100S", "v_saida": 24, "i": 5, "i_max_45c": 6, "i_entrada_230v": 1.36, "perda_w": 16, "rendimento": 0.88, "largura": 50, "altura": 125, "profundidade": 120, "peso": 0.5 },
+  { "codigo": "6EP1334-2BA20", "linha": "SITOP PSU100S", "v_saida": 24, "i": 10, "i_max_45c": 12, "i_entrada_230v": 1.91, "perda_w": 25, "rendimento": 0.9, "largura": 70, "altura": 125, "profundidade": 120, "peso": 0.8 },
+  { "codigo": "6EP1336-2BA10", "linha": "SITOP PSU100S", "v_saida": 24, "i": 20, "i_max_45c": 24, "i_entrada_230v": 3.5, "perda_w": 53, "rendimento": 0.9, "largura": 115, "altura": 145, "profundidade": 150, "peso": 2.4 },
+  { "codigo": "6EP3332-6SB00-0AY0", "linha": "LOGO!Power", "v_saida": 24, "i": 2.5, "i_entrada_230v": 0.66, "perda_w": 7, "rendimento": 0.896, "largura": 54, "altura": 90, "profundidade": 53, "peso": 0.2 },
+  { "codigo": "6EP3333-6SB00-0AY0", "linha": "LOGO!Power", "v_saida": 24, "i": 4, "i_entrada_230v": 0.97, "perda_w": 11.7, "rendimento": 0.891, "largura": 72, "altura": 90, "profundidade": 53, "peso": 0.29 }
+ ],
+ "unidades": {
+  "v_saida": "Vcc",
+  "i": "A, nominal",
+  "i_max_45c": "A, até 45 °C",
+  "i_entrada_230v": "A em 230 Vca",
+  "perda_w": "W, na saída nominal",
+  "rendimento": "0 a 1",
+  "largura": "mm",
+  "altura": "mm",
+  "profundidade": "mm",
+  "peso": "kg"
+ },
+ "fontes": {
+  "todos os dados": "Siemens, Data sheet de cada código, emitido pelo Industry Mall em 12/2026, páginas 1 a 3"
+ },
+ "a_confirmar": [
+  "Entrada das SITOP: 85 a 132 ou 170 a 264 Vca (176 a 264 no modelo de 20 A), com troca automática. Não ligar em 380 V",
+  "Espaço livre em volta da fonte: ver a página 3 da folha de dados de cada código",
+  "Acima de 45 °C a sobra de corrente das SITOP acaba, e acima de 60 °C a corrente cai"
+ ]
+}

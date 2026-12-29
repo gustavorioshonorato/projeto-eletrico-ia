@@ -1,0 +1,34 @@
+{
+ "tipo": "clp",
+ "fabricante": "Siemens",
+ "serie": "SIMATIC S7-1200",
+ "modelos": [
+  { "codigo": "6ES7211-1AE40-0XB0", "modelo": "CPU 1211C DC/DC/DC", "di": 6, "do": 4, "saida": "transistor 24 Vcc", "ai": 2, "ao": 0, "alimentacao": "24 Vcc", "perda_w": 8, "largura": 90, "altura": 100, "profundidade": 75, "peso": 0.37, "i_24v_ma": 300 },
+  { "codigo": "6ES7212-1AE40-0XB0", "modelo": "CPU 1212C DC/DC/DC", "di": 8, "do": 6, "saida": "transistor 24 Vcc", "ai": 2, "ao": 0, "alimentacao": "24 Vcc", "perda_w": 9, "largura": 90, "altura": 100, "profundidade": 75, "peso": 0.37, "i_24v_ma": 400 },
+  { "codigo": "6ES7212-1BE40-0XB0", "modelo": "CPU 1212C AC/DC/relay", "di": 8, "do": 6, "saida": "relé", "ai": 2, "ao": 0, "alimentacao": "85 a 264 Vca", "perda_w": 11, "largura": 90, "altura": 100, "profundidade": 75, "peso": 0.425 },
+  { "codigo": "6ES7214-1AG40-0XB0", "modelo": "CPU 1214C DC/DC/DC", "di": 14, "do": 10, "saida": "transistor 24 Vcc", "ai": 2, "ao": 0, "alimentacao": "24 Vcc", "perda_w": 12, "largura": 110, "altura": 100, "profundidade": 75, "peso": 0.415, "i_24v_ma": 500 },
+  { "codigo": "6ES7214-1BG40-0XB0", "modelo": "CPU 1214C AC/DC/relay", "di": 14, "do": 10, "saida": "relé", "ai": 2, "ao": 0, "alimentacao": "85 a 264 Vca", "perda_w": 14, "largura": 110, "altura": 100, "profundidade": 75, "peso": 0.455 },
+  { "codigo": "6ES7214-1HG40-0XB0", "modelo": "CPU 1214C DC/DC/relay", "di": 14, "do": 10, "saida": "relé", "ai": 2, "ao": 0, "alimentacao": "24 Vcc", "perda_w": 12, "largura": 110, "altura": 100, "profundidade": 75, "peso": 0.435, "i_24v_ma": 500 },
+  { "codigo": "6ES7215-1AG40-0XB0", "modelo": "CPU 1215C DC/DC/DC", "di": 14, "do": 10, "saida": "transistor 24 Vcc", "ai": 2, "ao": 2, "alimentacao": "24 Vcc", "perda_w": 12, "largura": 130, "altura": 100, "profundidade": 75, "peso": 0.5, "i_24v_ma": 500 },
+  { "codigo": "6ES7215-1BG40-0XB0", "modelo": "CPU 1215C AC/DC/relay", "di": 14, "do": 10, "saida": "relé", "ai": 2, "ao": 2, "alimentacao": "85 a 265 Vca", "perda_w": 14, "largura": 130, "altura": 100, "profundidade": 75, "peso": 0.55 }
+ ],
+ "unidades": {
+  "di": "entradas digitais 24 Vcc",
+  "do": "saídas digitais",
+  "ai": "entradas analógicas 0-10 V",
+  "ao": "saídas analógicas",
+  "perda_w": "W, típica",
+  "i_24v_ma": "mA, só a CPU",
+  "largura": "mm",
+  "altura": "mm",
+  "profundidade": "mm",
+  "peso": "kg"
+ },
+ "fontes": {
+  "todos os dados": "Siemens, Data sheet de cada código, firmware V4.7, emitido pelo Industry Mall em 12/2026, páginas 1 a 3 e 7"
+ },
+ "a_confirmar": [
+  "As entradas analógicas da CPU são 0-10 V. Sinal de 4-20 mA pede módulo próprio, que não está nesta lista",
+  "O consumo é só da CPU. Somar módulos e a alimentação dos sensores"
+ ]
+}

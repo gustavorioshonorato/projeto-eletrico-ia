@@ -1,0 +1,47 @@
+{
+ "tipo": "contator",
+ "fabricante": "WEG",
+ "serie": "CWB",
+ "modelos": [
+  { "codigo": "CWB9-11-30C03", "ac3": 9, "ac1": 25, "bobina": "24 Vcc", "na": 1, "nf": 1, "largura": 45, "altura": 78.4, "profundidade": 98.5, "peso": 0.48, "bobina_retencao_w": 5.8, "bobina_chamada_w": 5.8 },
+  { "codigo": "CWB12-11-30C03", "ac3": 12, "ac1": 25, "bobina": "24 Vcc", "na": 1, "nf": 1, "largura": 45, "altura": 78.4, "profundidade": 98.5, "peso": 0.48, "bobina_retencao_w": 5.8, "bobina_chamada_w": 5.8 },
+  { "codigo": "CWB18-11-30C03", "ac3": 18, "ac1": 32, "bobina": "24 Vcc", "na": 1, "nf": 1, "largura": 45, "altura": 78.4, "profundidade": 98.5, "peso": 0.48, "bobina_retencao_w": 5.8, "bobina_chamada_w": 5.8 },
+  { "codigo": "CWB25-11-30C03", "ac3": 25, "ac1": 40, "bobina": "24 Vcc", "na": 1, "nf": 1, "largura": 45, "altura": 85, "profundidade": 102.2, "peso": 0.53, "bobina_retencao_w": 5.8, "bobina_chamada_w": 5.8 },
+  { "codigo": "CWB32-11-30C03", "ac3": 32, "ac1": 50, "bobina": "24 Vcc", "na": 1, "nf": 1, "largura": 45, "altura": 85, "profundidade": 102.2, "peso": 0.53, "bobina_retencao_w": 5.8, "bobina_chamada_w": 5.8 },
+  { "codigo": "CWB38-11-30C03", "ac3": 38, "ac1": 50, "bobina": "24 Vcc", "na": 1, "nf": 1, "largura": 45, "altura": 85, "profundidade": 102.2, "peso": 0.53, "bobina_retencao_w": 5.8, "bobina_chamada_w": 5.8 },
+  { "codigo": "CWB40-11-30C03", "ac3": 40, "ac1": 60, "bobina": "24 Vcc", "na": 1, "nf": 1, "largura": 54, "altura": 115, "profundidade": 120.6, "bobina_retencao_w": 10.6, "bobina_chamada_w": 105.5 },
+  { "codigo": "CWB50-11-30C03", "ac3": 50, "ac1": 90, "bobina": "24 Vcc", "na": 1, "nf": 1, "largura": 54, "altura": 115, "profundidade": 120.6, "bobina_retencao_w": 10.6, "bobina_chamada_w": 105.5 },
+  { "codigo": "CWB65-11-30C03", "ac3": 65, "ac1": 110, "bobina": "24 Vcc", "na": 1, "nf": 1, "largura": 54, "altura": 115, "profundidade": 120.6, "bobina_retencao_w": 10.6, "bobina_chamada_w": 105.5 },
+  { "codigo": "CWB80-11-30C03", "ac3": 80, "ac1": 110, "bobina": "24 Vcc", "na": 1, "nf": 1, "largura": 54, "altura": 115, "profundidade": 120.6, "bobina_retencao_w": 10.6, "bobina_chamada_w": 105.5 },
+  { "codigo": "CWB95-11-30E04", "ac3": 95, "ac1": 140, "bobina": "24-60 Vca/Vcc", "na": 1, "nf": 1, "largura": 72, "altura": 148.6, "profundidade": 144.5, "peso": 1.63, "bobina_retencao_w": 5, "bobina_chamada_w": 220 },
+  { "codigo": "CWB110-11-30E04", "ac3": 110, "ac1": 150, "bobina": "24-60 Vca/Vcc", "na": 1, "nf": 1, "largura": 72, "altura": 148.6, "profundidade": 144.5, "peso": 1.63, "bobina_retencao_w": 5, "bobina_chamada_w": 220 },
+  { "codigo": "CWB125-11-30E04", "ac3": 125, "ac1": 175, "bobina": "24-60 Vca/Vcc", "na": 1, "nf": 1, "largura": 72, "altura": 148.6, "profundidade": 144.5, "peso": 1.66, "bobina_retencao_w": 5, "bobina_chamada_w": 220 },
+  { "codigo": "CWB150-11-30E04", "ac3": 150, "ac1": 225, "bobina": "24-60 Vca/Vcc", "na": 1, "nf": 1, "largura": 110, "altura": 194, "profundidade": 185.6, "peso": 3.3, "bobina_retencao_w": 2, "bobina_chamada_w": 480 },
+  { "codigo": "CWB180-11-30E04", "ac3": 180, "ac1": 275, "bobina": "24-60 Vca/Vcc", "na": 1, "nf": 1, "largura": 110, "altura": 194, "profundidade": 185.6, "peso": 3.3, "bobina_retencao_w": 2, "bobina_chamada_w": 480 },
+  { "codigo": "CWB225-11-30E04", "ac3": 225, "ac1": 320, "bobina": "24-60 Vca/Vcc", "na": 1, "nf": 1, "largura": 110, "altura": 194, "profundidade": 185.6, "peso": 3.3, "bobina_retencao_w": 2, "bobina_chamada_w": 480 }
+ ],
+ "unidades": {
+  "ac3": "A, até 440 V",
+  "ac1": "A, até 55 °C",
+  "na": "contatos auxiliares NA",
+  "nf": "contatos auxiliares NF",
+  "largura": "mm",
+  "altura": "mm",
+  "profundidade": "mm",
+  "peso": "kg",
+  "bobina_retencao_w": "W em Vcc, maior valor da faixa",
+  "bobina_chamada_w": "W em Vcc, maior valor da faixa"
+ },
+ "fontes": {
+  "correntes, contatos e peso": "WEG, CWB Contactors, código 50041278, Rev. 15, 04/2025, páginas 14 e 43. Ao peso foi somado o acréscimo da bobina em corrente contínua ou eletrônica, nota 2",
+  "código da bobina": "WEG, CWB Contactors, código 50041278, Rev. 15, 04/2025, página 15. C03 é 24 Vcc (CWB9 a CWB80) e E04 é 24 a 60 V, Vca ou Vcc (CWB9 a CWB500). Confere com WEG, Contatores CWB, código 50043229, Rev. 07, 03/2025, página 3",
+  "medidas até CWB125": "WEG, CWB Contactors, código 50041278, Rev. 15, 04/2025, página 50, coluna de bobina em corrente contínua",
+  "medidas de CWB150 a CWB225": "WEG, CWB Contactors, código 50041278, Rev. 15, 04/2025, página 51, versão RT",
+  "consumo da bobina": "WEG, CWB Contactors, código 50041278, Rev. 15, 04/2025, página 41 (CWB9 a CWB125) e 42 (CWB150 a CWB225)"
+ },
+ "a_confirmar": [
+  "Peso do CWB40 ao CWB80 com bobina 24 Vcc: a nota do catálogo está com erro de impressão (\"CWB5 80\")",
+  "CWB150 a CWB225: escolher na compra a versão RT (terminal olhal) ou TB (cabo). As medidas são da RT; na TB a altura é 208,2 mm",
+  "Potência de chamada da bobina: 105,5 W do CWB40 ao CWB80, até 220 W do CWB95 ao CWB125 e 480 W do CWB150 ao CWB225. Conferir se a fonte de 24 Vcc aguenta"
+ ]
+}

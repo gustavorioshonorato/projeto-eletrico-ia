@@ -1,0 +1,50 @@
+{
+ "tipo": "rele_sobrecarga",
+ "fabricante": "WEG",
+ "serie": "RW27, RW67 e RW117",
+ "modelos": [
+  { "codigo": "RW27-2D3-D004", "codigo_weg": "12140441", "min": 0.28, "max": 0.4, "fusivel_max": 2, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-C063", "codigo_weg": "12140442", "min": 0.4, "max": 0.63, "fusivel_max": 2, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-D008", "codigo_weg": "12140443", "min": 0.56, "max": 0.8, "fusivel_max": 2, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-D012", "codigo_weg": "12140444", "min": 0.8, "max": 1.2, "fusivel_max": 4, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-D018", "codigo_weg": "12140445", "min": 1.2, "max": 1.8, "fusivel_max": 6, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-D028", "codigo_weg": "12140446", "min": 1.8, "max": 2.8, "fusivel_max": 6, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-U004", "codigo_weg": "12140447", "min": 2.8, "max": 4, "fusivel_max": 10, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-D063", "codigo_weg": "12140448", "min": 4, "max": 6.3, "fusivel_max": 16, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-U008", "codigo_weg": "12140449", "min": 5.6, "max": 8, "fusivel_max": 20, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-U010", "codigo_weg": "12140450", "min": 7, "max": 10, "fusivel_max": 25, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-D125", "codigo_weg": "12140451", "min": 8, "max": 12.5, "fusivel_max": 25, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-U015", "codigo_weg": "12140452", "min": 10, "max": 15, "fusivel_max": 35, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-U017", "codigo_weg": "12140453", "min": 11, "max": 17, "fusivel_max": 40, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-U023", "codigo_weg": "12140454", "min": 15, "max": 23, "fusivel_max": 50, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-U032", "codigo_weg": "12140455", "min": 22, "max": 32, "fusivel_max": 63, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW27-2D3-U040", "codigo_weg": "12140456", "min": 32, "max": 40, "fusivel_max": 90, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB9 a CWB38", "largura": 45, "altura": 71.5, "profundidade": 83.5 },
+  { "codigo": "RW67-5D3-U040", "codigo_weg": "13368960", "min": 25, "max": 40, "fusivel_max": 80, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB40 a CWB80", "largura": 50, "altura": 71.5, "profundidade": 106.5 },
+  { "codigo": "RW67-5D3-U050", "codigo_weg": "13368961", "min": 32, "max": 50, "fusivel_max": 100, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB40 a CWB80", "largura": 50, "altura": 71.5, "profundidade": 106.5 },
+  { "codigo": "RW67-5D3-U057", "codigo_weg": "13368962", "min": 40, "max": 57, "fusivel_max": 100, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB40 a CWB80", "largura": 50, "altura": 71.5, "profundidade": 106.5 },
+  { "codigo": "RW67-5D3-U063", "codigo_weg": "13368963", "min": 50, "max": 63, "fusivel_max": 100, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB40 a CWB80", "largura": 50, "altura": 71.5, "profundidade": 106.5 },
+  { "codigo": "RW67-5D3-U070", "codigo_weg": "13368964", "min": 57, "max": 70, "fusivel_max": 125, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB40 a CWB80", "largura": 50, "altura": 71.5, "profundidade": 106.5 },
+  { "codigo": "RW67-5D3-U080", "codigo_weg": "13368965", "min": 63, "max": 80, "fusivel_max": 125, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB40 a CWB80", "largura": 50, "altura": 71.5, "profundidade": 106.5 },
+  { "codigo": "RW117-3D3-U080", "codigo_weg": "14204758", "min": 63, "max": 80, "fusivel_max": 200, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB95 a CWB125", "largura": 75, "altura": 99.5, "profundidade": 98.8 },
+  { "codigo": "RW117-3D3-U097", "codigo_weg": "14204759", "min": 75, "max": 97, "fusivel_max": 225, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB95 a CWB125", "largura": 75, "altura": 99.5, "profundidade": 98.8 },
+  { "codigo": "RW117-3D3-U112", "codigo_weg": "14204761", "min": 90, "max": 112, "fusivel_max": 250, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB95 a CWB125", "largura": 75, "altura": 99.5, "profundidade": 98.8 },
+  { "codigo": "RW117-3D3-U140", "codigo_weg": "14204762", "min": 110, "max": 140, "fusivel_max": 315, "classe": 10, "na": 1, "nf": 1, "usar_com": "CWB95 a CWB125", "largura": 75, "altura": 99.5, "profundidade": 98.8 }
+ ],
+ "unidades": {
+  "min": "A, início do ajuste",
+  "max": "A, fim do ajuste",
+  "fusivel_max": "A, fusível gG/gL, coordenação tipo 2",
+  "classe": "classe de disparo",
+  "largura": "mm",
+  "altura": "mm",
+  "profundidade": "mm"
+ },
+ "fontes": {
+  "faixas, códigos e fusível": "WEG, RW Motorschutzrelais, código 50160971, Rev. 00, 10/2025 (catálogo em alemão), páginas 7 (RW27 e RW67) e 8 (RW117)",
+  "medidas": "WEG, RW Motorschutzrelais, código 50160971, Rev. 00, 10/2025 (catálogo em alemão), página 14, relé sem base avulsa"
+ },
+ "a_confirmar": [
+  "A tabela do RW117 cita \"CWM95\", mas o título da mesma página diz CWB95 a CWB150. Confirmar o encaixe no CWB95 e no CWB150",
+  "Disponibilidade desses códigos no Brasil"
+ ]
+}

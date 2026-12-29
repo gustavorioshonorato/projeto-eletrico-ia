@@ -1,0 +1,42 @@
+{
+ "tipo": "soft_starter",
+ "fabricante": "WEG",
+ "serie": "SSW07",
+ "tensao": "220 a 575 Vca",
+ "bypass": "incorporado",
+ "modelos": [
+  { "codigo": "SSW070017T5SZ", "i": 17, "cv_max_380": 10, "kw_max_380": 7.5, "largura": 95, "altura": 162, "profundidade": 157, "peso": 1.3, "grau": "IP20" },
+  { "codigo": "SSW070024T5SZ", "i": 24, "cv_max_380": 15, "kw_max_380": 11, "largura": 95, "altura": 162, "profundidade": 157, "peso": 1.3, "grau": "IP20" },
+  { "codigo": "SSW070030T5SZ", "i": 30, "cv_max_380": 20, "kw_max_380": 15, "largura": 95, "altura": 162, "profundidade": 157, "peso": 1.3, "grau": "IP20" },
+  { "codigo": "SSW070045T5SZ", "i": 45, "cv_max_380": 30, "kw_max_380": 22, "largura": 144, "altura": 208, "profundidade": 203, "peso": 3.3, "grau": "IP20" },
+  { "codigo": "SSW070061T5SZ", "i": 61, "cv_max_380": 40, "kw_max_380": 30, "largura": 144, "altura": 208, "profundidade": 203, "peso": 3.3, "grau": "IP20" },
+  { "codigo": "SSW070085T5SZ", "i": 85, "cv_max_380": 60, "kw_max_380": 40, "largura": 144, "altura": 208, "profundidade": 203, "peso": 3.3, "grau": "IP20" },
+  { "codigo": "SSW070130T5SZ", "i": 130, "cv_max_380": 75, "kw_max_380": 55, "largura": 223, "altura": 276, "profundidade": 220, "peso": 7.6, "grau": "IP00" },
+  { "codigo": "SSW070171T5SZ", "i": 171, "cv_max_380": 125, "kw_max_380": 90, "largura": 223, "altura": 276, "profundidade": 220, "peso": 7.6, "grau": "IP00" },
+  { "codigo": "SSW070200T5SZ", "i": 200, "cv_max_380": 125, "kw_max_380": 90, "largura": 223, "altura": 276, "profundidade": 220, "peso": 7.6, "grau": "IP00" },
+  { "codigo": "SSW070255T5SH2Z", "i": 255, "cv_max_380": 175, "kw_max_380": 130, "largura": 227, "altura": 331, "profundidade": 242, "peso": 11.5, "grau": "IP00" },
+  { "codigo": "SSW070312T5SH2Z", "i": 312, "cv_max_380": 200, "kw_max_380": 150, "largura": 227, "altura": 331, "profundidade": 242, "peso": 11.5, "grau": "IP00" },
+  { "codigo": "SSW070365T5SH2Z", "i": 365, "cv_max_380": 250, "kw_max_380": 185, "largura": 227, "altura": 331, "profundidade": 242, "peso": 11.5, "grau": "IP00" },
+  { "codigo": "SSW070412T5SH2Z", "i": 412, "cv_max_380": 300, "kw_max_380": 220, "largura": 227, "altura": 331, "profundidade": 242, "peso": 11.5, "grau": "IP00" }
+ ],
+ "unidades": {
+  "i": "A",
+  "cv_max_380": "HP no catálogo, motor WEG 4 polos em 380/400 V, carga leve",
+  "kw_max_380": "kW, mesma condição",
+  "largura": "mm",
+  "altura": "mm",
+  "profundidade": "mm",
+  "peso": "kg"
+ },
+ "fontes": {
+  "modelos, corrente e potência": "WEG, Soft-Starters, código 50019077, Rev. 15, 10/2025, página 14",
+  "medidas, peso e grau de proteção": "WEG, Soft-Starters, código 50019077, Rev. 15, 10/2025, página 15. Confere com WEG, Manual do Usuário SSW-07, 0899.5832, Tabela 3.1",
+  "tensão e bypass": "WEG, Soft-Starters, código 50019077, Rev. 15, 10/2025, páginas 12 e 21"
+ },
+ "a_confirmar": [
+  "SSW070085T5SZ: o catálogo imprime 60 HP e 40 kW em 380/400 V. Os dois números não se correspondem, foram mantidos como estão",
+  "Potência máxima vale para carga leve, como bomba centrífuga. Carga pesada pede conta própria",
+  "De 255 A em diante o código usa ventilador em 220 V (H2). Para 110 V, trocar por H1",
+  "De 130 A em diante o aparelho é IP00. O kit IP20 é acessório"
+ ]
+}

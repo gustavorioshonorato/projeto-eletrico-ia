@@ -1,0 +1,61 @@
+{
+ "tipo": "disjuntor_motor",
+ "fabricante": "WEG",
+ "serie": "MPW termomagnético",
+ "modelos": [
+  { "codigo": "MPW18-3-C016", "codigo_weg": "12429311", "linha": "MPW18", "min": 0.1, "max": 0.16, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 2.08, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-C025", "codigo_weg": "12429312", "linha": "MPW18", "min": 0.16, "max": 0.25, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 3.25, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-D004", "codigo_weg": "12429313", "linha": "MPW18", "min": 0.25, "max": 0.4, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 5.2, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-C063", "codigo_weg": "12429315", "linha": "MPW18", "min": 0.4, "max": 0.63, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 8.2, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-U001", "codigo_weg": "12429317", "linha": "MPW18", "min": 0.63, "max": 1, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 13, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-D016", "codigo_weg": "12429368", "linha": "MPW18", "min": 1, "max": 1.6, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 20.8, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-D025", "codigo_weg": "12429369", "linha": "MPW18", "min": 1.6, "max": 2.5, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 32.5, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-U004", "codigo_weg": "12429370", "linha": "MPW18", "min": 2.5, "max": 4, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 52, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-D063", "codigo_weg": "12429371", "linha": "MPW18", "min": 4, "max": 6.3, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 82, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-U010", "codigo_weg": "12429372", "linha": "MPW18", "min": 6.3, "max": 10, "icu_ka": 50, "ics_ka": 10, "disparo_magnetico": 130, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-U016", "codigo_weg": "12429373", "linha": "MPW18", "min": 10, "max": 16, "icu_ka": 10, "ics_ka": 10, "disparo_magnetico": 208, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW18-3-U018", "codigo_weg": "12429374", "linha": "MPW18", "min": 12, "max": 18, "icu_ka": 10, "ics_ka": 10, "disparo_magnetico": 234, "largura": 45, "altura": 97, "profundidade": 77, "peso": 0.28 },
+  { "codigo": "MPW40-3-C016", "codigo_weg": "12428084", "linha": "MPW40", "min": 0.1, "max": 0.16, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 2.08, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-C025", "codigo_weg": "12428085", "linha": "MPW40", "min": 0.16, "max": 0.25, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 3.25, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-D004", "codigo_weg": "12428086", "linha": "MPW40", "min": 0.25, "max": 0.4, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 5.2, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-C063", "codigo_weg": "12428087", "linha": "MPW40", "min": 0.4, "max": 0.63, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 8.2, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-U001", "codigo_weg": "12429239", "linha": "MPW40", "min": 0.63, "max": 1, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 13, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-D016", "codigo_weg": "12428108", "linha": "MPW40", "min": 1, "max": 1.6, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 20.8, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-D025", "codigo_weg": "12428110", "linha": "MPW40", "min": 1.6, "max": 2.5, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 32.5, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-U004", "codigo_weg": "12428112", "linha": "MPW40", "min": 2.5, "max": 4, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 52, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-D063", "codigo_weg": "12428115", "linha": "MPW40", "min": 4, "max": 6.3, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 82, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-U010", "codigo_weg": "12428117", "linha": "MPW40", "min": 6.3, "max": 10, "icu_ka": 100, "ics_ka": 100, "disparo_magnetico": 130, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-U016", "codigo_weg": "12428128", "linha": "MPW40", "min": 10, "max": 16, "icu_ka": 50, "ics_ka": 25, "disparo_magnetico": 208, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-U020", "codigo_weg": "12428129", "linha": "MPW40", "min": 16, "max": 20, "icu_ka": 50, "ics_ka": 25, "disparo_magnetico": 260, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-U025", "codigo_weg": "12428133", "linha": "MPW40", "min": 20, "max": 25, "icu_ka": 50, "ics_ka": 25, "disparo_magnetico": 325, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-U032", "codigo_weg": "12428131", "linha": "MPW40", "min": 25, "max": 32, "icu_ka": 50, "ics_ka": 25, "disparo_magnetico": 416, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW40-3-U040", "codigo_weg": "12382551", "linha": "MPW40", "min": 32, "max": 40, "icu_ka": 30, "ics_ka": 15, "disparo_magnetico": 520, "largura": 45, "altura": 97, "profundidade": 98, "peso": 0.36 },
+  { "codigo": "MPW80-3-U040", "codigo_weg": "12425347", "linha": "MPW80", "min": 32, "max": 40, "icu_ka": 65, "ics_ka": 65, "disparo_magnetico": 520, "largura": 54, "altura": 125, "profundidade": 157, "peso": 1.07 },
+  { "codigo": "MPW80-3-U050", "codigo_weg": "12425428", "linha": "MPW80", "min": 40, "max": 50, "icu_ka": 65, "ics_ka": 65, "disparo_magnetico": 650, "largura": 54, "altura": 125, "profundidade": 157, "peso": 1.07 },
+  { "codigo": "MPW80-3-U065", "codigo_weg": "12425429", "linha": "MPW80", "min": 50, "max": 65, "icu_ka": 65, "ics_ka": 65, "disparo_magnetico": 845, "largura": 54, "altura": 125, "profundidade": 157, "peso": 1.07 },
+  { "codigo": "MPW80-3-U080", "codigo_weg": "12501063", "linha": "MPW80", "min": 65, "max": 80, "icu_ka": 65, "ics_ka": 25, "disparo_magnetico": 1040, "largura": 54, "altura": 125, "profundidade": 157, "peso": 1.07 },
+  { "codigo": "MPW100-3-U075", "codigo_weg": "10076551", "linha": "MPW100", "min": 55, "max": 75, "icu_ka": 75, "ics_ka": 50, "disparo_magnetico": 975, "largura": 70, "altura": 165, "profundidade": 171, "peso": 2.2 },
+  { "codigo": "MPW100-3-U090", "codigo_weg": "10076552", "linha": "MPW100", "min": 70, "max": 90, "icu_ka": 75, "ics_ka": 50, "disparo_magnetico": 1170, "largura": 70, "altura": 165, "profundidade": 171, "peso": 2.2 },
+  { "codigo": "MPW100-3-U100", "codigo_weg": "10047295", "linha": "MPW100", "min": 80, "max": 100, "icu_ka": 75, "ics_ka": 50, "disparo_magnetico": 1300, "largura": 70, "altura": 165, "profundidade": 171, "peso": 2.2 }
+ ],
+ "unidades": {
+  "min": "A, início do ajuste",
+  "max": "A, fim do ajuste",
+  "icu_ka": "kA em 380 V, IEC 60947-2",
+  "ics_ka": "kA em 380 V, capacidade em serviço",
+  "disparo_magnetico": "A, 13 vezes a corrente máxima",
+  "largura": "mm",
+  "altura": "mm",
+  "profundidade": "mm",
+  "peso": "kg"
+ },
+ "fontes": {
+  "faixas, códigos, disparo e peso": "WEG, Disjuntores-motores MPW, código 50009822, Rev. 41, 12/2023, páginas 15 (MPW18), 17 (MPW40), 19 (MPW80) e 20 (MPW100)",
+  "capacidade de interrupção": "WEG, Disjuntores-motores MPW, código 50009822, Rev. 41, 12/2023, página 34, coluna 380-415 Vca",
+  "medidas": "WEG, Disjuntores-motores MPW, código 50009822, Rev. 41, 12/2023, páginas 27 a 29"
+ },
+ "a_confirmar": [
+  "MPW80-3-U080: 65 kA valem só até 380 V. Em 400/415 V cai para 10 kA. O catálogo diz que ele está em processo de certificação",
+  "MPW12 (terminal mola), MPW40t (transformador) e versões \"i\" (só magnético) ficaram fora desta lista"
+ ]
+}

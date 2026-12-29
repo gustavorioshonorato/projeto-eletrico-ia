@@ -1,0 +1,49 @@
+"""Estraga o projeto de exemplo de propósito: o verificador tem de reprovar cada um."""
+import pathlib, shutil, subprocess, sys, tempfile, unittest
+
+RAIZ = pathlib.Path(__file__).resolve().parents[1]
+
+
+def gerar(trocas=(), exemplo="cervejaria"):
+    with tempfile.TemporaryDirectory() as d:
+        pasta = pathlib.Path(d) / "projeto"
+        shutil.copytree(RAIZ / "exemplo" / exemplo, pasta, ignore=shutil.ignore_patterns("saida", "__pycache__"))
+        for arq, a, b in trocas:
+            f = pasta / arq
+            t = f.read_text(encoding="utf-8")
+            assert a in t, f"{a!r} não existe em {arq}"
+            f.write_text(t.replace(a, b, 1), encoding="utf-8")
+        s = subprocess.run([sys.executable, "-X", "utf8", str(RAIZ / "motor/gerar.py"), str(pasta), "--sem-imagem", "--saida", str(pathlib.Path(d) / "s")], capture_output=True, text=True, encoding="utf-8")
+        return s.stdout.rstrip().splitlines()[-1] if s.stdout.strip() else s.stderr
+
+
+class Verificador(unittest.TestCase):
+    def test_exemplo_aprovado(self):
+        self.assertEqual(gerar(), "APROVADO")
+
+    def test_material_que_falta_na_lista(self):
+        self.assertIn("REPROVADO", gerar([("folhas/comum.py", '    d["RF-01"] =', '    d["RF-99"] =')]))
+
+    def test_pino_do_clp_que_sai_do_desenho(self):
+        self.assertIn("REPROVADO", gerar([("projeto.json", '"CLP-01:DI22"', '"CLP-01:DI23"')]))
+
+    def test_modulo_do_inversor_com_logica_trocada(self):
+        self.assertIn("REPROVADO: 4", gerar([("projeto.json", '"modulo_inversor": "CFW500-IOS-PNP"', '"modulo_inversor": "CFW500-IOS"')]))
+
+    def test_modulo_padrao_com_p0271_em_pnp(self):
+        self.assertEqual(gerar([("projeto.json", '"modulo_inversor": "CFW500-IOS-PNP"', '"modulo_inversor": "CFW500-IOS", "p0271": 8')]), "APROVADO")
+
+    def test_disjuntor_que_nao_aguenta_o_curto(self):
+        self.assertIn("REPROVADO", gerar([("projeto.json", '"icc_ka": 10', '"icc_ka": 120')]))
+
+
+class Personalizar(unittest.TestCase):
+    def test_carga_peca_e_regra_do_usuario(self):
+        self.assertEqual(gerar(exemplo="personalizar"), "APROVADO")
+
+    def test_regra_da_casa_reprova(self):
+        self.assertIn("REPROVADO: 1", gerar([("projeto.json", '"tipo": "soft_starter"', '"tipo": "direta"')], "personalizar"))
+
+
+if __name__ == "__main__":
+    unittest.main()
