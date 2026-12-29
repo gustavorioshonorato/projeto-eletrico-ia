@@ -4,7 +4,7 @@ Vale para Claude Code, Codex, Gemini CLI, Cursor, Copilot ou outro agente que le
 
 ## Ao receber um pedido de projeto
 1. Leia `skills/electrical-project/SKILL.md` e siga as etapas.
-2. Antes de cada folha, leia a skill do assunto em `skills/`. O README agrupa as 50 por assunto; `skills/NORMAS.md` traz a edição de cada norma.
+2. Antes de cada folha, leia a skill do assunto em `skills/`. `docs/skills.md` agrupa as 50 por assunto; `skills/NORMAS.md` traz a edição de cada norma.
 3. Tem subagentes? Use os papéis de `agents/`, os quatro projetistas em paralelo. Não tem? Faça um papel de cada vez.
 4. Antes de desenhar e antes de entregar, faça o papel de `agents/revisor-escopo.md`: o projeto é o que o cliente pediu?
 5. Crie o projeto em pasta própria. Não altere `exemplo/`.
