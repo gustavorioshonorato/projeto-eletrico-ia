@@ -71,5 +71,5 @@ class ComprimentoDaPlanta(Regra):
         for c in obra.circuitos:
             if not c["m"] or "caminho" in c or c.get("equip") not in p.get("planta", {}).get("equipamentos", {}): continue
             t = percurso.rota(p, c["equip"])["total"]
-            if abs(t - c["m"]) > max(1, .15 * t): E.append(f"{c['cabo']}: {c['m']} m no circuito e {t} m na planta. Apague o 'm' para o motor medir")
+            if abs(t - c["m"]) > max(.5, .03 * t): E.append(f"{c['cabo']}: {c['m']} m no circuito e {t} m na planta. Apague o 'm' para o motor medir")
         return E

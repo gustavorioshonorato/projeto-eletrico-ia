@@ -8,6 +8,8 @@ Siga nesta ordem. Não leia todas as skills: leia só as que os passos citam.
 1. **Leia o pedido e o croqui.** Anote cargas, distâncias, exigências do cliente e folhas pedidas. O que faltar, pergunte de uma vez ou anote em `PENDENCIAS.md`.
 2. **Copie `exemplo/pronto/projeto.json`** para a pasta do projeto e troque todos os dados. O formato está em `docs/folhas-prontas.md`. Não sobra nada do exemplo.
 3. **Meça os cabos pela planta.** Ponha painel, eletrocalhas e equipamentos nas posições do croqui, em metros. O programa calcula o comprimento. Se o croqui dá o caminho em trechos, escreva `"caminho": [2, 4, 3]` no circuito e o programa soma.
+   Com a planta preenchida, não escreva `"m"` no circuito.
+   **Cada frase do pedido sobre o funcionamento vira um campo:** "só liga com" outra carga é `depois_de`; "só liga com" chave ou nível é `permissivos`. Depois confira no desenho do comando se o contato está em série na bobina certa. O programa não lê o pedido: frase esquecida passa como aprovada.
 4. **Escolha as folhas prontas.** `python motor/prontas/__init__.py` lista as 18. Elas saem completas, sem código.
 5. **Gere:** `python motor/gerar.py PASTA`. Corrija até aparecer `APROVADO`.
 6. **Desenhe o que não existe pronto.** Leia `skills/sheet-detailing/SKILL.md`, copie a estrutura de `exemplo/pronto/folhas/det_extra.py`, que é uma folha comentada, e escreva a sua no mesmo caminho. Veja também a folha parecida em `exemplo/cervejaria`.
