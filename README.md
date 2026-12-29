@@ -62,6 +62,8 @@ Escreva o seu `pedido.md`, abra a pasta no agente de IA que você usa e peça:
 
 > Leia o AGENTS.md e faça o projeto do meu pedido.md
 
+São [18 folhas que já saem prontas](docs/folhas-prontas.md) só com os dados do projeto: unifilar, força, comando, painel, planta, listas. O agente gasta o tempo no que é específico do seu.
+
 Depois abra os desenhos, revise e corrija o que não gostar. Para gravar em DWG é preciso instalar o [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter), gratuito.
 
 Se quiser só ver funcionando, sem IA nenhuma, este comando refaz a cervejaria:
@@ -84,16 +86,18 @@ No Claude Code também dá para instalar como plugin e rodar `/electrical-projec
 
 Para usar as skills em outra pasta: `python instalar.py PASTA_DO_SEU_PROJETO`.
 
-A cervejaria foi feita com o Claude Code. Um projeto menor, de seis folhas, foi feito por seis modelos diferentes: veja o [teste](docs/benchmark.md).
+A cervejaria foi feita com o Claude Code. Outros nove modelos fizeram projetos menores: veja os [testes](docs/benchmark.md).
 </details>
 
 ## Funciona com outros modelos?
 
-Dei o mesmo pedido e o mesmo croqui para três modelos do Claude e três do Gemini. Os seis entregaram as seis folhas aprovadas na conferência, em 12 a 28 minutos. O que muda é a qualidade do desenho: de 4,1 a 8,7, na avaliação às cegas.
+Testei nove: três do Claude, três do Gemini e três da OpenAI. No primeiro teste, os menores acertavam a conta mas entregavam folha pobre. O problema estava mais no repositório do que neles, então mudei o repositório e testei de novo, com um pedido de 16 folhas.
 
-[![Placa de montagem feita por cada modelo](docs/benchmark-placa.png)](docs/benchmark.md)
+[![A mesma folha, do mesmo modelo, com o repositório antigo e com o novo](docs/benchmark-antes-depois.png)](docs/benchmark.md)
 
-[Veja o teste completo e os PDFs](docs/benchmark.md).
+*A mesma folha, do mesmo modelo, antes e depois.*
+
+Na nota de detalhe, em que a cervejaria tira 97, o GPT-6-Luna foi de 52 para 96 e o Claude Haiku, de 77 para 98. [Veja os dois testes, os erros que ainda aparecem e os PDFs](docs/benchmark.md).
 
 ## Seu equipamento, seus critérios
 
@@ -119,7 +123,7 @@ skills/      como fazer cada parte do projeto, a maioria por norma
 agents/      quem projeta, quem revisa e quem confere o pedido
 catalogo/    equipamentos, com o documento de onde saiu cada dado
 motor/       o programa que calcula, desenha e confere
-exemplo/     a cervejaria e uma casa de bombas com peças e regras próprias
+exemplo/     a cervejaria, um projeto feito com as folhas prontas e outro com peças e regras próprias
 ```
 
 Mais detalhes: [lista das skills](docs/skills.md) e [o que é conferido antes de entregar](docs/conferencia.md).

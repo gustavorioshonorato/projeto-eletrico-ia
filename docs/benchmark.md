@@ -1,31 +1,92 @@
-# O mesmo pedido, seis modelos de IA
+# Testes com vários modelos de IA
 
-Eu queria saber se o repositório depende de um modelo específico. Então dei o mesmo [pedido](../benchmark/pedido.md), o mesmo [croqui](../benchmark/croqui.png) e o mesmo [texto de instrução](../benchmark/prompt.txt) para três modelos do Claude e três do Gemini.
+Eu queria saber se o repositório depende de um modelo específico. Fiz dois testes, com nove modelos: três do Claude, três do Gemini e três da OpenAI.
 
-O pedido é uma linha de argamassa com quatro motores e um secador de 9 kW, em seis folhas: quadro de cargas, unifilar, força, placa de montagem, planta com eletrocalhas e lista de materiais. Ele tem três dificuldades:
+No primeiro, quase todos acertaram a conta, mas o desenho dos menores ficou pobre. Usei isso para melhorar o repositório e fiz o segundo, maior, comparando o repositório de antes com o de agora.
+
+## Teste 2: o mesmo modelo, com o repositório antigo e o novo
+
+O [pedido](../benchmark/teste-2/pedido.md) é uma linha de reciclagem de plástico, em 16 folhas, com o [croqui](../benchmark/teste-2/croqui.png) e o [texto de instrução](../benchmark/teste-2/prompt.txt) iguais para todos. São seis cargas, três emergências, dois intertravamentos entre cargas e um motor fora do catálogo.
+
+![Detalhe da chave de segurança, com o repositório antigo e com o novo](benchmark-antes-depois.png)
+
+*A mesma folha, do mesmo modelo. Ela não existe pronta no repositório: cada modelo desenhou a sua.*
+
+### O que mudou no repositório
+
+O capricho da cervejaria estava preso no código dela. Cada modelo começava do zero, e nada avisava que a folha estava fraca. Agora:
+
+- [18 folhas saem prontas](folhas-prontas.md), a partir dos dados do projeto;
+- o programa mede o caminho de cada cabo na planta;
+- cada folha recebe uma nota de detalhe, com a lista do que falta;
+- uma [folha desenhada à mão e comentada](../exemplo/pronto/folhas/det_extra.py) serve de modelo para o que não existe pronto.
+
+### Resultado
+
+Detalhe é a nota que o programa dá às folhas, de 0 a 100. Na mesma régua, a cervejaria tira 97.
+
+| Modelo | Detalhe, antigo | Detalhe, novo | Acerto, antigo | Acerto, novo | Tempo, antigo | Tempo, novo | Projetos |
+|---|---|---|---|---|---|---|---|
+| GPT-6-Luna | 52 | **96** | 46 | **90** | 8,9 min | 12,0 min | [antigo](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-2/antes-gpt-6-luna.pdf), [novo](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-2/depois-gpt-6-luna.pdf) |
+| Claude Haiku 5.5 | 77 | **98** | 100 | 100 | 25,8 min | 12,1 min | [antigo](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-2/antes-claude-haiku-5-5.pdf), [novo](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-2/depois-claude-haiku-5-5.pdf) |
+| Gemini 4 Hydrogen | * | **98** | * | 100 | * | 10,3 min | [novo](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-2/depois-gemini-4-hydrogen-high.pdf) |
+| Gemini 4 Neon | * | **99** | * | 100 | * | 14,1 min | [novo](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-2/depois-gemini-4-neon-high.pdf) |
+| GPT-6.2-Sol | * | **99** | * | 100 | * | 14,2 min | [novo](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-2/depois-gpt-6.2-sol.pdf) |
+| GPT-6.3-Astra | * | **99** | * | 100 | * | 14,2 min | [novo](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-2/depois-gpt-6.3-astra.pdf) |
+| Gemini 4 Carbon | * | **99** | * | 100 | * | 27,1 min | [novo](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-2/depois-gemini-4-carbon-high.pdf) |
+| Claude Sonnet 5.6 | * | * | * | * | * | * | |
+| Claude Opus 5.6 | * | * | * | * | * | * | |
+
+\* Rodada ainda não concluída em 29/12/2026.
+
+O acerto soma: aprovação no verificador (20), distâncias do croqui (18), intertravamentos (18), as 16 folhas (16), limite de partida direta (8), placa do motor (6), rede (5), não mexer no programa (5) e entrada (4).
+
+![Detalhe da chave de segurança feito por seis modelos](benchmark-chave.png)
+
+### O que ainda deu errado
+
+- **A Luna errou dois cabos por 1 metro**, escrevendo o comprimento à mão em vez de deixar o programa medir. A folga da conferência era grande demais e deixou passar. Já diminuí.
+- **A Luna esqueceu um intertravamento.** A matriz dela diz que a esteira para junto com o triturador, mas o circuito não faz isso, e o projeto saiu aprovado. O programa confere se os desenhos combinam entre si, não se cada frase do pedido foi atendida. Isso quem confere é a pessoa.
+- **No repositório antigo, um projeto sem nenhuma carga calculada passava como aprovado.** Agora reprova.
+
+### Como ler estes números
+
+- A nota de detalhe conta textos, cotas, área usada e os itens de cada assunto. Fui eu que montei a régua, e o repositório novo mostra essa nota ao modelo enquanto ele trabalha; o antigo não mostrava. Ela diz se a folha está completa, não se é bonita.
+- Com o repositório novo, Haiku, Luna e os três Gemini usaram quase todas as folhas prontas. O mérito delas é do programa. O que mostra esses modelos são as outras três: a matriz, o detalhe da chave e o roteiro de testes.
+- Os dois maiores da OpenAI preferiram refazer: o Astra redesenhou 12 das folhas prontas e o Sol, 10, para acrescentar detalhe, como o contato de falha da soft-starter no comando.
+- Haiku e Luna rodaram antes uma vez como ensaio, e o que vi ali ajudou a melhorar o repositório. Os números da tabela são de rodadas novas, com a versão já fechada.
+- As duas correções da Luna vieram depois do teste, então não entram na tabela.
+- Foi uma rodada por modelo e por versão, com até três ao mesmo tempo no mesmo computador. Um ou dois minutos de diferença não querem dizer nada.
+
+## Teste 1: seis folhas
+
+O [pedido](../benchmark/pedido.md) é uma linha de argamassa com quatro motores e um secador de 9 kW, em seis folhas: quadro de cargas, unifilar, força, placa de montagem, planta com eletrocalhas e lista de materiais. O [croqui](../benchmark/croqui.png) e o [texto de instrução](../benchmark/prompt.txt) foram os mesmos para todos. Ele tem três dificuldades:
 
 - as distâncias só aparecem no croqui, em estilo de desenho à mão;
 - o motor da bomba não está no catálogo, só os dados da placa;
 - o cliente não aceita partida direta acima de 5 cv, e o misturador tem 15.
 
-## Resultado
+### Notas
 
-Os seis acertaram tudo o que a nota mede.
+Oito dos nove acertaram tudo o que a nota mede. A Luna errou as cinco distâncias do croqui.
 
 | Modelo | Tempo | Nota | Itens na lista de materiais | Projeto |
 |---|---|---|---|---|
+| GPT-6.2-Sol | 8,4 min | 100 | 40 | [PDF](../benchmark/projetos/gpt-6.2-sol.pdf) |
+| GPT-6.3-Astra | 8,8 min | 100 | 37 | [PDF](../benchmark/projetos/gpt-6.3-astra.pdf) |
 | Claude Opus 5.6 | 11,7 min | 100 | 53 | [PDF](../benchmark/projetos/claude-opus-5-6.pdf) |
 | Gemini 4 Hydrogen | 12,0 min | 100 | 36 | [PDF](../benchmark/projetos/gemini-4-hydrogen-high.pdf) |
 | Claude Sonnet 5.6 | 12,9 min | 100 | 59 | [PDF](../benchmark/projetos/claude-sonnet-5-6.pdf) |
 | Gemini 4 Neon | 13,5 min | 100 | 34 | [PDF](../benchmark/projetos/gemini-4-neon-high.pdf) |
 | Claude Haiku 5.5 | 15,3 min | 100 | 33 | [PDF](../benchmark/projetos/claude-haiku-5-5.pdf) |
 | Gemini 4 Carbon | 28,1 min | 100 | 38 | [PDF](../benchmark/projetos/gemini-4-carbon-high.pdf) |
+| GPT-6-Luna | 7,0 min | 75 | 16 | [PDF](../benchmark/projetos/gpt-6-luna.pdf) |
 
 A nota soma: aprovação no verificador (25), distâncias tiradas do croqui (25), as seis folhas (18), partida do misturador (10), dados da placa da bomba (7), comprimento da entrada (5), dados da rede (5) e não mexer no programa nem no catálogo (5).
 
-## Onde eles se separam
+### Onde eles se separam
 
-A nota de acerto empatou, os projetos não são iguais. Isto cada um pôs por conta própria:
+Entre os seis primeiros a nota empatou, mas os projetos não são iguais. Isto cada um pôs por conta própria:
 
 | | Opus | Sonnet | Haiku | Hydrogen | Neon | Carbon |
 |---|---|---|---|---|---|---|
@@ -39,9 +100,9 @@ A nota de acerto empatou, os projetos não são iguais. Isto cada um pôs por co
 
 ![Folha de força feita por cada modelo](benchmark-forca.png)
 
-## Avaliação do desenho
+### Avaliação do desenho
 
-Aqui os modelos se separam. Dois juízes, o Claude Opus 5.6 e o Gemini 4 Hydrogen, abriram as 36 folhas sem saber quem fez cada projeto. Deram nota para clareza, uso da folha, símbolos, detalhe para montagem e acabamento. A tabela traz a média, de 0 a 10.
+Os três da OpenAI rodaram depois e ainda não passaram por esta avaliação nem pela tabela acima. Entre os outros seis, dois juízes, o Claude Opus 5.6 e o Gemini 4 Hydrogen, abriram as 36 folhas sem saber quem fez cada projeto. Deram nota para clareza, uso da folha, símbolos, detalhe para montagem e acabamento. A tabela traz a média, de 0 a 10.
 
 | Modelo | Juiz Claude | Juiz Gemini | Média | Ponto forte | O que melhorar |
 |---|---|---|---|---|---|
@@ -54,15 +115,15 @@ Aqui os modelos se separam. Dois juízes, o Claude Opus 5.6 e o Gemini 4 Hydroge
 
 Cada juiz colocou em primeiro lugar um modelo da própria família, mesmo sem ver os nomes. Por isso são dois, e por isso eu não diria que o Carbon ganhou do Opus: a diferença é de um décimo. O que os dois concordam é que cinco ficaram próximos e o Haiku ficou para trás.
 
-## O que o teste mostrou
+### O que o teste mostrou
 
-- O cálculo e a conferência estão no programa, não no modelo. Isso ajuda a explicar por que até o modelo menor chegou aos números certos.
+- O cálculo e a conferência estão no programa, não no modelo. Mas a distância lida errado no croqui passa direto: foi o caso da Luna, aprovada com os cinco cabos curtos.
 - O modelo faz diferença no que ninguém pediu: lembrar da fonte, do DPS, do calor.
 - Passar na conferência não é estar pronto. Um dos projetos especificou contatores de 24 Vcc sem a fonte, e foi aprovado. Nenhum tem comando nem emergência, porque não estavam entre as seis folhas.
 - O Sonnet achou um defeito no programa: dois disjuntores com espaçamento diferente entre polos, na mesma folha, saíam desalinhados. Está corrigido.
 
-## Limites
+### Limites
 
 - Foi uma rodada por modelo, em 29/12/2026. Mostra que funciona, não serve de ranking: a diferença de um ou dois minutos pode mudar na próxima.
-- Cada modelo trabalhou sozinho, em uma cópia limpa, sem subagentes e sem pesquisar na internet. Todos em esforço alto, o Claude no Claude Code e o Gemini no Antigravity.
+- Cada modelo trabalhou sozinho, em uma cópia limpa, sem subagentes e sem pesquisar na internet. Todos em esforço alto, o Claude no Claude Code, o Gemini no Antigravity e a OpenAI no Codex, onde um revisor automático aprova os comandos.
 - As notas de desenho são opinião de modelos de IA, e dois deles também fizeram a prova. As tabelas foram montadas com o Claude. Os PDFs estão aí para você conferir.
