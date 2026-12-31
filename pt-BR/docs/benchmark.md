@@ -1,8 +1,52 @@
 # Testes com vários modelos de IA
 
-Eu queria saber se o repositório depende de um modelo específico. Fiz dois testes, com nove modelos: três do Claude, três do Gemini e três da OpenAI.
+Eu queria saber se o repositório depende de um modelo específico. Fiz três testes, com até nove modelos: três do Claude, três do Gemini e três da OpenAI.
 
-No primeiro, quase todos acertaram a conta, mas o desenho dos menores ficou pobre. Usei isso para melhorar o repositório e fiz o segundo, maior, comparando o repositório de antes com o de agora.
+No primeiro, quase todos acertaram a conta, mas o desenho dos menores ficou pobre. Usei isso para melhorar o repositório e fiz o segundo, maior, comparando o repositório de antes com o de agora. O terceiro compara o mesmo pedido com e sem o repositório.
+
+## Teste 3: o mesmo pedido, com e sem o repositório
+
+Os dois primeiros testes são de painel ligado à rede, que é o forte do repositório. Neste escolhi um projeto de outro tipo: bombeamento solar em uma fazenda, com módulos fotovoltaicos, poço, reservatório e cabos enterrados. O repositório não tem folha pronta para isso.
+
+Cada modelo recebeu o mesmo [pedido](../../benchmark/teste-3/pedido.md) duas vezes, em pasta limpa: uma [com o repositório](../../benchmark/teste-3/prompt-com.txt) e outra [sem ele](../../benchmark/teste-3/prompt-sem.txt).
+
+**Vídeo do bombeamento solar:** [em português](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-3/bombeamento-solar.mp4), [em inglês](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-3/solar-pumping-en.mp4). É outra rodada, gravada no VS Code com o Claude Opus 5.6, e não entra na tabela.
+
+### Resultado
+
+| Modelo | Nota, sem | Nota, com | Acerto, sem | Acerto, com | Desenho, sem | Desenho, com | Tempo, sem | Tempo, com |
+|---|---|---|---|---|---|---|---|---|
+| Claude Opus 5.6 | 87,4 | **94,7** | 95,3 | 98,4 | 79,5 | 91,0 | 22,2 min | 22,8 min |
+| Claude Sonnet 5.6 | 89,7 | **93,9** | 98,4 | 96,9 | 81,0 | 91,0 | 13,3 min | 20,1 min |
+| GPT-6.2-Sol | 76,6 | **90,1** | 81,2 | 92,2 | 72,0 | 88,0 | 8,1 min | 17,4 min |
+| GPT-6.3-Astra | 84,3 | **88,8** | 90,6 | 92,2 | 78,0 | 85,5 | 14,2 min | 14,3 min |
+| Gemini 4 Hydrogen | 79,7 | **83,3** | 84,4 | 89,1 | 75,0 | 77,5 | 17,6 min | 18,2 min |
+| Gemini 4 Neon | 79,6 | **80,2** | 90,6 | 87,5 | 68,5 | 73,0 | 22,3 min | 21,4 min |
+| Claude Haiku 5.5 | **57,3** | 51,4 | 65,6 | 59,4 | 49,0 | 43,5 | 21,7 min | 17,2 min |
+| GPT-6-Luna | 24,8 | **30,2** | 29,7 | 23,4 | 20,0 | 37,0 | 5,2 min | 14,7 min |
+| **Média** | 72,4 | **76,6** | 79,5 | 79,9 | 65,4 | 73,3 | 15,6 min | 18,3 min |
+
+A nota é a média de acerto e desenho, de 0 a 100, em negrito a maior de cada par.
+
+### O que dá para ver
+
+- **Sete dos oito tiveram nota maior com o repositório.** O Haiku piorou, de 57,3 para 51,4. No Neon a diferença foi de menos de um ponto, na prática um empate.
+- **O ganho veio do desenho**, de 65,4 para 73,3 na média. O acerto ficou praticamente igual.
+- **Aqui o repositório não economizou tempo.** Na média foram 18,3 minutos com ele e 15,6 sem. O ganho de tempo aparece quando as folhas já estão prontas: em uma padaria, projeto comum de painel, o Claude Opus foi de 11 para 3 minutos.
+- **Os dois menores ficaram com nota baixa e erros graves, com e sem o repositório.** Segundo os juízes, mesmo com ele a Luna desenhou os polos positivo e negativo das séries unidos, em curto, e o Haiku deixou o comando em dois trechos desconectados.
+
+### Como foi avaliado
+
+- Dois juízes, o Claude Opus 5.6 e o GPT-6.3-Astra, abriram as imagens das folhas em ordem sorteada. Não foi informado qual modelo fez cada projeto nem se ele usou o repositório, mas o carimbo das folhas pode dar uma pista.
+- O acerto são 16 itens do pedido, como a tensão das séries no frio, a boia, as emergências e a malha de aterramento. Cada um vale 1, 0,5 ou 0.
+- O desenho são cinco notas: clareza, uso da folha, símbolos, detalhe para montagem e acabamento.
+- Os itens e o cálculo da nota foram fechados antes de sair qualquer resultado.
+
+### Limites
+
+- Foi uma rodada por caso, em 29 e 30/12/2026. Diferença pequena pode mudar na próxima.
+- Os dois juízes também fizeram a prova. O plano era ter o Gemini como terceiro juiz, mas a avaliação dele ainda não foi concluída. O Gemini 4 Carbon também ficou de fora, por limite de uso.
+- É opinião de IA sobre desenho, não aprovação de engenheiro.
 
 ## Teste 2: o mesmo modelo, com o repositório antigo e o novo
 

@@ -1,0 +1,2 @@
+Faça o projeto elétrico do pedido.md. Entregue as folhas em DXF e em um PDF só. Use a biblioteca da pasta projeto-eletrico-ia (comece pelo AGENTS.md dela).
+Grave tudo na pasta projeto/. Trabalhe sozinho e só dentro desta pasta, sem subagentes, sem internet e sem me fazer perguntas. Antes de terminar, olhe a imagem de cada folha e corrija o que não ficou bom.

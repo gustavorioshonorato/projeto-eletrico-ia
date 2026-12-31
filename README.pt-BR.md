@@ -113,7 +113,9 @@ Testei nove: três do Claude, três do Gemini e três da OpenAI. No primeiro tes
 
 *A mesma folha, do mesmo modelo, antes e depois.*
 
-Na nota de detalhe, em que a cervejaria tira 97, o GPT-6-Luna foi de 52 para 96 e o Claude Haiku, de 77 para 98. [Veja os dois testes, os erros que ainda aparecem e os PDFs](pt-BR/docs/benchmark.md).
+Na nota de detalhe, em que a cervejaria tira 97, o GPT-6-Luna foi de 52 para 96 e o Claude Haiku, de 77 para 98.
+
+Também comparei o mesmo pedido com e sem o repositório, em um projeto de outro tipo, o bombeamento solar. Sete dos oito modelos tiveram nota maior com ele e um piorou. O desenho subiu de 65 para 73, em 100, e o acerto ficou praticamente igual. [Veja os três testes, os erros que ainda aparecem, os PDFs e o vídeo](pt-BR/docs/benchmark.md).
 
 ## Seu equipamento, seus critérios
 

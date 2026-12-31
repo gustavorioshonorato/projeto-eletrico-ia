@@ -1,10 +1,54 @@
 # Tests with several AI models
 
-I wanted to know whether the repository depends on one particular model. I ran two tests with nine models: three from Claude, three from Gemini and three from OpenAI.
+I wanted to know whether the repository depends on one particular model. I ran three tests with up to nine models: three from Claude, three from Gemini and three from OpenAI.
 
-In the first, almost all of them got the calculations right, but the smaller ones drew poor sheets. I used that to improve the repository and ran a second, larger test, comparing the old repository with the current one.
+In the first, almost all of them got the calculations right, but the smaller ones drew poor sheets. I used that to improve the repository and ran a second, larger test, comparing the old repository with the current one. The third compares the same request with and without the repository.
 
-The tests were run in Portuguese, before the repository was translated, so requests, prompts and PDFs are in Portuguese.
+The tests were run in Portuguese, so requests, prompts and PDFs are in Portuguese.
+
+## Test 3: the same request, with and without the repository
+
+The first two tests are panels connected to the grid, which is what the repository does best. For this one I chose a different kind of project: solar pumping on a farm, with photovoltaic modules, a well, a tank and buried cables. The repository has no ready-made sheets for that.
+
+Each model got the same [request](../benchmark/teste-3/pedido.md) twice, in a clean folder: once [with the repository](../benchmark/teste-3/prompt-com.txt) and once [without it](../benchmark/teste-3/prompt-sem.txt).
+
+**Solar pumping video:** [in English](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-3/solar-pumping-en.mp4), [in Portuguese](https://github.com/gustavorioshonorato/projeto-eletrico-ia/releases/download/teste-3/bombeamento-solar.mp4). It is a separate run, recorded in VS Code with Claude Opus 5.6, and is not in the table.
+
+### Result
+
+| Model | Score, without | Score, with | Accuracy, without | Accuracy, with | Drawing, without | Drawing, with | Time, without | Time, with |
+|---|---|---|---|---|---|---|---|---|
+| Claude Opus 5.6 | 87.4 | **94.7** | 95.3 | 98.4 | 79.5 | 91.0 | 22.2 min | 22.8 min |
+| Claude Sonnet 5.6 | 89.7 | **93.9** | 98.4 | 96.9 | 81.0 | 91.0 | 13.3 min | 20.1 min |
+| GPT-6.2-Sol | 76.6 | **90.1** | 81.2 | 92.2 | 72.0 | 88.0 | 8.1 min | 17.4 min |
+| GPT-6.3-Astra | 84.3 | **88.8** | 90.6 | 92.2 | 78.0 | 85.5 | 14.2 min | 14.3 min |
+| Gemini 4 Hydrogen | 79.7 | **83.3** | 84.4 | 89.1 | 75.0 | 77.5 | 17.6 min | 18.2 min |
+| Gemini 4 Neon | 79.6 | **80.2** | 90.6 | 87.5 | 68.5 | 73.0 | 22.3 min | 21.4 min |
+| Claude Haiku 5.5 | **57.3** | 51.4 | 65.6 | 59.4 | 49.0 | 43.5 | 21.7 min | 17.2 min |
+| GPT-6-Luna | 24.8 | **30.2** | 29.7 | 23.4 | 20.0 | 37.0 | 5.2 min | 14.7 min |
+| **Average** | 72.4 | **76.6** | 79.5 | 79.9 | 65.4 | 73.3 | 15.6 min | 18.3 min |
+
+The score is the average of accuracy and drawing, from 0 to 100, with the higher of each pair in bold.
+
+### What it shows
+
+- **Seven of the eight scored higher with the repository.** Haiku got worse, from 57.3 to 51.4. For Neon the difference was under one point, in practice a tie.
+- **The gain came from the drawing**, from 65.4 to 73.3 on average. Accuracy stayed practically the same.
+- **Here the repository did not save time.** The average was 18.3 minutes with it and 15.6 without. The time gain appears when the sheets are ready-made: for a bakery, a common panel project, Claude Opus went from 11 to 3 minutes.
+- **The two smallest had low scores and serious mistakes, with and without the repository.** According to the judges, even with it Luna drew the positive and negative poles of the strings joined, in short circuit, and Haiku left the control circuit in two disconnected parts.
+
+### How it was assessed
+
+- Two judges, Claude Opus 5.6 and GPT-6.3-Astra, opened the images of the sheets in random order. They were not told which model made each project or whether it used the repository, but the title block may give a hint.
+- Accuracy is 16 items from the request, such as the string voltage in the cold, the float switch, the emergency stops and the earthing grid. Each is worth 1, 0.5 or 0.
+- Drawing is five marks: clarity, use of the sheet, symbols, detail for assembly and finish.
+- The items and the scoring were fixed before any result came out.
+
+### Limits
+
+- It was one run per case, on 29 and 30/12/2026. A small difference can change next time.
+- Both judges also took the test. The plan was to have Gemini as a third judge, but its assessment is not finished yet. Gemini 4 Carbon was also left out, because of a usage limit.
+- This is the opinion of AI models about drawings, not an engineer's approval.
 
 ## Test 2: the same model, with the old repository and the new one
 

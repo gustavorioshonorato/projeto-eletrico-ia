@@ -113,7 +113,9 @@ I tested nine: three from Claude, three from Gemini and three from OpenAI. In th
 
 *The same sheet, from the same model, before and after.*
 
-On the detail score, where the brewery gets 97, GPT-6-Luna went from 52 to 96 and Claude Haiku from 77 to 98. [See both tests, the mistakes that still happen and the PDFs](docs/benchmark.md).
+On the detail score, where the brewery gets 97, GPT-6-Luna went from 52 to 96 and Claude Haiku from 77 to 98.
+
+I also compared the same request with and without the repository, in a different kind of project, solar pumping. Seven of the eight models scored higher with it and one got worse. Drawing went from 65 to 73, out of 100, and accuracy stayed practically the same. [See the three tests, the mistakes that still happen, the PDFs and the video](docs/benchmark.md).
 
 ## Your equipment, your criteria
 
